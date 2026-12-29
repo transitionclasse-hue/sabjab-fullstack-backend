@@ -36,6 +36,7 @@ import {
   EduParentShare,
   EduSprintLog,
   EduEnrollment,
+  EduCenter,
 } from "./education.js";
 
 export {
@@ -79,4 +80,5 @@ export {
   EduParentShare,
   EduSprintLog,
   EduEnrollment,
+  EduCenter,
 };

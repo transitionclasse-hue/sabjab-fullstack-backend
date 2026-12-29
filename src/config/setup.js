@@ -669,6 +669,7 @@ export async function buildAdminRouter(app) {
       "EduParentShare",
       "EduSprintLog",
       "EduEnrollment",
+      "EduCenter",
     ];
     if (model.modelName === "EduDoubtRequest") {
       return {

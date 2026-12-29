@@ -7,6 +7,7 @@ import {
   EduStudyMaterial,
   EduPaper,
   EduTestSeries,
+  EduCenter,
 } from "./src/models/education.js";
 
 /**
@@ -626,6 +627,31 @@ const run = async () => {
   }
   for (const q of QUESTIONS) {
     await EduQuestion.findOneAndUpdate({ questionCode: q.questionCode }, { $set: q }, { upsert: true });
+  }
+
+  const CENTERS = [
+    {
+      centerId: "ctr-gwalior-hq",
+      name: "Sabjab Education — Gwalior HQ & Study Centre",
+      centerType: "Head Office & Academic Counseling Centre",
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      address: "EM-132, Deen Dayal Nagar, Gwalior - 474020",
+      landmark: "Deen Dayal Nagar",
+      phone: "+91 99936 96297",
+      email: "help@sabjab.com",
+      timings: "Mon–Sat, 9:00 AM – 8:00 PM",
+      examTracks: ["Class 9–12 Boards (MPBSE / CBSE)", "IIT JEE", "NEET UG", "Foundation"],
+      facilities: ["Academic Counseling", "Doubt Support Desk", "Teacher Onboarding"],
+      latitude: 26.2183,
+      longitude: 78.1828,
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=26.2183,78.1828",
+      isActive: true,
+    },
+  ];
+  for (const ctr of CENTERS) {
+    await EduCenter.findOneAndUpdate({ centerId: ctr.centerId }, { $set: ctr }, { upsert: true });
   }
 
   console.log("✅ Seeded Sabjab Education collections cleanly.");

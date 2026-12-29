@@ -353,6 +353,32 @@ const eduEnrollmentSchema = new mongoose.Schema(
 eduEnrollmentSchema.index({ userId: 1, createdAt: -1 });
 eduEnrollmentSchema.index({ phone: 1, itemId: 1 });
 
+const eduCenterSchema = new mongoose.Schema(
+  {
+    centerId: { type: String, required: true, unique: true, trim: true },
+    name: { type: String, required: true, trim: true },
+    centerType: { type: String, default: "Head Office & Study Centre" },
+    city: { type: String, required: true, trim: true },
+    state: { type: String, required: true, trim: true },
+    pincode: { type: String, default: "", trim: true },
+    address: { type: String, required: true },
+    landmark: { type: String, default: "" },
+    phone: { type: String, default: "" },
+    email: { type: String, default: "" },
+    timings: { type: String, default: "Mon–Sat, 9:00 AM – 8:00 PM" },
+    examTracks: [{ type: String }],
+    facilities: [{ type: String }],
+    latitude: { type: Number, required: true },
+    longitude: { type: Number, required: true },
+    mapUrl: { type: String, default: "" },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+eduCenterSchema.index({ state: 1, city: 1, isActive: 1 });
+eduCenterSchema.index({ pincode: 1 });
+
 export const EduCourse =
   mongoose.models.EduCourse || mongoose.model("EduCourse", eduCourseSchema);
 export const EduQuestion =
@@ -385,3 +411,5 @@ export const EduSprintLog =
 export const EduEnrollment =
   mongoose.models.EduEnrollment ||
   mongoose.model("EduEnrollment", eduEnrollmentSchema);
+export const EduCenter =
+  mongoose.models.EduCenter || mongoose.model("EduCenter", eduCenterSchema);

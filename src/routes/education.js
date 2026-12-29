@@ -25,6 +25,7 @@ import {
   getParentSnapshot,
   createEnrollment,
   verifyEnrollmentPayment,
+  listOfflineCenters,
 } from "../controllers/educationController.js";
 
 /**
@@ -65,4 +66,7 @@ export const educationRoutes = async (fastify) => {
   fastify.get("/edu/parent-snapshot/:shareCode", getParentSnapshot);
   fastify.post("/edu/enroll", createEnrollment);
   fastify.post("/edu/enroll/verify", verifyEnrollmentPayment);
+
+  // Offline Study & Test Centres
+  fastify.get("/edu/centers", listOfflineCenters);
 };

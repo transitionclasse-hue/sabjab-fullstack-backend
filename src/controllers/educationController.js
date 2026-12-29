@@ -14,6 +14,7 @@ import {
   EduParentShare,
   EduSprintLog,
   EduEnrollment,
+  EduCenter,
 } from "../models/education.js";
 import Ticket from "../models/ticket.js";
 import SupportMessage from "../models/supportMessage.js";
@@ -1072,6 +1073,65 @@ export const verifyEnrollmentPayment = async (req, reply) => {
     }
 
     return reply.send({ success: true, enrollment });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* =====================================================
+   OFFLINE STUDY & TEST CENTRES (Foreground Location + City/State)
+===================================================== */
+
+const haversineKm = (lat1, lon1, lat2, lon2) => {
+  const toRad = (v) => (v * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+};
+
+export const listOfflineCenters = async (req, reply) => {
+  try {
+    const { state, city, pincode, q, lat, lng } = req.query || {};
+    const filter = { isActive: true };
+    if (state && state !== "all" && state !== "All India") {
+      filter.state = new RegExp(`^${escapeRegex(String(state).trim())}$`, "i");
+    }
+    if (city && String(city).trim()) {
+      filter.city = new RegExp(escapeRegex(String(city).trim()), "i");
+    }
+    if (pincode && String(pincode).trim()) {
+      filter.pincode = new RegExp(`^${escapeRegex(String(pincode).trim())}`);
+    }
+    if (q && String(q).trim()) {
+      const rx = new RegExp(escapeRegex(String(q).trim()), "i");
+      filter.$or = [{ name: rx }, { city: rx }, { state: rx }, { address: rx }, { pincode: rx }];
+    }
+
+    const docs = await EduCenter.find(filter).lean();
+    const userLat = lat !== undefined && lat !== "" ? Number(lat) : NaN;
+    const userLng = lng !== undefined && lng !== "" ? Number(lng) : NaN;
+    const hasCoords = Number.isFinite(userLat) && Number.isFinite(userLng);
+
+    const centers = docs
+      .map((c) => {
+        const distanceKm = hasCoords
+          ? haversineKm(userLat, userLng, c.latitude, c.longitude)
+          : null;
+        return { ...c, id: c.centerId, distanceKm };
+      })
+      .sort((a, b) => {
+        if (hasCoords) return (a.distanceKm ?? 99999) - (b.distanceKm ?? 99999);
+        return (a.name || "").localeCompare(b.name || "");
+      });
+
+    return reply.send({ success: true, centers });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
