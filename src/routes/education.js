@@ -1,0 +1,68 @@
+import {
+  listCourses,
+  getCourseById,
+  listStudyMaterials,
+  trackMaterialDownload,
+  listPapers,
+  listTestSeries,
+  listQuestions,
+  searchQuestions,
+  scanQuestion,
+  createDoubtRequest,
+  submitTestAttempt,
+  listTestAttempts,
+  getMistakeVault,
+  reviewMistake,
+  toggleMistakeBookmark,
+  getPyqDna,
+  getDailySprint,
+  submitDailySprint,
+  generatePaper,
+  createSharedTest,
+  getSharedTest,
+  getSharedTestResults,
+  createParentSnapshot,
+  getParentSnapshot,
+  createEnrollment,
+  verifyEnrollmentPayment,
+} from "../controllers/educationController.js";
+
+/**
+ * Additive Sabjab Education API routes.
+ * Does NOT alter any existing grocery/classified/driver endpoints used by com.sabjab.app.
+ */
+export const educationRoutes = async (fastify) => {
+  // Phase 1: Courses, Materials, Papers, Test Series
+  fastify.get("/courses", listCourses);
+  fastify.get("/courses/:courseId", getCourseById);
+  fastify.get("/materials", listStudyMaterials);
+  fastify.post("/materials/:materialId/download", trackMaterialDownload);
+  fastify.get("/papers", listPapers);
+  fastify.get("/test-series", listTestSeries);
+
+  // Phase 1: Question Bank, Search, OCR Scan & Doubt Flywheel
+  fastify.get("/questions", listQuestions);
+  fastify.get("/questions/search", searchQuestions);
+  fastify.post("/questions/scan", scanQuestion);
+  fastify.post("/questions/doubt-request", createDoubtRequest);
+
+  // Phase 2: CBT Attempts & Mistake Vault (Spaced Repetition)
+  fastify.post("/edu/tests/attempt", submitTestAttempt);
+  fastify.get("/edu/tests/attempts", listTestAttempts);
+  fastify.get("/edu/mistakes", getMistakeVault);
+  fastify.post("/edu/mistakes/review", reviewMistake);
+  fastify.post("/edu/mistakes/toggle-bookmark", toggleMistakeBookmark);
+
+  // Phase 3: PYQ DNA, Daily Sprint, Digital Paper Generator, Teacher Mode, Parent Snapshot & Enrollment
+  fastify.get("/questions/pyq-dna", getPyqDna);
+  fastify.get("/questions/sprint", getDailySprint);
+  fastify.post("/questions/sprint/submit", submitDailySprint);
+  fastify.post("/questions/generate-paper", generatePaper);
+  fastify.post("/edu/shared-tests", createSharedTest);
+  fastify.get("/edu/shared-tests/:shareCode", getSharedTest);
+  fastify.get("/edu/shared-tests/:shareCode/results", getSharedTestResults);
+  fastify.post("/edu/parent-snapshot", createParentSnapshot);
+  fastify.get("/edu/parent-snapshot/:shareCode", getParentSnapshot);
+  fastify.post("/edu/enroll", createEnrollment);
+  fastify.post("/edu/enroll/verify", verifyEnrollmentPayment);
+};

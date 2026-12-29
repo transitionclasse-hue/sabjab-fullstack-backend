@@ -1,0 +1,387 @@
+import mongoose from "mongoose";
+
+const freeNoteSchema = new mongoose.Schema(
+  {
+    id: { type: String },
+    title: { type: String, required: true },
+    meta: { type: String, default: "PDF" },
+    chapter: { type: String, default: "" },
+    url: { type: String, default: "" },
+  },
+  { _id: false }
+);
+
+const eduCourseSchema = new mongoose.Schema(
+  {
+    courseId: { type: String, required: true, unique: true, trim: true },
+    title: { type: String, required: true, trim: true },
+    subtitle: { type: String, default: "" },
+    category: {
+      type: String,
+      enum: ["boards", "jee", "neet", "foundation"],
+      required: true,
+      default: "boards",
+    },
+    categoryLabel: { type: String, default: "" },
+    pyqExam: {
+      type: String,
+      enum: ["class10", "class12", "jee", "neet", "foundation"],
+      default: "jee",
+    },
+    mode: { type: String, default: "Live + Recorded" },
+    language: { type: String, default: "Hinglish" },
+    instructor: { type: String, default: "Sabjab Faculty" },
+    rating: { type: Number, default: 4.8 },
+    studentsLabel: { type: String, default: "1,000+ Enrolled" },
+    duration: { type: String, default: "12 Months" },
+    badge: { type: String, default: "" },
+    price: { type: Number, default: 0 },
+    originalPrice: { type: Number, default: null },
+    discount: { type: String, default: "" },
+    currency: { type: String, default: "INR" },
+    isFree: { type: Boolean, default: false },
+    enrollmentOpen: { type: Boolean, default: true },
+    features: [{ type: String }],
+    syllabus: [{ type: String }],
+    freeNotes: [freeNoteSchema],
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+eduCourseSchema.index({ category: 1, isActive: 1 });
+
+const eduQuestionSchema = new mongoose.Schema(
+  {
+    questionCode: { type: String, required: true, unique: true, trim: true },
+    exam: {
+      type: String,
+      enum: ["class10", "class12", "jee", "neet", "foundation"],
+      required: true,
+    },
+    examLabel: { type: String, default: "" },
+    subject: { type: String, required: true, trim: true },
+    chapter: { type: String, default: "General", trim: true },
+    topic: { type: String, default: "", trim: true },
+    year: { type: String, default: "" },
+    marks: { type: Number, default: 4 },
+    negativeMarks: { type: Number, default: 1 },
+    difficulty: {
+      type: String,
+      enum: ["Easy", "Medium", "Hard"],
+      default: "Medium",
+    },
+    type: {
+      type: String,
+      enum: ["MCQ", "Subjective", "Numerical"],
+      default: "MCQ",
+    },
+    question: { type: String, required: true },
+    options: [{ type: String }],
+    correctOptionIndex: { type: Number, default: 0 },
+    answer: { type: String, required: true },
+    keywords: [{ type: String }],
+    hints: [{ type: String }],
+    steps: [{ type: String }],
+    solutions: {
+      board: { type: String, default: "" },
+      shortcut: { type: String, default: "" },
+      hinglish: { type: String, default: "" },
+    },
+    ncertRef: { type: String, default: "" },
+    isPyq: { type: Boolean, default: false },
+    paperId: { type: String, default: "" },
+    similarCodes: [{ type: String }],
+    status: {
+      type: String,
+      enum: ["published", "draft"],
+      default: "published",
+    },
+  },
+  { timestamps: true }
+);
+
+eduQuestionSchema.index({ exam: 1, subject: 1, chapter: 1, status: 1 });
+eduQuestionSchema.index({ isPyq: 1, exam: 1, year: -1 });
+eduQuestionSchema.index({ keywords: 1 });
+
+const eduStudyMaterialSchema = new mongoose.Schema(
+  {
+    materialId: { type: String, required: true, unique: true, trim: true },
+    title: { type: String, required: true, trim: true },
+    category: { type: String, default: "Board Classes" },
+    exam: { type: String, default: "all" },
+    subject: { type: String, default: "All" },
+    chapter: { type: String, default: "" },
+    type: { type: String, default: "PDF Notes" },
+    itemsCount: { type: String, default: "" },
+    summaryText: { type: String, default: "" },
+    pdfUrl: { type: String, default: "" },
+    isFree: { type: Boolean, default: true },
+    tag: { type: String, default: "FREE" },
+    downloads: { type: Number, default: 0 },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+const eduPaperSchema = new mongoose.Schema(
+  {
+    paperId: { type: String, required: true, unique: true, trim: true },
+    title: { type: String, required: true, trim: true },
+    exam: {
+      type: String,
+      enum: ["class10", "class12", "jee", "neet", "foundation"],
+      required: true,
+    },
+    examLabel: { type: String, default: "" },
+    subject: { type: String, default: "All Subjects" },
+    year: { type: String, default: "2025" },
+    questionsCount: { type: Number, default: 30 },
+    durationMinutes: { type: Number, default: 180 },
+    marks: { type: Number, default: 100 },
+    pdfUrl: { type: String, default: "" },
+    questionCodes: [{ type: String }],
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+eduPaperSchema.index({ exam: 1, year: -1, isActive: 1 });
+
+const eduTestSeriesSchema = new mongoose.Schema(
+  {
+    seriesId: { type: String, required: true, unique: true, trim: true },
+    title: { type: String, required: true, trim: true },
+    category: { type: String, default: "IIT JEE" },
+    exam: { type: String, default: "jee" },
+    testsCount: { type: String, default: "15 Full Tests" },
+    durationMinutes: { type: Number, default: 60 },
+    price: { type: Number, default: 0 },
+    originalPrice: { type: Number, default: null },
+    discount: { type: String, default: "" },
+    isFree: { type: Boolean, default: false },
+    enrollmentOpen: { type: Boolean, default: true },
+    features: [{ type: String }],
+    questionCodes: [{ type: String }],
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+const attemptAnswerSchema = new mongoose.Schema(
+  {
+    questionCode: { type: String, required: true },
+    selectedIndex: { type: Number, default: -1 },
+    correctIndex: { type: Number, default: -1 },
+    isCorrect: { type: Boolean, default: false },
+    isSkipped: { type: Boolean, default: false },
+    isMarked: { type: Boolean, default: false },
+    timeSpentSeconds: { type: Number, default: 0 },
+    subject: { type: String, default: "" },
+    chapter: { type: String, default: "" },
+    exam: { type: String, default: "" },
+  },
+  { _id: false }
+);
+
+const eduTestAttemptSchema = new mongoose.Schema(
+  {
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    guestId: { type: String, default: "" },
+    studentName: { type: String, default: "Student" },
+    shareCode: { type: String, default: "" },
+    testId: { type: String, default: "practice" },
+    title: { type: String, default: "Practice Test" },
+    exam: { type: String, default: "all" },
+    mode: {
+      type: String,
+      enum: ["cbt", "pyq", "sprint", "mistake_vault", "marks_booster", "shared_test"],
+      default: "cbt",
+    },
+    score: { type: Number, default: 0 },
+    maxScore: { type: Number, default: 0 },
+    correctCount: { type: Number, default: 0 },
+    wrongCount: { type: Number, default: 0 },
+    skippedCount: { type: Number, default: 0 },
+    accuracy: { type: Number, default: 0 },
+    timeSpentSeconds: { type: Number, default: 0 },
+    answers: [attemptAnswerSchema],
+    weakChapters: [{ type: String }],
+  },
+  { timestamps: true }
+);
+
+eduTestAttemptSchema.index({ userId: 1, createdAt: -1 });
+eduTestAttemptSchema.index({ guestId: 1, createdAt: -1 });
+eduTestAttemptSchema.index({ shareCode: 1, createdAt: -1 });
+
+const eduMistakeSchema = new mongoose.Schema(
+  {
+    ownerKey: { type: String, required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    guestId: { type: String, default: "" },
+    questionCode: { type: String, required: true },
+    subject: { type: String, default: "" },
+    chapter: { type: String, default: "" },
+    exam: { type: String, default: "" },
+    wrongCount: { type: Number, default: 1 },
+    correctStreak: { type: Number, default: 0 },
+    stage: { type: Number, default: 0 }, // 0=Day1, 1=Day3, 2=Day7, 3=Mastered
+    nextReviewAt: { type: Date, default: () => new Date(Date.now() + 86400000) },
+    lastWrongAt: { type: Date, default: Date.now },
+    bookmarked: { type: Boolean, default: false },
+    note: { type: String, default: "" },
+  },
+  { timestamps: true }
+);
+
+eduMistakeSchema.index({ ownerKey: 1, questionCode: 1 }, { unique: true });
+eduMistakeSchema.index({ ownerKey: 1, nextReviewAt: 1 });
+
+const eduDoubtRequestSchema = new mongoose.Schema(
+  {
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    guestId: { type: String, default: "" },
+    studentName: { type: String, default: "Student" },
+    contactInfo: { type: String, default: "" },
+    exam: { type: String, default: "all" },
+    subject: { type: String, default: "All" },
+    chapter: { type: String, default: "" },
+    questionText: { type: String, required: true },
+    imageUrl: { type: String, default: "" },
+    ticketId: { type: String, default: "" },
+    status: {
+      type: String,
+      enum: ["open", "answered", "published"],
+      default: "open",
+    },
+    answer: { type: String, default: "" },
+    hints: [{ type: String }],
+    steps: [{ type: String }],
+    publishedQuestionCode: { type: String, default: "" },
+  },
+  { timestamps: true }
+);
+
+eduDoubtRequestSchema.index({ status: 1, createdAt: -1 });
+
+const eduSharedTestSchema = new mongoose.Schema(
+  {
+    shareCode: { type: String, required: true, unique: true, trim: true },
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    guestId: { type: String, default: "" },
+    teacherName: { type: String, default: "Teacher" },
+    instituteName: { type: String, default: "Sabjab Study Group" },
+    instituteLogoUrl: { type: String, default: "" },
+    title: { type: String, required: true },
+    exam: { type: String, default: "jee" },
+    subject: { type: String, default: "All" },
+    difficulty: { type: String, default: "Medium" },
+    durationMinutes: { type: Number, default: 30 },
+    totalMarks: { type: Number, default: 40 },
+    instructions: { type: String, default: "" },
+    questionCodes: [{ type: String }],
+    attemptsCount: { type: Number, default: 0 },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+const eduParentShareSchema = new mongoose.Schema(
+  {
+    shareCode: { type: String, required: true, unique: true, trim: true },
+    ownerKey: { type: String, required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    guestId: { type: String, default: "" },
+    studentName: { type: String, default: "Student" },
+    targetExam: { type: String, default: "Board Classes" },
+    examDate: { type: String, default: "" },
+    summary: { type: mongoose.Schema.Types.Mixed, default: {} },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+const eduSprintLogSchema = new mongoose.Schema(
+  {
+    ownerKey: { type: String, required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    guestId: { type: String, default: "" },
+    studentName: { type: String, default: "Student" },
+    dateKey: { type: String, required: true }, // YYYY-MM-DD
+    exam: { type: String, default: "all" },
+    score: { type: Number, default: 0 },
+    maxScore: { type: Number, default: 5 },
+    streakCount: { type: Number, default: 1 },
+    coinsEarned: { type: Number, default: 10 },
+  },
+  { timestamps: true }
+);
+
+eduSprintLogSchema.index({ ownerKey: 1, dateKey: 1, exam: 1 }, { unique: true });
+eduSprintLogSchema.index({ dateKey: 1, score: -1 });
+
+const eduEnrollmentSchema = new mongoose.Schema(
+  {
+    enrollmentCode: { type: String, required: true, unique: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
+    guestId: { type: String, default: "" },
+    studentName: { type: String, required: true },
+    phone: { type: String, default: "" },
+    email: { type: String, default: "" },
+    itemType: {
+      type: String,
+      enum: ["course", "test_series", "teacher_plan"],
+      default: "course",
+    },
+    itemId: { type: String, required: true },
+    itemTitle: { type: String, required: true },
+    amount: { type: Number, default: 0 },
+    currency: { type: String, default: "INR" },
+    paymentStatus: {
+      type: String,
+      enum: ["free", "pending", "paid", "failed"],
+      default: "pending",
+    },
+    razorpayOrderId: { type: String, default: "" },
+    razorpayPaymentId: { type: String, default: "" },
+  },
+  { timestamps: true }
+);
+
+eduEnrollmentSchema.index({ userId: 1, createdAt: -1 });
+eduEnrollmentSchema.index({ phone: 1, itemId: 1 });
+
+export const EduCourse =
+  mongoose.models.EduCourse || mongoose.model("EduCourse", eduCourseSchema);
+export const EduQuestion =
+  mongoose.models.EduQuestion || mongoose.model("EduQuestion", eduQuestionSchema);
+export const EduStudyMaterial =
+  mongoose.models.EduStudyMaterial ||
+  mongoose.model("EduStudyMaterial", eduStudyMaterialSchema);
+export const EduPaper =
+  mongoose.models.EduPaper || mongoose.model("EduPaper", eduPaperSchema);
+export const EduTestSeries =
+  mongoose.models.EduTestSeries ||
+  mongoose.model("EduTestSeries", eduTestSeriesSchema);
+export const EduTestAttempt =
+  mongoose.models.EduTestAttempt ||
+  mongoose.model("EduTestAttempt", eduTestAttemptSchema);
+export const EduMistake =
+  mongoose.models.EduMistake || mongoose.model("EduMistake", eduMistakeSchema);
+export const EduDoubtRequest =
+  mongoose.models.EduDoubtRequest ||
+  mongoose.model("EduDoubtRequest", eduDoubtRequestSchema);
+export const EduSharedTest =
+  mongoose.models.EduSharedTest ||
+  mongoose.model("EduSharedTest", eduSharedTestSchema);
+export const EduParentShare =
+  mongoose.models.EduParentShare ||
+  mongoose.model("EduParentShare", eduParentShareSchema);
+export const EduSprintLog =
+  mongoose.models.EduSprintLog ||
+  mongoose.model("EduSprintLog", eduSprintLogSchema);
+export const EduEnrollment =
+  mongoose.models.EduEnrollment ||
+  mongoose.model("EduEnrollment", eduEnrollmentSchema);

@@ -31,6 +31,7 @@ import { splitBillRoutes } from "./splitBill.js";
 import { farmerRoutes } from "./farmer.js";
 import { neighbourhoodRoutes } from "./neighbourhood.js";
 import { classifiedAdRoutes } from "./classifiedAdRoutes.js";
+import { educationRoutes } from "./education.js";
 
 const prefix = "/api";
 
@@ -120,4 +121,7 @@ export const registerRoutes = async (fastify) => {
 
   // Neighbourhood Community Cards (Hyper-local)
   fastify.register(neighbourhoodRoutes, { prefix });
+
+  // Sabjab Education APIs (strictly additive — does not affect com.sabjab.app)
+  fastify.register(educationRoutes, { prefix });
 };

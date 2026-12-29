@@ -656,6 +656,99 @@ export async function buildAdminRouter(app) {
     }
 
 
+    const eduModels = [
+      "EduCourse",
+      "EduQuestion",
+      "EduStudyMaterial",
+      "EduPaper",
+      "EduTestSeries",
+      "EduTestAttempt",
+      "EduMistake",
+      "EduDoubtRequest",
+      "EduSharedTest",
+      "EduParentShare",
+      "EduSprintLog",
+      "EduEnrollment",
+    ];
+    if (model.modelName === "EduDoubtRequest") {
+      return {
+        resource: model,
+        options: {
+          navigation: { name: "Education", icon: "BookOpen" },
+          sort: { sortBy: "createdAt", direction: "desc" },
+          listProperties: ["studentName", "exam", "subject", "questionText", "ticketId", "status", "createdAt"],
+          actions: {
+            publishToBank: {
+              actionType: "record",
+              icon: "UploadCloud",
+              guard: "Publish this answered doubt into the live EduQuestion bank?",
+              handler: async (request, response, context) => {
+                const { record } = context;
+                const EduDoubtRequest = mongoose.models.EduDoubtRequest;
+                const EduQuestion = mongoose.models.EduQuestion;
+                const doubt = await EduDoubtRequest.findById(record.params._id);
+                if (!doubt || !doubt.answer) {
+                  return {
+                    record: record.toJSON(context.currentAdmin),
+                    notice: {
+                      message: "Add an answer first before publishing to the Question Bank.",
+                      type: "error",
+                    },
+                  };
+                }
+                const questionCode = doubt.publishedQuestionCode || `doubt-${Date.now()}`;
+                await EduQuestion.findOneAndUpdate(
+                  { questionCode },
+                  {
+                    $set: {
+                      questionCode,
+                      exam: ["class10", "class12", "jee", "neet", "foundation"].includes(doubt.exam)
+                        ? doubt.exam
+                        : "jee",
+                      examLabel: (doubt.exam || "General").toUpperCase(),
+                      subject: doubt.subject === "All" ? "Physics" : doubt.subject || "Physics",
+                      chapter: doubt.chapter || "General",
+                      type: "Subjective",
+                      question: doubt.questionText,
+                      answer: doubt.answer,
+                      hints: doubt.hints || [],
+                      steps: doubt.steps || [],
+                      keywords: doubt.questionText
+                        .toLowerCase()
+                        .split(/\W+/)
+                        .filter((w) => w.length > 3)
+                        .slice(0, 10),
+                      status: "published",
+                    },
+                  },
+                  { upsert: true, new: true }
+                );
+                doubt.status = "published";
+                doubt.publishedQuestionCode = questionCode;
+                await doubt.save();
+                return {
+                  record: record.toJSON(context.currentAdmin),
+                  notice: {
+                    message: `Published to EduQuestion bank as ${questionCode}!`,
+                    type: "success",
+                  },
+                };
+              },
+            },
+          },
+        },
+      };
+    }
+    if (eduModels.includes(model.modelName)) {
+      return {
+        resource: model,
+        options: {
+          navigation: { name: "Education", icon: "BookOpen" },
+          sort: { sortBy: "createdAt", direction: "desc" },
+        },
+      };
+    }
+
     const inventoryModels = ["SuperCategory"];
     if (inventoryModels.includes(model.modelName)) {
       return {

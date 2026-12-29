@@ -23,6 +23,20 @@ import GigSchedule from "./gigSchedule.js";
 import Reel from "./reel.js";
 import { SlotPromotion } from "./slotPromotion.js";
 import { ScrapRequest } from "./scrapRequest.js";
+import {
+  EduCourse,
+  EduQuestion,
+  EduStudyMaterial,
+  EduPaper,
+  EduTestSeries,
+  EduTestAttempt,
+  EduMistake,
+  EduDoubtRequest,
+  EduSharedTest,
+  EduParentShare,
+  EduSprintLog,
+  EduEnrollment,
+} from "./education.js";
 
 export {
   Order,
@@ -53,4 +67,16 @@ export {
   Reel,
   SlotPromotion,
   ScrapRequest,
+  EduCourse,
+  EduQuestion,
+  EduStudyMaterial,
+  EduPaper,
+  EduTestSeries,
+  EduTestAttempt,
+  EduMistake,
+  EduDoubtRequest,
+  EduSharedTest,
+  EduParentShare,
+  EduSprintLog,
+  EduEnrollment,
 };
