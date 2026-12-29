@@ -26,6 +26,12 @@ import {
   createEnrollment,
   verifyEnrollmentPayment,
   listOfflineCenters,
+  listSchoolStoreItems,
+  getQuestionBySlug,
+  getQuestionsSeoFeed,
+  getQuestionsSitemapXml,
+  getQuestionCardSvg,
+  syncQuestionsFromHostinger,
 } from "../controllers/educationController.js";
 
 /**
@@ -44,6 +50,11 @@ export const educationRoutes = async (fastify) => {
   // Phase 1: Question Bank, Search, OCR Scan & Doubt Flywheel
   fastify.get("/questions", listQuestions);
   fastify.get("/questions/search", searchQuestions);
+  fastify.get("/questions/seo-feed", getQuestionsSeoFeed);
+  fastify.get("/questions/sitemap.xml", getQuestionsSitemapXml);
+  fastify.get("/questions/by-slug/:slug", getQuestionBySlug);
+  fastify.get("/questions/card/:slug", getQuestionCardSvg);
+  fastify.post("/questions/sync-from-hostinger", syncQuestionsFromHostinger);
   fastify.post("/questions/scan", scanQuestion);
   fastify.post("/questions/doubt-request", createDoubtRequest);
 
@@ -69,4 +80,7 @@ export const educationRoutes = async (fastify) => {
 
   // Offline Study & Test Centres
   fastify.get("/edu/centers", listOfflineCenters);
+
+  // Nearby School Store (Books, Uniforms, Stationery, Bags & Lab Kits)
+  fastify.get("/edu/store", listSchoolStoreItems);
 };

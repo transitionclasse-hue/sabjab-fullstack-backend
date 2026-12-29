@@ -670,6 +670,7 @@ export async function buildAdminRouter(app) {
       "EduSprintLog",
       "EduEnrollment",
       "EduCenter",
+      "EduSchoolItem",
     ];
     if (model.modelName === "EduDoubtRequest") {
       return {
@@ -698,22 +699,44 @@ export async function buildAdminRouter(app) {
                   };
                 }
                 const questionCode = doubt.publishedQuestionCode || `doubt-${Date.now()}`;
+                const {
+                  buildQuestionSlug,
+                  buildQuestionSeoTitle,
+                  buildQuestionSeoDescription,
+                  buildQuestionImageAlt,
+                } = await import("../utils/eduSlug.js");
+                const examVal = ["class10", "class12", "jee", "neet", "foundation"].includes(doubt.exam)
+                  ? doubt.exam
+                  : "jee";
+                const subjectVal = doubt.subject === "All" ? "Physics" : doubt.subject || "Physics";
+                const draftMeta = {
+                  question: doubt.questionText,
+                  answer: doubt.answer,
+                  exam: examVal,
+                  examLabel: (doubt.exam || "General").toUpperCase(),
+                  subject: subjectVal,
+                };
                 await EduQuestion.findOneAndUpdate(
                   { questionCode },
                   {
                     $set: {
                       questionCode,
-                      exam: ["class10", "class12", "jee", "neet", "foundation"].includes(doubt.exam)
-                        ? doubt.exam
-                        : "jee",
-                      examLabel: (doubt.exam || "General").toUpperCase(),
-                      subject: doubt.subject === "All" ? "Physics" : doubt.subject || "Physics",
+                      slug: buildQuestionSlug(doubt.questionText, questionCode),
+                      exam: examVal,
+                      examLabel: draftMeta.examLabel,
+                      subject: subjectVal,
                       chapter: doubt.chapter || "General",
                       type: "Subjective",
                       question: doubt.questionText,
+                      ocrText: doubt.questionText,
                       answer: doubt.answer,
                       hints: doubt.hints || [],
                       steps: doubt.steps || [],
+                      imageUrl: doubt.imageUrl || "",
+                      imageAlt: buildQuestionImageAlt(draftMeta),
+                      seoTitle: buildQuestionSeoTitle(draftMeta),
+                      seoDescription: buildQuestionSeoDescription(draftMeta),
+                      sourceDb: "doubt_flywheel",
                       keywords: doubt.questionText
                         .toLowerCase()
                         .split(/\W+/)

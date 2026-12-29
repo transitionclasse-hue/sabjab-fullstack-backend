@@ -8,7 +8,14 @@ import {
   EduPaper,
   EduTestSeries,
   EduCenter,
+  EduSchoolItem,
 } from "./src/models/education.js";
+import {
+  buildQuestionSlug,
+  buildQuestionSeoTitle,
+  buildQuestionSeoDescription,
+  buildQuestionImageAlt,
+} from "./src/utils/eduSlug.js";
 
 /**
  * Idempotent seed script for Sabjab Education collections ONLY.
@@ -626,7 +633,17 @@ const run = async () => {
     await EduPaper.findOneAndUpdate({ paperId: p.paperId }, { $set: p }, { upsert: true });
   }
   for (const q of QUESTIONS) {
-    await EduQuestion.findOneAndUpdate({ questionCode: q.questionCode }, { $set: q }, { upsert: true });
+    const enriched = {
+      ...q,
+      slug: q.slug || buildQuestionSlug(q.question, q.questionCode),
+      board: q.board || "All Boards",
+      ocrText: q.ocrText || q.question,
+      seoTitle: q.seoTitle || buildQuestionSeoTitle(q),
+      seoDescription: q.seoDescription || buildQuestionSeoDescription(q),
+      imageAlt: q.imageAlt || buildQuestionImageAlt(q),
+      sourceDb: "mongodb",
+    };
+    await EduQuestion.findOneAndUpdate({ questionCode: q.questionCode }, { $set: enriched }, { upsert: true });
   }
 
   const CENTERS = [
@@ -652,6 +669,158 @@ const run = async () => {
   ];
   for (const ctr of CENTERS) {
     await EduCenter.findOneAndUpdate({ centerId: ctr.centerId }, { $set: ctr }, { upsert: true });
+  }
+
+  const SCHOOL_ITEMS = [
+    {
+      itemId: "bk-ncert-10-full",
+      name: "Class 10 Complete NCERT Textbook Set (Maths, Science, SST, English)",
+      itemType: "books",
+      schoolName: "All CBSE & State Schools",
+      board: "CBSE",
+      classLabel: "Class 10",
+      price: 899,
+      mrp: 1150,
+      unit: "Full Set (10 Books)",
+      description: "Latest rationalized syllabus NCERT set packed for board exam preparation.",
+      stock: 40,
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      latitude: 26.2183,
+      longitude: 78.1828,
+    },
+    {
+      itemId: "bk-ncert-12-pcm",
+      name: "Class 12 PCM NCERT + Exemplar Combo Set",
+      itemType: "books",
+      schoolName: "All CBSE / MPBSE / RBSE Schools",
+      board: "CBSE",
+      classLabel: "Class 12",
+      price: 1299,
+      mrp: 1650,
+      unit: "Combo Pack",
+      description: "Physics, Chemistry & Mathematics textbooks plus quick-revision formula sheets.",
+      stock: 30,
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      latitude: 26.2183,
+      longitude: 78.1828,
+    },
+    {
+      itemId: "bk-rbse-10-guide",
+      name: "RBSE Class 10 Board Solved Papers & Model Bank",
+      itemType: "books",
+      schoolName: "Rajasthan Board (RBSE) Schools",
+      board: "RBSE",
+      classLabel: "Class 10",
+      price: 399,
+      mrp: 520,
+      unit: "1 Book Set",
+      description: "Rajasthan Board pattern previous year solved papers and chapter tests.",
+      stock: 50,
+      city: "Jaipur",
+      state: "Rajasthan",
+      pincode: "302001",
+      latitude: 26.9124,
+      longitude: 75.7873,
+    },
+    {
+      itemId: "uni-white-shirt-trouser",
+      name: "Standard School Uniform — White Shirt & Navy Trousers / Skirt",
+      itemType: "uniforms",
+      schoolName: "All Partner Schools (Select Size)",
+      board: "All",
+      classLabel: "All Classes",
+      price: 749,
+      mrp: 999,
+      unit: "1 Pair",
+      sizes: ["26", "28", "30", "32", "34", "36", "S", "M", "L", "XL"],
+      description: "Breathable cotton-blend durable uniform fabric tailored for daily school wear.",
+      stock: 60,
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      latitude: 26.2183,
+      longitude: 78.1828,
+    },
+    {
+      itemId: "uni-sports-tracksuit",
+      name: "House Sports T-Shirt & Track Pant Set",
+      itemType: "uniforms",
+      schoolName: "All Schools",
+      board: "All",
+      classLabel: "All Classes",
+      price: 599,
+      mrp: 799,
+      unit: "1 Set",
+      sizes: ["28", "30", "32", "34", "36", "S", "M", "L"],
+      description: "Lightweight sports uniform kit available in Red, Blue, Green & Yellow house colours.",
+      stock: 45,
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      latitude: 26.2183,
+      longitude: 78.1828,
+    },
+    {
+      itemId: "st-notebook-pack-12",
+      name: "Single-Line & Practical Notebook Bundle (12 Registers, 240 Pages)",
+      itemType: "stationery",
+      schoolName: "All Schools",
+      board: "All",
+      classLabel: "All Classes",
+      price: 499,
+      mrp: 660,
+      unit: "Pack of 12",
+      description: "High-brightness smooth pages with strong stitched binding for full academic year.",
+      stock: 100,
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      latitude: 26.2183,
+      longitude: 78.1828,
+    },
+    {
+      itemId: "bag-school-ergo",
+      name: "Ergonomic Water-Resistant School Backpack (32L)",
+      itemType: "bags",
+      schoolName: "All Schools",
+      board: "All",
+      classLabel: "All Classes",
+      price: 899,
+      mrp: 1399,
+      unit: "1 Bag",
+      description: "3 padded compartments, bottle holder, lumbar support for heavy textbook loads.",
+      stock: 35,
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      latitude: 26.2183,
+      longitude: 78.1828,
+    },
+    {
+      itemId: "lab-geometry-science-kit",
+      name: "Board Exam Geometry Box + Practical Lab Record Kit",
+      itemType: "lab_kits",
+      schoolName: "All CBSE & State Schools",
+      board: "All",
+      classLabel: "Class 10",
+      price: 349,
+      mrp: 450,
+      unit: "1 Kit",
+      description: "Precision compass set, practical file, graph sheets & exam-ready stationery pouch.",
+      stock: 80,
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      latitude: 26.2183,
+      longitude: 78.1828,
+    },
+  ];
+  for (const item of SCHOOL_ITEMS) {
+    await EduSchoolItem.findOneAndUpdate({ itemId: item.itemId }, { $set: item }, { upsert: true });
   }
 
   console.log("✅ Seeded Sabjab Education collections cleanly.");

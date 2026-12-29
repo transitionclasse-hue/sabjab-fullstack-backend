@@ -89,6 +89,20 @@ const eduQuestionSchema = new mongoose.Schema(
       hinglish: { type: String, default: "" },
     },
     ncertRef: { type: String, default: "" },
+    slug: { type: String, trim: true, lowercase: true, unique: true, sparse: true },
+    board: { type: String, default: "All Boards", trim: true },
+    imageUrl: { type: String, default: "", trim: true },
+    imageAlt: { type: String, default: "", trim: true },
+    ocrText: { type: String, default: "" },
+    seoTitle: { type: String, default: "", trim: true },
+    seoDescription: { type: String, default: "", trim: true },
+    tags: [{ type: String }],
+    sourceDb: {
+      type: String,
+      enum: ["mongodb", "hostinger_mysql", "doubt_flywheel"],
+      default: "mongodb",
+    },
+    views: { type: Number, default: 0 },
     isPyq: { type: Boolean, default: false },
     paperId: { type: String, default: "" },
     similarCodes: [{ type: String }],
@@ -104,6 +118,18 @@ const eduQuestionSchema = new mongoose.Schema(
 eduQuestionSchema.index({ exam: 1, subject: 1, chapter: 1, status: 1 });
 eduQuestionSchema.index({ isPyq: 1, exam: 1, year: -1 });
 eduQuestionSchema.index({ keywords: 1 });
+eduQuestionSchema.index({ status: 1, updatedAt: -1 });
+eduQuestionSchema.index(
+  {
+    question: "text",
+    ocrText: "text",
+    answer: "text",
+    chapter: "text",
+    subject: "text",
+    keywords: "text",
+  },
+  { name: "edu_question_text_search" }
+);
 
 const eduStudyMaterialSchema = new mongoose.Schema(
   {
@@ -379,6 +405,41 @@ const eduCenterSchema = new mongoose.Schema(
 eduCenterSchema.index({ state: 1, city: 1, isActive: 1 });
 eduCenterSchema.index({ pincode: 1 });
 
+const eduSchoolItemSchema = new mongoose.Schema(
+  {
+    itemId: { type: String, required: true, unique: true, trim: true },
+    name: { type: String, required: true, trim: true },
+    itemType: {
+      type: String,
+      enum: ["books", "uniforms", "stationery", "bags", "lab_kits"],
+      required: true,
+      default: "books",
+    },
+    schoolName: { type: String, default: "All Schools", trim: true },
+    board: { type: String, default: "All", trim: true },
+    classLabel: { type: String, default: "All Classes", trim: true },
+    brand: { type: String, default: "Sabjab Education" },
+    price: { type: Number, required: true },
+    mrp: { type: Number, default: 0 },
+    unit: { type: String, default: "1 Set" },
+    sizes: [{ type: String }],
+    image: { type: String, default: "" },
+    description: { type: String, default: "" },
+    stock: { type: Number, default: 50 },
+    city: { type: String, default: "Gwalior", trim: true },
+    state: { type: String, default: "Madhya Pradesh", trim: true },
+    pincode: { type: String, default: "474020", trim: true },
+    latitude: { type: Number, default: 26.2183 },
+    longitude: { type: Number, default: 78.1828 },
+    productRef: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+eduSchoolItemSchema.index({ itemType: 1, state: 1, city: 1, isActive: 1 });
+eduSchoolItemSchema.index({ schoolName: 1, classLabel: 1 });
+
 export const EduCourse =
   mongoose.models.EduCourse || mongoose.model("EduCourse", eduCourseSchema);
 export const EduQuestion =
@@ -413,3 +474,6 @@ export const EduEnrollment =
   mongoose.model("EduEnrollment", eduEnrollmentSchema);
 export const EduCenter =
   mongoose.models.EduCenter || mongoose.model("EduCenter", eduCenterSchema);
+export const EduSchoolItem =
+  mongoose.models.EduSchoolItem ||
+  mongoose.model("EduSchoolItem", eduSchoolItemSchema);

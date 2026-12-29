@@ -37,6 +37,7 @@ import {
   EduSprintLog,
   EduEnrollment,
   EduCenter,
+  EduSchoolItem,
 } from "./education.js";
 
 export {
@@ -81,4 +82,5 @@ export {
   EduSprintLog,
   EduEnrollment,
   EduCenter,
+  EduSchoolItem,
 };

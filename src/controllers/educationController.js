@@ -15,7 +15,15 @@ import {
   EduSprintLog,
   EduEnrollment,
   EduCenter,
+  EduSchoolItem,
 } from "../models/education.js";
+import {
+  SITE_URL,
+  buildQuestionSlug,
+  buildQuestionSeoTitle,
+  buildQuestionSeoDescription,
+  buildQuestionImageAlt,
+} from "../utils/eduSlug.js";
 import Ticket from "../models/ticket.js";
 import SupportMessage from "../models/supportMessage.js";
 
@@ -51,31 +59,99 @@ const escapeRegex = (str = "") => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const todayKey = () => new Date().toISOString().slice(0, 10);
 
-const formatQuestionForClient = (doc) => ({
-  id: doc.questionCode || String(doc._id),
-  questionCode: doc.questionCode,
-  exam: doc.exam,
-  examLabel: doc.examLabel || doc.exam.toUpperCase(),
-  subject: doc.subject,
-  chapter: doc.chapter || "General",
-  topic: doc.topic || "",
-  year: doc.year || "",
-  marks: doc.marks ?? 4,
-  negativeMarks: doc.negativeMarks ?? 1,
-  difficulty: doc.difficulty || "Medium",
-  type: doc.type || "MCQ",
-  question: doc.question,
-  options: doc.options || [],
-  correctOptionIndex: doc.correctOptionIndex ?? 0,
-  answer: doc.answer,
-  hints: doc.hints || [],
-  steps: doc.steps || [],
-  solutions: doc.solutions || {},
-  ncertRef: doc.ncertRef || "",
-  isPyq: Boolean(doc.isPyq),
-  paperId: doc.paperId || "",
-  similarCodes: doc.similarCodes || [],
-});
+const formatQuestionForClient = (doc) => {
+  const slug = doc.slug || buildQuestionSlug(doc.question, doc.questionCode || String(doc._id));
+  const examLabel = doc.examLabel || (doc.exam ? doc.exam.toUpperCase() : "EXAM");
+  const base = {
+    id: doc.questionCode || String(doc._id),
+    questionCode: doc.questionCode,
+    slug,
+    exam: doc.exam,
+    examLabel,
+    board: doc.board || "All Boards",
+    subject: doc.subject,
+    chapter: doc.chapter || "General",
+    topic: doc.topic || "",
+    year: doc.year || "",
+    marks: doc.marks ?? 4,
+    negativeMarks: doc.negativeMarks ?? 1,
+    difficulty: doc.difficulty || "Medium",
+    type: doc.type || "MCQ",
+    question: doc.question,
+    options: doc.options || [],
+    correctOptionIndex: doc.correctOptionIndex ?? 0,
+    answer: doc.answer,
+    keywords: doc.keywords || [],
+    tags: doc.tags || [],
+    hints: doc.hints || [],
+    steps: doc.steps || [],
+    solutions: doc.solutions || {},
+    ncertRef: doc.ncertRef || "",
+    imageUrl: doc.imageUrl || "",
+    imageAlt: buildQuestionImageAlt({ ...doc, examLabel }),
+    ocrText: doc.ocrText || "",
+    seoTitle: buildQuestionSeoTitle({ ...doc, examLabel }),
+    seoDescription: buildQuestionSeoDescription(doc),
+    canonicalUrl: `${SITE_URL}/question/${encodeURIComponent(slug)}`,
+    cardImageUrl: doc.imageUrl || `${SITE_URL}/question-image/${encodeURIComponent(slug)}.svg`,
+    sourceDb: doc.sourceDb || "mongodb",
+    views: doc.views || 0,
+    isPyq: Boolean(doc.isPyq),
+    paperId: doc.paperId || "",
+    similarCodes: doc.similarCodes || [],
+    updatedAt: doc.updatedAt || doc.createdAt || new Date(),
+  };
+  return base;
+};
+
+const fetchMatchingCandidates = async (filter, query, maxLimit = 300) => {
+  const cleaned = String(query || "").trim();
+  if (!cleaned) {
+    return EduQuestion.find(filter).sort({ updatedAt: -1 }).limit(maxLimit).lean();
+  }
+  const tokens = cleaned
+    .toLowerCase()
+    .split(/[^\w\d]+/)
+    .filter((t) => t.length > 2)
+    .slice(0, 8);
+
+  let docs = [];
+  try {
+    docs = await EduQuestion.find(
+      { ...filter, $text: { $search: cleaned } },
+      { score: { $meta: "textScore" } }
+    )
+      .sort({ score: { $meta: "textScore" } })
+      .limit(maxLimit)
+      .lean();
+  } catch {
+    // Text index may not be built yet on a fresh collection — fall through to regex
+  }
+
+  if (docs.length < 15 && tokens.length > 0) {
+    const rxList = tokens.map((t) => new RegExp(escapeRegex(t), "i"));
+    const extra = await EduQuestion.find({
+      ...filter,
+      $or: [
+        { question: { $in: rxList } },
+        { ocrText: { $in: rxList } },
+        { keywords: { $in: rxList } },
+        { chapter: { $in: rxList } },
+      ],
+    })
+      .limit(maxLimit)
+      .lean();
+    const seen = new Set(docs.map((d) => String(d._id)));
+    for (const e of extra) {
+      if (!seen.has(String(e._id))) docs.push(e);
+    }
+  }
+
+  if (docs.length === 0) {
+    docs = await EduQuestion.find(filter).sort({ updatedAt: -1 }).limit(maxLimit).lean();
+  }
+  return docs;
+};
 
 const scoreQuestionsByQuery = (questions, query) => {
   const cleaned = String(query || "").toLowerCase().trim();
@@ -85,20 +161,25 @@ const scoreQuestionsByQuery = (questions, query) => {
     .map((q) => {
       const hay = [
         q.question,
+        q.ocrText,
         q.answer,
         q.subject,
         q.chapter,
         q.topic,
+        q.board,
         q.examLabel,
         ...(q.keywords || []),
+        ...(q.tags || []),
       ]
         .join(" ")
         .toLowerCase();
       let score = 0;
-      if (hay.includes(cleaned)) score += 10;
+      if (hay.includes(cleaned)) score += 12;
       for (const token of tokens) {
         if ((q.keywords || []).some((k) => k.toLowerCase().includes(token))) score += 4;
+        if ((q.tags || []).some((t) => t.toLowerCase().includes(token))) score += 3;
         if (q.question.toLowerCase().includes(token)) score += 3;
+        if ((q.ocrText || "").toLowerCase().includes(token)) score += 3;
         if ((q.chapter || "").toLowerCase().includes(token)) score += 2;
         if (q.answer.toLowerCase().includes(token)) score += 1;
       }
@@ -305,7 +386,7 @@ export const searchQuestions = async (req, reply) => {
     }
     if (exam && exam !== "all") filter.exam = exam;
 
-    const candidates = await EduQuestion.find(filter).limit(300).lean();
+    const candidates = await fetchMatchingCandidates(filter, q, 300);
     const ranked = scoreQuestionsByQuery(candidates, q).slice(0, 15);
     return reply.send({
       success: true,
@@ -350,7 +431,7 @@ export const scanQuestion = async (req, reply) => {
     }
     if (exam && exam !== "all") filter.exam = exam;
 
-    const candidates = await EduQuestion.find(filter).limit(300).lean();
+    const candidates = await fetchMatchingCandidates(filter, extractedText, 300);
     const ranked = scoreQuestionsByQuery(candidates, extractedText).slice(0, 10);
 
     return reply.send({
@@ -1132,6 +1213,372 @@ export const listOfflineCenters = async (req, reply) => {
       });
 
     return reply.send({ success: true, centers });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* =====================================================
+   NEARBY SCHOOL STORE (Books, Uniforms, Stationery & Lab Kits)
+===================================================== */
+
+export const listSchoolStoreItems = async (req, reply) => {
+  try {
+    const { itemType, state, city, pincode, classLabel, school, q, lat, lng } =
+      req.query || {};
+    const filter = { isActive: true };
+    if (itemType && itemType !== "all") filter.itemType = itemType;
+    if (state && state !== "all" && state !== "All India") {
+      filter.$or = [
+        { state: new RegExp(`^${escapeRegex(String(state).trim())}$`, "i") },
+        { state: "All India" },
+      ];
+    }
+    if (city && String(city).trim()) {
+      filter.city = new RegExp(escapeRegex(String(city).trim()), "i");
+    }
+    if (pincode && String(pincode).trim()) {
+      filter.pincode = new RegExp(`^${escapeRegex(String(pincode).trim())}`);
+    }
+    if (classLabel && classLabel !== "All Classes" && classLabel !== "all") {
+      filter.classLabel = new RegExp(escapeRegex(String(classLabel).trim()), "i");
+    }
+    if (school && String(school).trim()) {
+      filter.schoolName = new RegExp(escapeRegex(String(school).trim()), "i");
+    }
+    if (q && String(q).trim()) {
+      const rx = new RegExp(escapeRegex(String(q).trim()), "i");
+      filter.$and = [
+        ...(filter.$and || []),
+        {
+          $or: [
+            { name: rx },
+            { schoolName: rx },
+            { board: rx },
+            { classLabel: rx },
+            { city: rx },
+            { pincode: rx },
+            { description: rx },
+          ],
+        },
+      ];
+    }
+
+    const docs = await EduSchoolItem.find(filter).sort({ createdAt: -1 }).lean();
+    const userLat = lat !== undefined && lat !== "" ? Number(lat) : NaN;
+    const userLng = lng !== undefined && lng !== "" ? Number(lng) : NaN;
+    const hasCoords = Number.isFinite(userLat) && Number.isFinite(userLng);
+
+    const items = docs
+      .map((item) => {
+        const distanceKm =
+          hasCoords && Number.isFinite(item.latitude) && Number.isFinite(item.longitude)
+            ? haversineKm(userLat, userLng, item.latitude, item.longitude)
+            : null;
+        return {
+          ...item,
+          id: item.productRef ? String(item.productRef) : item.itemId,
+          _id: item.productRef ? String(item.productRef) : String(item._id),
+          distanceKm,
+        };
+      })
+      .sort((a, b) => {
+        if (hasCoords) return (a.distanceKm ?? 99999) - (b.distanceKm ?? 99999);
+        return (a.name || "").localeCompare(b.name || "");
+      });
+
+    return reply.send({ success: true, items });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* =====================================================
+   SEO / GOOGLE LENS QUESTION PAGES & DUAL-DB SYNC
+===================================================== */
+
+const escapeXml = (str = "") =>
+  String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+
+const wrapSvgLines = (text = "", maxChars = 48, maxLines = 7) => {
+  const words = String(text || "").replace(/\s+/g, " ").trim().split(" ");
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (candidate.length <= maxChars) {
+      line = candidate;
+    } else {
+      if (line) lines.push(line);
+      line = word.length > maxChars ? `${word.slice(0, maxChars - 1)}…` : word;
+      if (lines.length >= maxLines - 1) break;
+    }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  return lines;
+};
+
+export const getQuestionBySlug = async (req, reply) => {
+  try {
+    const raw = String(req.params?.slug || "").trim().toLowerCase();
+    if (!raw) {
+      return reply.code(400).send({ success: false, message: "slug is required" });
+    }
+    const filter = {
+      status: "published",
+      $or: [{ slug: raw }, { questionCode: raw }],
+    };
+    let doc = await EduQuestion.findOneAndUpdate(
+      filter,
+      { $inc: { views: 1 } },
+      { new: true }
+    ).lean();
+
+    if (!doc) {
+      // Fallback: match computed slug suffix (e.g. legacy seeded question without slug saved yet)
+      const tail = raw.split("-").slice(-3).join("-");
+      const maybe = await EduQuestion.findOne({
+        status: "published",
+        questionCode: new RegExp(`${escapeRegex(tail)}$`, "i"),
+      }).lean();
+      if (maybe && buildQuestionSlug(maybe.question, maybe.questionCode) === raw) {
+        doc = maybe;
+      }
+    }
+
+    if (!doc) {
+      return reply.code(404).send({ success: false, message: "Question not found" });
+    }
+
+    const relatedDocs = await EduQuestion.find({
+      status: "published",
+      _id: { $ne: doc._id },
+      $or: [
+        { chapter: doc.chapter, subject: doc.subject },
+        { subject: doc.subject, exam: doc.exam },
+      ],
+    })
+      .sort({ views: -1, updatedAt: -1 })
+      .limit(6)
+      .lean();
+
+    return reply.send({
+      success: true,
+      question: formatQuestionForClient(doc),
+      relatedQuestions: relatedDocs.map(formatQuestionForClient),
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getQuestionsSeoFeed = async (req, reply) => {
+  try {
+    const page = Math.max(1, Number(req.query?.page) || 1);
+    const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
+    const updatedSince = req.query?.updatedSince ? new Date(String(req.query.updatedSince)) : null;
+
+    const filter = { status: "published" };
+    if (updatedSince && !Number.isNaN(updatedSince.getTime())) {
+      filter.updatedAt = { $gte: updatedSince };
+    }
+
+    const [total, docs] = await Promise.all([
+      EduQuestion.countDocuments(filter),
+      EduQuestion.find(filter)
+        .sort({ updatedAt: 1, _id: 1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+    ]);
+
+    return reply.send({
+      success: true,
+      page,
+      limit,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / limit)),
+      questions: docs.map(formatQuestionForClient),
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getQuestionsSitemapXml = async (req, reply) => {
+  try {
+    const docs = await EduQuestion.find({ status: "published" })
+      .sort({ updatedAt: -1 })
+      .limit(10000)
+      .select("questionCode slug question exam examLabel subject imageUrl imageAlt updatedAt createdAt")
+      .lean();
+
+    const urls = docs.map((d) => {
+      const slug = d.slug || buildQuestionSlug(d.question, d.questionCode || String(d._id));
+      const loc = `${SITE_URL}/question/${encodeURIComponent(slug)}`;
+      const lastmod = new Date(d.updatedAt || d.createdAt || Date.now()).toISOString().slice(0, 10);
+      const imgLoc = d.imageUrl || `${SITE_URL}/question-image/${encodeURIComponent(slug)}.svg`;
+      const imgTitle = escapeXml(buildQuestionImageAlt(d));
+      return `  <url>
+    <loc>${escapeXml(loc)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+    <image:image>
+      <image:loc>${escapeXml(imgLoc)}</image:loc>
+      <image:title>${imgTitle}</image:title>
+    </image:image>
+  </url>`;
+    });
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.join("\n")}
+</urlset>`;
+
+    reply.header("Content-Type", "application/xml; charset=utf-8");
+    reply.header("Cache-Control", "public, max-age=1800");
+    return reply.send(xml);
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getQuestionCardSvg = async (req, reply) => {
+  try {
+    const raw = String(req.params?.slug || "").replace(/\.(svg|png)$/i, "").trim().toLowerCase();
+    const doc = await EduQuestion.findOne({
+      status: "published",
+      $or: [{ slug: raw }, { questionCode: raw }],
+    }).lean();
+
+    if (!doc) {
+      return reply.code(404).send("Question not found");
+    }
+
+    const qLines = wrapSvgLines(doc.question, 50, 6);
+    const badge = `${doc.examLabel || (doc.exam || "").toUpperCase()} • ${doc.subject || "Education"}`;
+    const optLabels = ["A", "B", "C", "D"];
+    const options = Array.isArray(doc.options) ? doc.options.slice(0, 4) : [];
+
+    let y = 175;
+    const qTextEls = qLines
+      .map((ln) => {
+        const el = `<text x="64" y="${y}" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#0F172A">${escapeXml(ln)}</text>`;
+        y += 42;
+        return el;
+      })
+      .join("\n  ");
+
+    let optY = Math.max(y + 24, 340);
+    const optEls = options
+      .map((opt, idx) => {
+        const txt = `${optLabels[idx]}. ${String(opt).slice(0, 68)}`;
+        const el = `<rect x="64" y="${optY - 30}" width="1072" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="82" y="${optY}" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#1E293B">${escapeXml(txt)}</text>`;
+        optY += 56;
+        return el;
+      })
+      .join("\n  ");
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#EFF6FF"/>
+  <rect x="28" y="28" width="1144" height="574" rx="28" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="3"/>
+  <rect x="64" y="64" width="380" height="46" rx="23" fill="#1D4ED8"/>
+  <text x="88" y="95" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">${escapeXml(badge.slice(0, 32))}</text>
+  <text x="1136" y="95" text-anchor="end" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#1D4ED8">Sabjab Education</text>
+  ${qTextEls}
+  ${optEls}
+  <line x1="64" y1="538" x2="1136" y2="538" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="64" y="574" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#047857">Free 3-Step Hints &amp; Full Answer → sabjab.com</text>
+</svg>`;
+
+    reply.header("Content-Type", "image/svg+xml; charset=utf-8");
+    reply.header("Cache-Control", "public, max-age=86400");
+    return reply.send(svg);
+  } catch (error) {
+    return reply.code(500).send(error.message);
+  }
+};
+
+export const syncQuestionsFromHostinger = async (req, reply) => {
+  try {
+    const expectedKey = process.env.EDU_SYNC_KEY;
+    if (!expectedKey) {
+      return reply.code(503).send({
+        success: false,
+        message: "EDU_SYNC_KEY is not configured on the backend server.",
+      });
+    }
+    const provided = String(req.headers["x-sync-key"] || "");
+    const a = Buffer.from(provided);
+    const b = Buffer.from(expectedKey);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      return reply.code(401).send({ success: false, message: "Invalid sync key" });
+    }
+
+    const incoming = Array.isArray(req.body?.questions) ? req.body.questions.slice(0, 200) : [];
+    if (incoming.length === 0) {
+      return reply.code(400).send({ success: false, message: "questions array is required" });
+    }
+
+    const validExams = new Set(["class10", "class12", "jee", "neet", "foundation"]);
+    const validTypes = new Set(["MCQ", "Subjective", "Numerical"]);
+    let upserted = 0;
+
+    for (const raw of incoming) {
+      if (!raw?.question || !raw?.answer) continue;
+      const questionCode = String(raw.questionCode || raw.question_code || `hm-${Date.now()}-${upserted}`).trim();
+      const exam = validExams.has(raw.exam) ? raw.exam : "class12";
+      const slug = raw.slug || buildQuestionSlug(raw.question, questionCode);
+
+      await EduQuestion.findOneAndUpdate(
+        { questionCode },
+        {
+          $set: {
+            questionCode,
+            slug: slug.toLowerCase(),
+            exam,
+            examLabel: raw.examLabel || raw.exam_label || exam.toUpperCase(),
+            board: raw.board || "All Boards",
+            subject: String(raw.subject || "General").trim(),
+            chapter: String(raw.chapter || "General").trim(),
+            topic: String(raw.topic || "").trim(),
+            year: String(raw.year || ""),
+            marks: Number(raw.marks) || 4,
+            difficulty: ["Easy", "Medium", "Hard"].includes(raw.difficulty) ? raw.difficulty : "Medium",
+            type: validTypes.has(raw.type) ? raw.type : "Subjective",
+            question: String(raw.question).trim(),
+            options: Array.isArray(raw.options) ? raw.options : [],
+            correctOptionIndex: Number(raw.correctOptionIndex ?? raw.correct_option_index) || 0,
+            answer: String(raw.answer).trim(),
+            keywords: Array.isArray(raw.keywords) ? raw.keywords : [],
+            tags: Array.isArray(raw.tags) ? raw.tags : [],
+            hints: Array.isArray(raw.hints) ? raw.hints : [],
+            steps: Array.isArray(raw.steps) ? raw.steps : [],
+            solutions: raw.solutions && typeof raw.solutions === "object" ? raw.solutions : {},
+            ncertRef: String(raw.ncertRef || raw.ncert_ref || ""),
+            imageUrl: String(raw.imageUrl || raw.image_url || ""),
+            imageAlt: buildQuestionImageAlt(raw),
+            ocrText: String(raw.ocrText || raw.ocr_text || raw.question || ""),
+            seoTitle: buildQuestionSeoTitle(raw),
+            seoDescription: buildQuestionSeoDescription(raw),
+            sourceDb: "hostinger_mysql",
+            status: raw.status === "draft" ? "draft" : "published",
+          },
+        },
+        { upsert: true }
+      );
+      upserted += 1;
+    }
+
+    return reply.send({ success: true, upserted });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
