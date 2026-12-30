@@ -152,6 +152,128 @@ const summarizeQuestionTypes = (items = []) => {
     .join(" • ");
 };
 
+const splitMatchTokens = (block = "", regex) => {
+  const src = String(block || "").trim();
+  if (!src) return [];
+  const matches = [];
+  let m;
+  const re = new RegExp(regex.source, regex.flags.includes("g") ? regex.flags : `${regex.flags}g`);
+  while ((m = re.exec(src)) !== null) {
+    matches.push({ index: m.index, end: m.index + m[0].length, key: m[2] || m[1] });
+  }
+  if (matches.length < 2) return [];
+  return matches.map((cur, i) => {
+    const rawEnd = i + 1 < matches.length ? matches[i + 1].index : src.length;
+    return { key: cur.key, text: src.slice(cur.end, rawEnd).replace(/[\s,;]+$/, "").trim() };
+  });
+};
+
+const formatQuestionHtml = (rawText = "", escHtml) => {
+  const text = String(rawText || "").trim();
+  if (!text) return "";
+
+  // 1. Assertion (A) / Reason (R)
+  const arMatch = text.match(/^(?:([\s\S]*?)\s+)?Assertion\s*\(A\)\s*:\s*([\s\S]+?)\s*Reason\s*\(R\)\s*:\s*([\s\S]+)$/i);
+  if (arMatch) {
+    const intro = (arMatch[1] || "").trim();
+    return `${intro ? `<div class="qprompt">${escHtml(intro)}</div>` : ""}<div class="ar-stack"><div class="ar-box ar-a"><span>ASSERTION (A)</span>${escHtml(arMatch[2].trim())}</div><div class="ar-box ar-r"><span>REASON (R)</span>${escHtml(arMatch[3].trim())}</div></div>`;
+  }
+
+  const getHeaders = (prompt) => {
+    const hm = String(prompt).match(/Match\s+(Column\s+[A-Z0-9I]+(?:\s*\([^)]+\))?)\s+with\s+(Column\s+[A-Z0-9I]+(?:\s*\([^)]+\))?)/i);
+    return hm ? [hm[1].trim(), hm[2].trim()] : ["Column A", "Column B"];
+  };
+  const renderTbl = (prompt, leftH, rightH, rows) =>
+    `<div class="qprompt">${escHtml(prompt)}</div><table class="mtbl"><thead><tr><th>${escHtml(leftH)}</th><th>${escHtml(rightH)}</th></tr></thead><tbody>${rows
+      .map(
+        (r) =>
+          `<tr><td>${r.lk ? `<strong class="mk-l">${escHtml(r.lk)}</strong> ` : ""}${escHtml(r.lt)}</td><td>${r.rk ? `<strong class="mk-r">${escHtml(r.rk)}</strong> ` : ""}${escHtml(r.rt)}</td></tr>`
+      )
+      .join("")}</tbody></table>`;
+
+  const parsePairBlocks = (leftBlock, rightBlock) => {
+    const leftItems = splitMatchTokens(leftBlock, /(?:^|[,;]\s*)([A-Za-z]|[ivxIVX]{1,4})\.\s+/);
+    const hasParen = /\(\s*(?:i|ii|iii|iv|v|vi|I|II|III|IV|V|VI|[1-6])\s*\)/.test(rightBlock);
+    let rightItems = hasParen
+      ? splitMatchTokens(rightBlock, /(?:^|[,;\s]+)\(\s*(i{1,3}|iv|v|vi|I{1,3}|IV|V|VI|[1-6])\s*\)\s+/)
+      : [];
+    if (rightItems.length < 2) {
+      rightItems = splitMatchTokens(rightBlock, /(?:^|[,;]\s*|\s+)(i{1,3}|iv|v|vi|I{1,3}|IV|V|VI|[1-6]|[a-z])\.\s+/);
+    }
+    return { leftItems, rightItems, hasParen };
+  };
+
+  // 2. Pipe-separated Match Columns
+  if (/match/i.test(text) && text.includes("|")) {
+    const ci = text.indexOf(":");
+    const prompt = ci > -1 ? text.slice(0, ci + 1).trim() : "Match the following:";
+    const [lp, rp] = (ci > -1 ? text.slice(ci + 1) : text).split("|");
+    const { leftItems, rightItems, hasParen } = parsePairBlocks(lp, rp);
+    if (leftItems.length >= 2 && rightItems.length >= 2) {
+      const [lh, rh] = getHeaders(prompt);
+      const max = Math.max(leftItems.length, rightItems.length);
+      const rows = Array.from({ length: max }, (_, i) => ({
+        lk: leftItems[i] ? `${leftItems[i].key}.` : "",
+        lt: (leftItems[i]?.text || "").replace(/\.$/, ""),
+        rk: rightItems[i] ? (hasParen ? `(${rightItems[i].key})` : `${rightItems[i].key}.`) : "",
+        rt: (rightItems[i]?.text || "").replace(/\.$/, ""),
+      }));
+      return renderTbl(prompt, lh, rh, rows);
+    }
+  }
+
+  // 3 & 4. Multi-line Match Columns (paired or 2-block)
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (lines.length >= 3 && /match/i.test(lines[0])) {
+    const paired = [];
+    for (const ln of lines.slice(1)) {
+      const pm = ln.match(/^([A-Za-z0-9]+)\.\s+(.+?)\s+[—–]\s+([ivxIVX0-9]+)\.\s+(.+)$/);
+      if (pm) paired.push({ lk: `${pm[1]}.`, lt: pm[2].trim(), rk: `${pm[3]}.`, rt: pm[4].trim() });
+    }
+    const [lh, rh] = getHeaders(lines[0]);
+    if (paired.length >= 2) return renderTbl(lines[0], lh, rh, paired);
+
+    const { leftItems, rightItems, hasParen } = parsePairBlocks(lines[1], lines.slice(2).join(" "));
+    if (leftItems.length >= 2 && rightItems.length >= 2) {
+      const max = Math.max(leftItems.length, rightItems.length);
+      const rows = Array.from({ length: max }, (_, i) => ({
+        lk: leftItems[i] ? `${leftItems[i].key}.` : "",
+        lt: leftItems[i]?.text || "",
+        rk: rightItems[i] ? (hasParen ? `(${rightItems[i].key})` : `${rightItems[i].key}.`) : "",
+        rt: rightItems[i]?.text || "",
+      }));
+      return renderTbl(lines[0], lh, rh, rows);
+    }
+  }
+
+  // 5. Bullet 2-col table
+  const bRows = lines
+    .filter((l) => /^•\s+/.test(l) && /\s+[—–]\s+/.test(l))
+    .map((l) => {
+      const parts = l.replace(/^•\s+/, "").split(/\s+[—–]\s+/);
+      return { lk: "", lt: (parts[0] || "").trim(), rk: "", rt: parts.slice(1).join(" — ").trim() };
+    });
+  if (bRows.length >= 2) {
+    const prompt = lines.filter((l) => !/^•\s+/.test(l)).join(" ").trim() || "Complete the table:";
+    return renderTbl(prompt, "Column A", "Column B", bRows);
+  }
+
+  // 6. Multi-statement MCQs
+  if (!/match/i.test(text) && !/\([ab]\)/i.test(text) && !/expand/i.test(text)) {
+    const idx = text.search(/\(\s*i\s*\)\s+/i);
+    if (idx > 10) {
+      const items = splitMatchTokens(text.slice(idx), /(?:^|\s+)\(\s*(i{1,3}|iv|v|vi|[1-6])\s*\)\s+/i);
+      if (items.length >= 3) {
+        return `<div class="qprompt">${escHtml(text.slice(0, idx).trim())}</div><div class="stmt-list">${items
+          .map((it) => `<div class="stmt-it"><b>(${escHtml(it.key)})</b> ${escHtml(it.text)}</div>`)
+          .join("")}</div>`;
+      }
+    }
+  }
+
+  return escHtml(text).replace(/\n/g, "<br/>");
+};
+
 const formatNcertPointer = (it = {}) => {
   if (it.ncertRef && (it.ncertPage || it.ncertLine)) {
     const extras = [];
@@ -254,7 +376,7 @@ export const renderSabjabBookletHtml = ({
                       <span class="m-pill">${it.marks || 1}M</span>
                     </div>
                   </div>
-                  <div class="qtext">${escHtml(it.question).replace(/\n/g, "<br/>")}</div>
+                  <div class="qtext">${formatQuestionHtml(it.question, escHtml)}</div>
                   ${opts}
                 </div>`;
               })
@@ -388,6 +510,21 @@ export const renderSabjabBookletHtml = ({
   .yr-pill { background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .m-pill { background: #f1f5f9; color: #0f172a; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
   .qtext { font-size: 13.5px; font-weight: 600; color: #0f172a; line-height: 1.5; }
+  .qprompt { font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+  .mtbl { width: 100%; border-collapse: collapse; margin: 4px 0 2px; border: 1.5px solid #cbd5e1; border-radius: 8px; overflow: hidden; font-size: 12.2px; }
+  .mtbl th { background: ${primary}; color: ${accent}; text-align: left; padding: 6px 9px; font-size: 11px; font-weight: 900; border-bottom: 2px solid ${accent}; }
+  .mtbl td { padding: 6px 9px; border-top: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top; font-weight: 600; color: #1e293b; }
+  .mtbl tr:nth-child(even) td { background: #f8fafc; }
+  .mtbl td:last-child, .mtbl th:last-child { border-right: none; }
+  .mk-l { color: ${primary}; } .mk-r { color: #1d4ed8; }
+  .ar-stack { display: flex; flex-direction: column; gap: 5px; margin: 2px 0; }
+  .ar-box { border-radius: 7px; padding: 6px 9px; font-size: 12.4px; font-weight: 600; border-left: 3.5px solid #4f46e5; background: #eef2ff; color: #0f172a; }
+  .ar-box span { display: inline-block; font-size: 9px; font-weight: 900; color: #ffffff; background: #4f46e5; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: 0.4px; }
+  .ar-r { border-left-color: #d97706; background: #fffbeb; }
+  .ar-r span { background: #d97706; }
+  .stmt-list { display: flex; flex-direction: column; gap: 3px; }
+  .stmt-it { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 8px; font-size: 12.2px; }
+  .stmt-it b { color: #1d4ed8; margin-right: 4px; }
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 8px; }
   .opt-item { display: flex; align-items: flex-start; gap: 7px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; font-size: 12.2px; color: #1e293b; }
   .opt-ltr { width: 19px; height: 19px; border-radius: 50%; background: #e2e8f0; color: #0f172a; font-weight: 900; font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
