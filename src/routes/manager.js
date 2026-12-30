@@ -127,6 +127,8 @@ import {
   listManagerEduCourses,
   updateManagerEduCourseStatus,
   deleteManagerEduCourse,
+  getManagerEduBranding,
+  updateManagerEduBranding,
 } from "../controllers/educationController.js";
 import {
   getManagerGigSchedules,
@@ -303,4 +305,6 @@ export const managerRoutes = async (fastify) => {
   fastify.get("/manager/edu/courses", AUTH, listManagerEduCourses);
   fastify.patch("/manager/edu/courses/:id/status", AUTH, updateManagerEduCourseStatus);
   fastify.delete("/manager/edu/courses/:id", AUTH, deleteManagerEduCourse);
+  fastify.get("/manager/edu/branding", AUTH, getManagerEduBranding);
+  fastify.put("/manager/edu/branding", AUTH, updateManagerEduBranding);
 };

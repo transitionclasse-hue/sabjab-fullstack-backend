@@ -30,6 +30,12 @@ import {
   buildQuestionSeoDescription,
   buildQuestionImageAlt,
 } from "../utils/eduSlug.js";
+import {
+  getEduBranding,
+  saveEduBranding,
+  renderSabjabBookletHtml,
+  DEFAULT_SABJAB_LOGO_SVG,
+} from "../utils/eduBranding.js";
 import Ticket from "../models/ticket.js";
 import SupportMessage from "../models/supportMessage.js";
 
@@ -790,14 +796,6 @@ export const exportQuestions = async (req, reply) => {
       }`;
     };
 
-    const groups = {};
-    items.forEach((it, idx) => {
-      const num = idx + 1;
-      const gKey = getGroupHeading(it);
-      if (!groups[gKey]) groups[gKey] = [];
-      groups[gKey].push({ ...it, num });
-    });
-
     const buildSwitchUrl = (overrides = {}) => {
       const sp = new URLSearchParams();
       Object.entries({ ...q, ...overrides }).forEach(([k, v]) => {
@@ -806,120 +804,31 @@ export const exportQuestions = async (req, reply) => {
       return `/api/questions/export?${sp.toString()}`;
     };
 
-    const sectionsHtml =
-      mode === "answerkey"
-        ? ""
-        : Object.entries(groups)
-            .map(([heading, list]) => {
-              const rows = list
-                .map((it) => {
-                  const opts =
-                    Array.isArray(it.options) && it.options.length > 0
-                      ? `<div class="opts">${it.options
-                          .map((o, oi) => `<div><strong>(${String.fromCharCode(65 + oi)})</strong> ${escHtml(o)}</div>`)
-                          .join("")}</div>`
-                      : "";
-                  return `<div class="qcard">
-                  <div class="qmeta"><span><strong>Q${it.num}.</strong> ${escHtml(it.topic)}${it.subtopic && it.subtopic !== it.topic ? ` › ${escHtml(it.subtopic)}` : ""}</span><span class="yr">[${escHtml(fmtExamYear(it))}] • ${it.marks}M</span></div>
-                  <div class="qtext">${escHtml(it.question).replace(/\n/g, "<br/>")}</div>
-                  ${opts}
-                </div>`;
-                })
-                .join("");
-              return `<section><h2>${escHtml(heading)} <small>(${list.length} Qs)</small></h2>${rows}</section>`;
-            })
-            .join("");
-
-    const keyGrid =
-      mode === "questions"
-        ? ""
-        : `<div class="keybox"><h2>Answer Key at a Glance</h2><div class="kgrid">${items
-            .map((it, i) => {
-              const lbl =
-                it.type === "MCQ" && Array.isArray(it.options) && it.options.length
-                  ? `${String.fromCharCode(65 + (it.correctOptionIndex ?? 0))}`
-                  : "See Sol.";
-              return `<div class="kcell"><strong>Q${i + 1}</strong> <span>${escHtml(lbl)}</span></div>`;
-            })
-            .join("")}</div></div>`;
-
-    const solHtml =
-      mode === "full"
-        ? `<div class="pb"></div><h2>Detailed NCERT-Verified Solutions</h2>${items
-            .map((it, i) => {
-              const steps = (it.steps || []).map((s) => `<li>${escHtml(s)}</li>`).join("");
-              const crumb = [it.chapter, it.topic, it.subtopic && it.subtopic !== it.topic ? it.subtopic : ""]
-                .filter(Boolean)
-                .join(" › ");
-              return `<div class="scard">
-              <div class="qmeta"><span><strong>Q${i + 1}.</strong> ${escHtml(crumb)}</span><span class="yr">${escHtml(fmtExamYear(it))} • ${it.marks}M</span></div>
-              <div class="ans"><strong>Answer:</strong> ${escHtml(it.answer)}</div>
-              ${steps ? `<ol>${steps}</ol>` : ""}
-              ${it.solutions?.shortcut ? `<div class="tip"><strong>Quick Trick:</strong> ${escHtml(it.solutions.shortcut)}</div>` : ""}
-              ${it.solutions?.hinglish ? `<div class="hing"><strong>Hinglish:</strong> ${escHtml(it.solutions.hinglish)}</div>` : ""}
-              ${it.ncertRef ? `<div class="ref">${escHtml(it.ncertRef)}</div>` : ""}
-            </div>`;
-            })
-            .join("")}`
-        : "";
-
-    const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(docTitle)}</title>
-<style>
-  @page { size: A4; margin: 14mm; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: #0f172a; margin: 0 auto; max-width: 840px; padding: 18px; line-height: 1.5; }
-  .bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
-  .btn { background: #03102e; color: #FFB300; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 12.5px; text-decoration: none; }
-  .btn-alt { background: #f1f5f9; color: #03102e; border: 1px solid #cbd5e1; }
-  .cover { background: #03102e; color: #fff; padding: 22px 26px; border-radius: 14px; margin-bottom: 18px; border-bottom: 5px solid #FFB300; }
-  .cover small { color: #FFB300; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; font-size: 11px; }
-  .cover h1 { margin: 6px 0 4px; font-size: 21px; }
-  .cover p { margin: 0; color: #cbd5e1; font-size: 13px; }
-  h2 { color: #03102e; border-bottom: 2px solid #FFB300; padding-bottom: 5px; font-size: 17px; margin-top: 22px; }
-  h2 small { color: #64748b; font-weight: 600; font-size: 12px; }
-  .qcard, .scard { border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; page-break-inside: avoid; }
-  .qmeta { display: flex; justify-content: space-between; font-size: 11.5px; color: #475569; margin-bottom: 4px; gap: 10px; }
-  .yr { color: #b45309; font-weight: 800; white-space: nowrap; }
-  .qtext { font-size: 13.5px; font-weight: 600; color: #0f172a; }
-  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin-top: 7px; font-size: 12.5px; }
-  .keybox { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-top: 18px; page-break-inside: avoid; }
-  .kgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
-  .kcell { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 8px; font-size: 12px; display: flex; justify-content: space-between; }
-  .ans { background: #dcfce7; color: #065f46; padding: 6px 10px; border-radius: 6px; font-size: 12.5px; margin: 6px 0; }
-  .scard ol { margin: 6px 0 6px 18px; font-size: 12.5px; padding: 0; }
-  .tip { font-size: 12px; background: #fef3c7; color: #78350f; padding: 5px 8px; border-radius: 6px; margin-top: 4px; }
-  .hing { font-size: 12px; background: #eff6ff; color: #1e3a8a; padding: 5px 8px; border-radius: 6px; margin-top: 4px; }
-  .ref { font-size: 11px; color: #1d4ed8; font-weight: 700; margin-top: 5px; }
-  .pb { page-break-before: always; }
-  .foot { margin-top: 24px; text-align: center; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px; }
-  @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } .kgrid { grid-template-columns: repeat(3, 1fr); } }
-  @media print { .bar { display: none; } body { padding: 0; } }
-</style></head>
-<body>
-  <div class="bar">
-    ${
+    const staffLinksHtml =
       String(q.staff || "") === "1"
         ? `<a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "questions" }))}">Q-Only</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "answerkey" }))}">Key Only</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "full" }))}">Full Booklet</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "csv" }))}">CSV</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "txt" }))}">TXT</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "md" }))}">Markdown</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "json" }))}">JSON</a>`
-        : ""
-    }
-    <button class="btn" onclick="window.print()">Print / Save as PDF (Paper + Answer Key)</button>
-  </div>
-  <div class="cover">
-    <small>Sabjab Education • Free NCERT-Verified PYQ Booklet</small>
-    <h1>${escHtml(labelParts.join(" — "))}</h1>
-    <p>${items.length} Questions • ${totalMarks} Total Marks • Mode: ${escHtml(mode.toUpperCase())} • Grouped by ${escHtml(groupBy.toUpperCase())} • sabjab.com</p>
-  </div>
-  ${sectionsHtml}
-  ${keyGrid}
-  ${solHtml}
-  <div class="foot">Sabjab Education — Free PYQs, Hint Ladders &amp; Solutions • https://sabjab.com</div>
-</body></html>`;
+      <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "answerkey" }))}">Key Only</a>
+      <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "full" }))}">Full Booklet</a>
+      <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "csv" }))}">CSV</a>
+      <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "txt" }))}">TXT</a>
+      <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "md" }))}">Markdown</a>
+      <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "json" }))}">JSON</a>`
+        : "";
+
+    const branding = await getEduBranding();
+    const html = renderSabjabBookletHtml({
+      docTitle,
+      headline: labelParts.join(" — "),
+      items,
+      totalMarks,
+      mode,
+      groupBy,
+      branding,
+      staffLinksHtml,
+      getGroupHeading,
+      fmtExamYear,
+      escHtml,
+    });
 
     reply.header("Content-Type", "text/html; charset=utf-8");
     return reply.send(html);
@@ -2742,6 +2651,54 @@ export const deleteManagerEduCourse = async (req, reply) => {
   try {
     await EduCourse.findByIdAndDelete(req.params.id);
     return reply.send({ success: true });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getPublicEduBranding = async (req, reply) => {
+  try {
+    const branding = await getEduBranding();
+    return reply.send({ success: true, branding });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getPublicEduLogoSvg = async (req, reply) => {
+  reply.header("Content-Type", "image/svg+xml; charset=utf-8");
+  reply.header("Cache-Control", "public, max-age=86400");
+  return reply.send(DEFAULT_SABJAB_LOGO_SVG);
+};
+
+export const getManagerEduBranding = async (req, reply) => {
+  try {
+    const branding = await getEduBranding();
+    return reply.send({ success: true, branding });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const updateManagerEduBranding = async (req, reply) => {
+  try {
+    const b = req.body || {};
+    const branding = await saveEduBranding({
+      brandName: b.brandName,
+      tagline: b.tagline,
+      logoUrl: b.logoUrl,
+      website: b.website,
+      footerNote: b.footerNote,
+      watermarkText: b.watermarkText,
+      showWatermark: b.showWatermark,
+      primaryColor: b.primaryColor,
+      accentColor: b.accentColor,
+    });
+    return reply.send({
+      success: true,
+      message: "PDF logo & branding updated. All exported PDFs now use this brand identity!",
+      branding,
+    });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }

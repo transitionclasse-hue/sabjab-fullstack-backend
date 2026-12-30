@@ -42,6 +42,8 @@ import {
   getRankingsSitemapXml,
   listEduBulletins,
   getEduHomeLayout,
+  getPublicEduBranding,
+  getPublicEduLogoSvg,
 } from "../controllers/educationController.js";
 
 /**
@@ -107,4 +109,8 @@ export const educationRoutes = async (fastify) => {
   // Dynamic Backend-Driven Education Home Components & News/Results Bulletins
   fastify.get("/edu/home-layout", getEduHomeLayout);
   fastify.get("/edu/bulletins", listEduBulletins);
+
+  // Public PDF / Brand Identity Config & Vector Fallback Logo
+  fastify.get("/edu/branding", getPublicEduBranding);
+  fastify.get("/edu/branding/logo.svg", getPublicEduLogoSvg);
 };
