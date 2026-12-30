@@ -1,6 +1,7 @@
 import {
   listCourses,
   getCourseById,
+  submitTeacherCourse,
   listStudyMaterials,
   trackMaterialDownload,
   listPapers,
@@ -32,6 +33,13 @@ import {
   getQuestionsSitemapXml,
   getQuestionCardSvg,
   syncQuestionsFromHostinger,
+  listInstitutes,
+  getInstituteBySlug,
+  submitInstituteReview,
+  createCounselingLead,
+  getRankingsSitemapXml,
+  listEduBulletins,
+  getEduHomeLayout,
 } from "../controllers/educationController.js";
 
 /**
@@ -42,6 +50,7 @@ export const educationRoutes = async (fastify) => {
   // Phase 1: Courses, Materials, Papers, Test Series
   fastify.get("/courses", listCourses);
   fastify.get("/courses/:courseId", getCourseById);
+  fastify.post("/courses/publish", submitTeacherCourse);
   fastify.get("/materials", listStudyMaterials);
   fastify.post("/materials/:materialId/download", trackMaterialDownload);
   fastify.get("/papers", listPapers);
@@ -83,4 +92,15 @@ export const educationRoutes = async (fastify) => {
 
   // Nearby School Store (Books, Uniforms, Stationery, Bags & Lab Kits)
   fastify.get("/edu/store", listSchoolStoreItems);
+
+  // Location-Based Rankings (Coaching Classes, Schools & Colleges) & Counseling
+  fastify.get("/edu/institutes", listInstitutes);
+  fastify.get("/edu/institutes/:slug", getInstituteBySlug);
+  fastify.post("/edu/institutes/:slug/review", submitInstituteReview);
+  fastify.post("/edu/counseling", createCounselingLead);
+  fastify.get("/edu/rankings/sitemap.xml", getRankingsSitemapXml);
+
+  // Dynamic Backend-Driven Education Home Components & News/Results Bulletins
+  fastify.get("/edu/home-layout", getEduHomeLayout);
+  fastify.get("/edu/bulletins", listEduBulletins);
 };

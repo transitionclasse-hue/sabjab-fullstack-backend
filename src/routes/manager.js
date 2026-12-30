@@ -113,6 +113,22 @@ import {
 import { getOrderById, confirmPaymentManually, rejectPaymentConfirmation } from "../controllers/order/order.js";
 import { verifyManager } from "../middleware/auth.js";
 import {
+  getManagerEduOverview,
+  listManagerEduHomeComponents,
+  createManagerEduHomeComponent,
+  updateManagerEduHomeComponent,
+  reorderManagerEduHomeComponent,
+  deleteManagerEduHomeComponent,
+  listManagerEduBulletins,
+  createManagerEduBulletin,
+  updateManagerEduBulletin,
+  deleteManagerEduBulletin,
+  listManagerEduLeads,
+  listManagerEduCourses,
+  updateManagerEduCourseStatus,
+  deleteManagerEduCourse,
+} from "../controllers/educationController.js";
+import {
   getManagerGigSchedules,
   evaluateGigSchedule,
   getWeeklyGigSchedules,
@@ -271,4 +287,20 @@ export const managerRoutes = async (fastify) => {
   // Farmer custom products approval
   fastify.get("/manager/farmer-products/pending", AUTH, getPendingFarmerProducts);
   fastify.put("/manager/farmer-products/:id/approve", AUTH, approveFarmerProduct);
+
+  // Sabjab Education Control Center (Home Component Builder, News/Results Bulletins & Leads)
+  fastify.get("/manager/edu/overview", AUTH, getManagerEduOverview);
+  fastify.get("/manager/edu/home-components", AUTH, listManagerEduHomeComponents);
+  fastify.post("/manager/edu/home-components", AUTH, createManagerEduHomeComponent);
+  fastify.put("/manager/edu/home-components/:id", AUTH, updateManagerEduHomeComponent);
+  fastify.patch("/manager/edu/home-components/:id/reorder", AUTH, reorderManagerEduHomeComponent);
+  fastify.delete("/manager/edu/home-components/:id", AUTH, deleteManagerEduHomeComponent);
+  fastify.get("/manager/edu/bulletins", AUTH, listManagerEduBulletins);
+  fastify.post("/manager/edu/bulletins", AUTH, createManagerEduBulletin);
+  fastify.put("/manager/edu/bulletins/:id", AUTH, updateManagerEduBulletin);
+  fastify.delete("/manager/edu/bulletins/:id", AUTH, deleteManagerEduBulletin);
+  fastify.get("/manager/edu/leads", AUTH, listManagerEduLeads);
+  fastify.get("/manager/edu/courses", AUTH, listManagerEduCourses);
+  fastify.patch("/manager/edu/courses/:id/status", AUTH, updateManagerEduCourseStatus);
+  fastify.delete("/manager/edu/courses/:id", AUTH, deleteManagerEduCourse);
 };

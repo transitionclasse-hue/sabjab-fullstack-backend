@@ -25,8 +25,8 @@ const eduCourseSchema = new mongoose.Schema(
     categoryLabel: { type: String, default: "" },
     pyqExam: {
       type: String,
-      enum: ["class10", "class12", "jee", "neet", "foundation"],
-      default: "jee",
+      enum: ["class9", "class10", "class11", "class12", "neet", "jee_main", "jee_adv", "jee", "foundation"],
+      default: "jee_main",
     },
     mode: { type: String, default: "Live + Recorded" },
     language: { type: String, default: "Hinglish" },
@@ -44,19 +44,31 @@ const eduCourseSchema = new mongoose.Schema(
     features: [{ type: String }],
     syllabus: [{ type: String }],
     freeNotes: [freeNoteSchema],
+    instructorPhone: { type: String, default: "", trim: true },
+    instructorEmail: { type: String, default: "", trim: true },
+    instructorBio: { type: String, default: "" },
+    city: { type: String, default: "", trim: true },
+    state: { type: String, default: "", trim: true },
+    thumbnailUrl: { type: String, default: "", trim: true },
+    source: { type: String, enum: ["official", "teacher"], default: "official" },
+    status: {
+      type: String,
+      enum: ["published", "pending", "draft", "rejected"],
+      default: "published",
+    },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true }
 );
 
-eduCourseSchema.index({ category: 1, isActive: 1 });
+eduCourseSchema.index({ category: 1, isActive: 1, status: 1 });
 
 const eduQuestionSchema = new mongoose.Schema(
   {
     questionCode: { type: String, required: true, unique: true, trim: true },
     exam: {
       type: String,
-      enum: ["class10", "class12", "jee", "neet", "foundation"],
+      enum: ["class9", "class10", "class11", "class12", "neet", "jee_main", "jee_adv", "jee", "foundation"],
       required: true,
     },
     examLabel: { type: String, default: "" },
@@ -157,7 +169,7 @@ const eduPaperSchema = new mongoose.Schema(
     title: { type: String, required: true, trim: true },
     exam: {
       type: String,
-      enum: ["class10", "class12", "jee", "neet", "foundation"],
+      enum: ["class9", "class10", "class11", "class12", "neet", "jee_main", "jee_adv", "jee", "foundation"],
       required: true,
     },
     examLabel: { type: String, default: "" },
@@ -440,6 +452,218 @@ const eduSchoolItemSchema = new mongoose.Schema(
 eduSchoolItemSchema.index({ itemType: 1, state: 1, city: 1, isActive: 1 });
 eduSchoolItemSchema.index({ schoolName: 1, classLabel: 1 });
 
+const eduInstituteSchema = new mongoose.Schema(
+  {
+    instituteId: { type: String, required: true, unique: true, trim: true },
+    slug: { type: String, required: true, unique: true, trim: true, lowercase: true },
+    name: { type: String, required: true, trim: true },
+    instituteType: {
+      type: String,
+      enum: ["coaching", "school", "college"],
+      required: true,
+      default: "coaching",
+    },
+    tagline: { type: String, default: "" },
+    city: { type: String, required: true, trim: true },
+    state: { type: String, required: true, trim: true },
+    pincode: { type: String, default: "", trim: true },
+    area: { type: String, default: "", trim: true },
+    address: { type: String, required: true },
+    phone: { type: String, default: "" },
+    email: { type: String, default: "" },
+    website: { type: String, default: "" },
+    brochureUrl: { type: String, default: "" },
+    imageUrl: { type: String, default: "" },
+    boardOrAffiliation: { type: String, default: "" },
+    examTracks: [{ type: String }],
+    streams: [{ type: String }],
+    feesMin: { type: Number, default: 0 },
+    feesMax: { type: Number, default: 0 },
+    feesLabel: { type: String, default: "Contact for fees" },
+    establishedYear: { type: Number, default: null },
+    batchSize: { type: String, default: "" },
+    highlights: [{ type: String }],
+    scores: {
+      academics: { type: Number, default: 80, min: 0, max: 100 },
+      faculty: { type: Number, default: 80, min: 0, max: 100 },
+      results: { type: Number, default: 78, min: 0, max: 100 },
+      infrastructure: { type: Number, default: 75, min: 0, max: 100 },
+      feesValue: { type: Number, default: 80, min: 0, max: 100 },
+    },
+    overallScore: { type: Number, default: 79, min: 0, max: 100 },
+    rating: { type: Number, default: 0, min: 0, max: 5 },
+    reviewsCount: { type: Number, default: 0 },
+    rankOverride: { type: Number, default: null },
+    verified: { type: Boolean, default: false },
+    isClaimed: { type: Boolean, default: false },
+    isDemo: { type: Boolean, default: false },
+    latitude: { type: Number, default: 26.2183 },
+    longitude: { type: Number, default: 78.1828 },
+    mapUrl: { type: String, default: "" },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+
+eduInstituteSchema.index({ city: 1, instituteType: 1, isActive: 1, overallScore: -1 });
+eduInstituteSchema.index({ state: 1, instituteType: 1, isActive: 1 });
+eduInstituteSchema.index({ pincode: 1 });
+
+const eduInstituteReviewSchema = new mongoose.Schema(
+  {
+    instituteId: { type: String, required: true, index: true },
+    instituteSlug: { type: String, default: "" },
+    studentName: { type: String, required: true, trim: true },
+    role: { type: String, enum: ["Student", "Parent", "Alumni"], default: "Student" },
+    rating: { type: Number, required: true, min: 1, max: 5 },
+    examOrClass: { type: String, default: "" },
+    comment: { type: String, required: true, trim: true },
+    status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending" },
+  },
+  { timestamps: true }
+);
+
+const eduCounselingLeadSchema = new mongoose.Schema(
+  {
+    studentName: { type: String, required: true, trim: true },
+    phone: { type: String, required: true, trim: true },
+    email: { type: String, default: "", trim: true },
+    city: { type: String, default: "", trim: true },
+    state: { type: String, default: "", trim: true },
+    currentClass: { type: String, default: "" },
+    targetExamOrStream: { type: String, default: "" },
+    instituteId: { type: String, default: "" },
+    instituteName: { type: String, default: "" },
+    preferredMode: {
+      type: String,
+      enum: ["Call", "WhatsApp", "Visit Centre"],
+      default: "Call",
+    },
+    notes: { type: String, default: "" },
+    status: {
+      type: String,
+      enum: ["new", "contacted", "scheduled", "closed"],
+      default: "new",
+    },
+  },
+  { timestamps: true }
+);
+
+eduCounselingLeadSchema.index({ status: 1, createdAt: -1 });
+
+/* ---------- Education News & Results Bulletins ---------- */
+const eduBulletinSchema = new mongoose.Schema(
+  {
+    bulletinId: { type: String, required: true, unique: true, trim: true },
+    title: { type: String, required: true, trim: true },
+    summary: { type: String, default: "" },
+    body: { type: String, default: "" },
+    category: {
+      type: String,
+      enum: [
+        "result",
+        "admit_card",
+        "exam_date",
+        "answer_key",
+        "scholarship",
+        "counseling",
+        "admission",
+        "news",
+      ],
+      default: "news",
+    },
+    examTag: {
+      type: String,
+      enum: ["all", "class9", "class10", "class11", "class12", "neet", "jee_main", "jee_adv"],
+      default: "all",
+    },
+    board: { type: String, default: "All Boards", trim: true },
+    badge: { type: String, default: "NEW", trim: true },
+    dateLabel: { type: String, default: "", trim: true },
+    importantDates: [
+      {
+        label: { type: String },
+        date: { type: String },
+      },
+    ],
+    officialUrl: { type: String, default: "", trim: true },
+    actionScreen: { type: String, default: "", trim: true },
+    imageUrl: { type: String, default: "", trim: true },
+    isBreaking: { type: Boolean, default: false },
+    isPinned: { type: Boolean, default: false },
+    priority: { type: Number, default: 10 },
+    targetPlatform: {
+      type: String,
+      enum: ["all", "app", "web"],
+      default: "all",
+    },
+    status: {
+      type: String,
+      enum: ["published", "draft"],
+      default: "published",
+    },
+  },
+  { timestamps: true }
+);
+
+eduBulletinSchema.index({ status: 1, isPinned: -1, priority: 1, createdAt: -1 });
+eduBulletinSchema.index({ category: 1, examTag: 1, status: 1 });
+
+/* ---------- Backend-Driven Education Home Page Components ---------- */
+export const EDU_COMPONENT_TYPES = [
+  "BREAKING_TICKER",
+  "HERO_BANNER",
+  "RESULTS_BULLETIN_BOARD",
+  "QUICK_ACTION_GRID",
+  "IMPORTANT_DATES_BOARD",
+  "NEWS_CAROUSEL",
+  "PYQ_TRACK_STRIP",
+  "SCHOOL_STORE_SCROLLER",
+  "RANKINGS_SPOTLIGHT",
+  "SMART_TOOLS_STRIP",
+  "COURSES_SCROLLER",
+  "PROMO_BANNER",
+];
+
+const eduHomeComponentSchema = new mongoose.Schema(
+  {
+    componentKey: { type: String, required: true, unique: true, trim: true },
+    title: { type: String, required: true, trim: true },
+    subtitle: { type: String, default: "" },
+    badge: { type: String, default: "" },
+    type: {
+      type: String,
+      enum: EDU_COMPONENT_TYPES,
+      required: true,
+    },
+    order: { type: Number, default: 10 },
+    isActive: { type: Boolean, default: true },
+    targetPlatform: {
+      type: String,
+      enum: ["all", "app", "web"],
+      default: "all",
+    },
+    themeMode: {
+      type: String,
+      enum: ["light", "navy", "gold", "emerald"],
+      default: "light",
+    },
+    backgroundColor: { type: String, default: "" },
+    accentColor: { type: String, default: "" },
+    buttonText: { type: String, default: "" },
+    buttonScreen: { type: String, default: "" },
+    buttonUrl: { type: String, default: "" },
+    bannerImage: { type: String, default: "" },
+    categoryFilter: { type: String, default: "all" },
+    examFilter: { type: String, default: "all" },
+    limit: { type: Number, default: 6 },
+    items: { type: mongoose.Schema.Types.Mixed, default: [] },
+  },
+  { timestamps: true }
+);
+
+eduHomeComponentSchema.index({ isActive: 1, order: 1 });
+
 export const EduCourse =
   mongoose.models.EduCourse || mongoose.model("EduCourse", eduCourseSchema);
 export const EduQuestion =
@@ -477,3 +701,18 @@ export const EduCenter =
 export const EduSchoolItem =
   mongoose.models.EduSchoolItem ||
   mongoose.model("EduSchoolItem", eduSchoolItemSchema);
+export const EduInstitute =
+  mongoose.models.EduInstitute ||
+  mongoose.model("EduInstitute", eduInstituteSchema);
+export const EduInstituteReview =
+  mongoose.models.EduInstituteReview ||
+  mongoose.model("EduInstituteReview", eduInstituteReviewSchema);
+export const EduCounselingLead =
+  mongoose.models.EduCounselingLead ||
+  mongoose.model("EduCounselingLead", eduCounselingLeadSchema);
+export const EduBulletin =
+  mongoose.models.EduBulletin ||
+  mongoose.model("EduBulletin", eduBulletinSchema);
+export const EduHomeComponent =
+  mongoose.models.EduHomeComponent ||
+  mongoose.model("EduHomeComponent", eduHomeComponentSchema);

@@ -671,6 +671,11 @@ export async function buildAdminRouter(app) {
       "EduEnrollment",
       "EduCenter",
       "EduSchoolItem",
+      "EduInstitute",
+      "EduInstituteReview",
+      "EduCounselingLead",
+      "EduBulletin",
+      "EduHomeComponent",
     ];
     if (model.modelName === "EduDoubtRequest") {
       return {
@@ -705,9 +710,19 @@ export async function buildAdminRouter(app) {
                   buildQuestionSeoDescription,
                   buildQuestionImageAlt,
                 } = await import("../utils/eduSlug.js");
-                const examVal = ["class10", "class12", "jee", "neet", "foundation"].includes(doubt.exam)
+                const examVal = [
+                  "class9",
+                  "class10",
+                  "class11",
+                  "class12",
+                  "neet",
+                  "jee_main",
+                  "jee_adv",
+                  "jee",
+                  "foundation",
+                ].includes(doubt.exam)
                   ? doubt.exam
-                  : "jee";
+                  : "jee_main";
                 const subjectVal = doubt.subject === "All" ? "Physics" : doubt.subject || "Physics";
                 const draftMeta = {
                   question: doubt.questionText,

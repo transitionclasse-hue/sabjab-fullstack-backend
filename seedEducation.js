@@ -9,13 +9,18 @@ import {
   EduTestSeries,
   EduCenter,
   EduSchoolItem,
+  EduInstitute,
+  EduBulletin,
+  EduHomeComponent,
 } from "./src/models/education.js";
+import { EDU_DEFAULT_BULLETINS, EDU_DEFAULT_HOME_COMPONENTS } from "./data/homeBulletinSeed.js";
 import {
   buildQuestionSlug,
   buildQuestionSeoTitle,
   buildQuestionSeoDescription,
   buildQuestionImageAlt,
 } from "./src/utils/eduSlug.js";
+import { PYQ_SEED_PAPERS, PYQ_SEED_QUESTIONS } from "./data/pyqSeedPack.js";
 
 /**
  * Idempotent seed script for Sabjab Education collections ONLY.
@@ -629,10 +634,10 @@ const run = async () => {
   for (const m of STUDY_MATERIALS) {
     await EduStudyMaterial.findOneAndUpdate({ materialId: m.materialId }, { $set: m }, { upsert: true });
   }
-  for (const p of PAPERS) {
+  for (const p of [...PAPERS, ...PYQ_SEED_PAPERS]) {
     await EduPaper.findOneAndUpdate({ paperId: p.paperId }, { $set: p }, { upsert: true });
   }
-  for (const q of QUESTIONS) {
+  for (const q of [...QUESTIONS, ...PYQ_SEED_QUESTIONS]) {
     const enriched = {
       ...q,
       slug: q.slug || buildQuestionSlug(q.question, q.questionCode),
@@ -821,6 +826,63 @@ const run = async () => {
   ];
   for (const item of SCHOOL_ITEMS) {
     await EduSchoolItem.findOneAndUpdate({ itemId: item.itemId }, { $set: item }, { upsert: true });
+  }
+
+  // Verified HQ listing only — add real partner coachings, schools & colleges from AdminJS.
+  const INSTITUTES = [
+    {
+      instituteId: "inst-sabjab-gwalior-hq",
+      slug: "sabjab-education-gwalior-hq",
+      name: "Sabjab Education — Gwalior HQ & Academic Centre",
+      instituteType: "coaching",
+      tagline: "Boards (MPBSE/CBSE), IIT JEE, NEET UG & Foundation Counseling Desk",
+      city: "Gwalior",
+      state: "Madhya Pradesh",
+      pincode: "474020",
+      area: "Deen Dayal Nagar",
+      address: "EM-132, Deen Dayal Nagar, Gwalior - 474020",
+      phone: "+91 99936 96297",
+      email: "help@sabjab.com",
+      website: "https://sabjab.com",
+      boardOrAffiliation: "CBSE / MPBSE / JEE / NEET",
+      examTracks: ["IIT JEE", "NEET UG", "Class 10 Board", "Class 12 Board", "Foundation"],
+      streams: ["Science", "Foundation"],
+      feesMin: 0,
+      feesMax: 3999,
+      feesLabel: "Free PYQs & Notes • Online Batches from ₹1,499",
+      batchSize: "Guided Online + In-Centre Doubt Desk",
+      highlights: [
+        "Free PYQ Bank, NCERT Notes & Daily 5-Min Sprint",
+        "Mistake Vault Spaced Repetition & Paper Generator",
+        "In-person academic counseling at Gwalior HQ",
+      ],
+      scores: {
+        academics: 90,
+        faculty: 88,
+        results: 85,
+        infrastructure: 86,
+        feesValue: 96,
+      },
+      overallScore: 88.7,
+      rating: 0,
+      reviewsCount: 0,
+      verified: true,
+      isClaimed: true,
+      isDemo: false,
+      latitude: 26.2183,
+      longitude: 78.1828,
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=26.2183,78.1828",
+      isActive: true,
+    },
+  ];
+  for (const inst of INSTITUTES) {
+    await EduInstitute.findOneAndUpdate({ instituteId: inst.instituteId }, { $set: inst }, { upsert: true });
+  }
+  for (const bul of EDU_DEFAULT_BULLETINS) {
+    await EduBulletin.findOneAndUpdate({ bulletinId: bul.bulletinId }, { $set: bul }, { upsert: true });
+  }
+  for (const comp of EDU_DEFAULT_HOME_COMPONENTS) {
+    await EduHomeComponent.findOneAndUpdate({ componentKey: comp.componentKey }, { $set: comp }, { upsert: true });
   }
 
   console.log("✅ Seeded Sabjab Education collections cleanly.");

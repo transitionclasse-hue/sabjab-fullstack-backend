@@ -38,6 +38,11 @@ import {
   EduEnrollment,
   EduCenter,
   EduSchoolItem,
+  EduInstitute,
+  EduInstituteReview,
+  EduCounselingLead,
+  EduBulletin,
+  EduHomeComponent,
 } from "./education.js";
 
 export {
@@ -83,4 +88,9 @@ export {
   EduEnrollment,
   EduCenter,
   EduSchoolItem,
+  EduInstitute,
+  EduInstituteReview,
+  EduCounselingLead,
+  EduBulletin,
+  EduHomeComponent,
 };

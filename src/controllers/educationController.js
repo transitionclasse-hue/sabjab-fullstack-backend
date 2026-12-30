@@ -16,6 +16,12 @@ import {
   EduEnrollment,
   EduCenter,
   EduSchoolItem,
+  EduInstitute,
+  EduInstituteReview,
+  EduCounselingLead,
+  EduBulletin,
+  EduHomeComponent,
+  EDU_COMPONENT_TYPES,
 } from "../models/education.js";
 import {
   SITE_URL,
@@ -197,13 +203,20 @@ const scoreQuestionsByQuery = (questions, query) => {
 export const listCourses = async (req, reply) => {
   try {
     const { category, q } = req.query || {};
-    const filter = { isActive: true };
+    const filter = {
+      isActive: true,
+      $and: [
+        { $or: [{ status: "published" }, { status: { $exists: false } }] },
+      ],
+    };
     if (category && category !== "all") filter.category = category;
     if (q && String(q).trim()) {
       const rx = new RegExp(escapeRegex(String(q).trim()), "i");
-      filter.$or = [{ title: rx }, { subtitle: rx }, { categoryLabel: rx }];
+      filter.$and.push({
+        $or: [{ title: rx }, { subtitle: rx }, { categoryLabel: rx }, { instructor: rx }],
+      });
     }
-    const courses = await EduCourse.find(filter).sort({ createdAt: 1 }).lean();
+    const courses = await EduCourse.find(filter).sort({ createdAt: -1 }).lean();
     return reply.send({
       success: true,
       courses: courses.map((c) => ({
@@ -220,7 +233,11 @@ export const listCourses = async (req, reply) => {
 export const getCourseById = async (req, reply) => {
   try {
     const { courseId } = req.params;
-    const course = await EduCourse.findOne({ courseId, isActive: true }).lean();
+    const course = await EduCourse.findOne({
+      courseId,
+      isActive: true,
+      $or: [{ status: "published" }, { status: { $exists: false } }],
+    }).lean();
     if (!course) {
       return reply.code(404).send({ success: false, message: "Course not found" });
     }
@@ -231,6 +248,109 @@ export const getCourseById = async (req, reply) => {
         id: course.courseId,
         students: course.studentsLabel,
       },
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+const buildCourseSlugId = (title = "") => {
+  const base = String(title)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 42);
+  const rand = crypto.randomBytes(2).toString("hex");
+  return `${base || "course"}-${rand}`;
+};
+
+const CATEGORY_LABEL_MAP = {
+  boards: "Board Classes",
+  jee: "IIT JEE",
+  neet: "NEET UG",
+  foundation: "Foundation",
+};
+
+export const submitTeacherCourse = async (req, reply) => {
+  try {
+    const b = req.body || {};
+    const title = String(b.title || "").trim();
+    const instructor = String(b.instructor || "").trim();
+    const instructorPhone = String(b.instructorPhone || "").trim();
+    if (!title || !instructor || !instructorPhone) {
+      return reply.code(400).send({
+        success: false,
+        message: "Course title, teacher name, and phone number are required.",
+      });
+    }
+    const category = ["boards", "jee", "neet", "foundation"].includes(b.category) ? b.category : "boards";
+    const validExams = ["class9", "class10", "class11", "class12", "neet", "jee_main", "jee_adv", "jee", "foundation"];
+    const pyqExam = validExams.includes(b.pyqExam) ? b.pyqExam : category === "neet" ? "neet" : category === "jee" ? "jee_main" : "class12";
+    const price = b.isFree ? 0 : Math.max(0, Number(b.price) || 0);
+    const originalPrice = b.originalPrice ? Math.max(price, Number(b.originalPrice) || 0) : null;
+    const syllabus = Array.isArray(b.syllabus)
+      ? b.syllabus.map((s) => String(s).trim()).filter(Boolean).slice(0, 30)
+      : String(b.syllabus || "")
+          .split(/\n|,/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .slice(0, 30);
+    const features = Array.isArray(b.features)
+      ? b.features.map((s) => String(s).trim()).filter(Boolean).slice(0, 15)
+      : String(b.features || "")
+          .split(/\n|,/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .slice(0, 15);
+    const freeNotes = Array.isArray(b.freeNotes)
+      ? b.freeNotes
+          .filter((n) => n && String(n.title || "").trim())
+          .slice(0, 20)
+          .map((n, i) => ({
+            id: `note-${Date.now()}-${i}`,
+            title: String(n.title).trim(),
+            meta: String(n.meta || "PDF").trim(),
+            chapter: String(n.chapter || "").trim(),
+            url: String(n.url || "").trim(),
+          }))
+      : [];
+
+    const courseId = buildCourseSlugId(title);
+    const doc = await EduCourse.create({
+      courseId,
+      title,
+      subtitle: String(b.subtitle || "").trim(),
+      category,
+      categoryLabel: String(b.categoryLabel || CATEGORY_LABEL_MAP[category]).trim(),
+      pyqExam,
+      mode: String(b.mode || "Live + Recorded").trim(),
+      language: String(b.language || "Hinglish").trim(),
+      instructor,
+      instructorPhone,
+      instructorEmail: String(b.instructorEmail || "").trim(),
+      instructorBio: String(b.instructorBio || "").trim(),
+      city: String(b.city || "").trim(),
+      state: String(b.state || "").trim(),
+      thumbnailUrl: String(b.thumbnailUrl || "").trim(),
+      duration: String(b.duration || "6 Months").trim(),
+      badge: "TEACHER COURSE",
+      price,
+      originalPrice,
+      isFree: Boolean(b.isFree) || price === 0,
+      studentsLabel: "New Batch",
+      features: features.length ? features : ["Teacher-led Classes", "Solved Notes & PYQs", "Doubt Support"],
+      syllabus,
+      freeNotes,
+      source: "teacher",
+      status: "pending",
+      enrollmentOpen: true,
+      isActive: true,
+    });
+
+    return reply.send({
+      success: true,
+      message: "Course submitted! It will go live on Sabjab after quick verification in Sabjab Manager.",
+      course: { ...doc.toObject(), id: doc.courseId, students: doc.studentsLabel },
     });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
@@ -284,7 +404,11 @@ export const listPapers = async (req, reply) => {
   try {
     const { exam, subject, year, q } = req.query || {};
     const filter = { isActive: true };
-    if (exam && exam !== "all") filter.exam = exam;
+    if (exam && exam !== "all") {
+      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+      else filter.exam = exam;
+    }
     if (subject && subject !== "All" && subject !== "all") {
       filter.$or = [
         { subject: "All Subjects" },
@@ -315,7 +439,11 @@ export const listTestSeries = async (req, reply) => {
   try {
     const { exam } = req.query || {};
     const filter = { isActive: true };
-    if (exam && exam !== "all") filter.exam = exam;
+    if (exam && exam !== "all") {
+      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+      else filter.exam = exam;
+    }
     const testSeries = await EduTestSeries.find(filter).sort({ createdAt: 1 }).lean();
     return reply.send({
       success: true,
@@ -346,7 +474,11 @@ export const listQuestions = async (req, reply) => {
     } = req.query || {};
 
     const filter = { status: "published" };
-    if (exam && exam !== "all") filter.exam = exam;
+    if (exam && exam !== "all") {
+      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+      else filter.exam = exam;
+    }
     if (subject && subject !== "All" && subject !== "all") {
       filter.subject = new RegExp(`^${escapeRegex(subject)}$`, "i");
     }
@@ -384,7 +516,11 @@ export const searchQuestions = async (req, reply) => {
     if (subject && subject !== "all" && subject !== "All") {
       filter.subject = new RegExp(`^${escapeRegex(subject)}$`, "i");
     }
-    if (exam && exam !== "all") filter.exam = exam;
+    if (exam && exam !== "all") {
+      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+      else filter.exam = exam;
+    }
 
     const candidates = await fetchMatchingCandidates(filter, q, 300);
     const ranked = scoreQuestionsByQuery(candidates, q).slice(0, 15);
@@ -429,7 +565,11 @@ export const scanQuestion = async (req, reply) => {
     if (subject && subject !== "all" && subject !== "All") {
       filter.subject = new RegExp(`^${escapeRegex(subject)}$`, "i");
     }
-    if (exam && exam !== "all") filter.exam = exam;
+    if (exam && exam !== "all") {
+      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+      else filter.exam = exam;
+    }
 
     const candidates = await fetchMatchingCandidates(filter, extractedText, 300);
     const ranked = scoreQuestionsByQuery(candidates, extractedText).slice(0, 10);
@@ -789,7 +929,11 @@ export const getDailySprint = async (req, reply) => {
     const { exam = "all" } = req.query || {};
     const dateKey = todayKey();
     const filter = { status: "published", type: "MCQ" };
-    if (exam && exam !== "all") filter.exam = exam;
+    if (exam && exam !== "all") {
+      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+      else filter.exam = exam;
+    }
 
     const all = await EduQuestion.find(filter).lean();
     // Deterministic daily shuffle seeded by dateKey + exam
@@ -886,7 +1030,11 @@ export const generatePaper = async (req, reply) => {
     } = req.body || {};
 
     const filter = { status: "published" };
-    if (exam && exam !== "all") filter.exam = exam;
+    if (exam && exam !== "all") {
+      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+      else filter.exam = exam;
+    }
     if (subject && subject !== "All" && subject !== "all") {
       filter.subject = new RegExp(`^${escapeRegex(subject)}$`, "i");
     }
@@ -1528,7 +1676,17 @@ export const syncQuestionsFromHostinger = async (req, reply) => {
       return reply.code(400).send({ success: false, message: "questions array is required" });
     }
 
-    const validExams = new Set(["class10", "class12", "jee", "neet", "foundation"]);
+    const validExams = new Set([
+      "class9",
+      "class10",
+      "class11",
+      "class12",
+      "neet",
+      "jee_main",
+      "jee_adv",
+      "jee",
+      "foundation",
+    ]);
     const validTypes = new Set(["MCQ", "Subjective", "Numerical"]);
     let upserted = 0;
 
@@ -1579,6 +1737,592 @@ export const syncQuestionsFromHostinger = async (req, reply) => {
     }
 
     return reply.send({ success: true, upserted });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* =====================================================
+   LOCATION-BASED RANKINGS (COACHING, SCHOOLS, COLLEGES)
+   & STUDENT COUNSELING LEADS
+===================================================== */
+
+const computeWeightedScore = (scores = {}) => {
+  const academics = Number(scores.academics ?? 80);
+  const faculty = Number(scores.faculty ?? 80);
+  const results = Number(scores.results ?? 78);
+  const infra = Number(scores.infrastructure ?? 75);
+  const feesValue = Number(scores.feesValue ?? 80);
+  return (
+    Math.round((academics * 0.25 + faculty * 0.25 + results * 0.25 + infra * 0.15 + feesValue * 0.1) * 10) /
+    10
+  );
+};
+
+export const listInstitutes = async (req, reply) => {
+  try {
+    const {
+      city,
+      state,
+      pincode,
+      instituteType,
+      track,
+      q,
+      sort = "rank",
+      lat,
+      lng,
+    } = req.query || {};
+
+    const filter = { isActive: true };
+    if (instituteType && instituteType !== "all") filter.instituteType = instituteType;
+    if (state && state !== "all" && state !== "All India") {
+      filter.state = new RegExp(`^${escapeRegex(String(state).trim())}$`, "i");
+    }
+    if (city && city !== "all" && city !== "All Cities") {
+      filter.city = new RegExp(`^${escapeRegex(String(city).trim())}$`, "i");
+    }
+    if (pincode && String(pincode).trim()) {
+      filter.pincode = new RegExp(`^${escapeRegex(String(pincode).trim())}`);
+    }
+    if (track && track !== "all" && track !== "All") {
+      const tRx = new RegExp(escapeRegex(String(track).trim()), "i");
+      filter.$or = [{ examTracks: tRx }, { streams: tRx }, { boardOrAffiliation: tRx }];
+    }
+    if (q && String(q).trim()) {
+      const qRx = new RegExp(escapeRegex(String(q).trim()), "i");
+      filter.$and = [
+        ...(filter.$and || []),
+        {
+          $or: [
+            { name: qRx },
+            { city: qRx },
+            { state: qRx },
+            { area: qRx },
+            { pincode: qRx },
+            { boardOrAffiliation: qRx },
+            { examTracks: qRx },
+            { streams: qRx },
+          ],
+        },
+      ];
+    }
+
+    const [docs, cityList] = await Promise.all([
+      EduInstitute.find(filter).limit(200).lean(),
+      EduInstitute.distinct("city", { isActive: true }),
+    ]);
+
+    const userLat = lat !== undefined && lat !== "" ? Number(lat) : NaN;
+    const userLng = lng !== undefined && lng !== "" ? Number(lng) : NaN;
+    const hasCoords = Number.isFinite(userLat) && Number.isFinite(userLng);
+
+    const enriched = docs.map((inst) => {
+      const overallScore = inst.overallScore || computeWeightedScore(inst.scores);
+      const distanceKm =
+        hasCoords && Number.isFinite(inst.latitude) && Number.isFinite(inst.longitude)
+          ? haversineKm(userLat, userLng, inst.latitude, inst.longitude)
+          : null;
+      return {
+        ...inst,
+        id: inst.instituteId,
+        overallScore,
+        distanceKm,
+      };
+    });
+
+    enriched.sort((a, b) => {
+      if (sort === "nearest" && hasCoords) {
+        return (a.distanceKm ?? 99999) - (b.distanceKm ?? 99999);
+      }
+      if (sort === "rating") return (b.rating || 0) - (a.rating || 0);
+      if (sort === "fees_low") return (a.feesMin || 9999999) - (b.feesMin || 9999999);
+      if (a.rankOverride && b.rankOverride) return a.rankOverride - b.rankOverride;
+      if (a.rankOverride && !b.rankOverride) return -1;
+      if (!a.rankOverride && b.rankOverride) return 1;
+      if (b.overallScore !== a.overallScore) return b.overallScore - a.overallScore;
+      return (b.verified ? 1 : 0) - (a.verified ? 1 : 0);
+    });
+
+    const ranked = enriched.map((inst, idx) => ({ ...inst, rank: idx + 1 }));
+
+    return reply.send({
+      success: true,
+      total: ranked.length,
+      cities: cityList.filter(Boolean).sort(),
+      institutes: ranked,
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getInstituteBySlug = async (req, reply) => {
+  try {
+    const raw = String(req.params?.slug || "").trim().toLowerCase();
+    const doc = await EduInstitute.findOne({
+      isActive: true,
+      $or: [{ slug: raw }, { instituteId: raw }],
+    }).lean();
+    if (!doc) {
+      return reply.code(404).send({ success: false, message: "Institute not found" });
+    }
+    const [reviews, peers] = await Promise.all([
+      EduInstituteReview.find({ instituteId: doc.instituteId, status: "approved" })
+        .sort({ createdAt: -1 })
+        .limit(20)
+        .lean(),
+      EduInstitute.find({
+        isActive: true,
+        _id: { $ne: doc._id },
+        city: doc.city,
+        instituteType: doc.instituteType,
+      })
+        .sort({ overallScore: -1 })
+        .limit(4)
+        .lean(),
+    ]);
+
+    return reply.send({
+      success: true,
+      institute: {
+        ...doc,
+        id: doc.instituteId,
+        overallScore: doc.overallScore || computeWeightedScore(doc.scores),
+      },
+      reviews,
+      alternatives: peers.map((p) => ({ ...p, id: p.instituteId })),
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const submitInstituteReview = async (req, reply) => {
+  try {
+    const raw = String(req.params?.slug || "").trim().toLowerCase();
+    const doc = await EduInstitute.findOne({
+      isActive: true,
+      $or: [{ slug: raw }, { instituteId: raw }],
+    }).lean();
+    if (!doc) {
+      return reply.code(404).send({ success: false, message: "Institute not found" });
+    }
+    const { studentName, role = "Student", rating, examOrClass = "", comment } = req.body || {};
+    if (!studentName || !comment || !Number(rating)) {
+      return reply.code(400).send({
+        success: false,
+        message: "studentName, rating (1-5), and comment are required",
+      });
+    }
+    const review = await EduInstituteReview.create({
+      instituteId: doc.instituteId,
+      instituteSlug: doc.slug,
+      studentName: String(studentName).trim(),
+      role: ["Student", "Parent", "Alumni"].includes(role) ? role : "Student",
+      rating: Math.min(5, Math.max(1, Math.round(Number(rating)))),
+      examOrClass: String(examOrClass).trim(),
+      comment: String(comment).trim(),
+      status: "pending",
+    });
+    return reply.send({
+      success: true,
+      message: "Thank you! Your review has been submitted for verification before publishing.",
+      reviewId: review._id,
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const createCounselingLead = async (req, reply) => {
+  try {
+    const b = req.body || {};
+    if (!b.studentName || !b.phone) {
+      return reply.code(400).send({
+        success: false,
+        message: "Student name and phone number are required",
+      });
+    }
+    const lead = await EduCounselingLead.create({
+      studentName: String(b.studentName).trim(),
+      phone: String(b.phone).trim(),
+      email: String(b.email || "").trim(),
+      city: String(b.city || "").trim(),
+      state: String(b.state || "").trim(),
+      currentClass: String(b.currentClass || "").trim(),
+      targetExamOrStream: String(b.targetExamOrStream || "").trim(),
+      instituteId: String(b.instituteId || "").trim(),
+      instituteName: String(b.instituteName || "").trim(),
+      preferredMode: ["Call", "WhatsApp", "Visit Centre"].includes(b.preferredMode)
+        ? b.preferredMode
+        : "Call",
+      notes: String(b.notes || "").trim(),
+    });
+    return reply.send({
+      success: true,
+      message: "Counseling request received! Our academic counselor will reach out shortly.",
+      leadId: lead._id,
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getRankingsSitemapXml = async (req, reply) => {
+  try {
+    const docs = await EduInstitute.find({ isActive: true })
+      .select("slug city instituteType updatedAt")
+      .lean();
+    const cityTypes = new Set();
+    const urls = [
+      `  <url><loc>${SITE_URL}/rankings</loc><changefreq>weekly</changefreq><priority>0.90</priority></url>`,
+    ];
+    for (const d of docs) {
+      const citySlug = String(d.city || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      if (citySlug && d.instituteType) {
+        cityTypes.add(`${citySlug}/${d.instituteType}`);
+      }
+      const lm = new Date(d.updatedAt || Date.now()).toISOString().slice(0, 10);
+      urls.push(
+        `  <url><loc>${SITE_URL}/institute/${encodeURIComponent(d.slug)}</loc><lastmod>${lm}</lastmod><changefreq>weekly</changefreq><priority>0.80</priority></url>`
+      );
+    }
+    for (const ct of cityTypes) {
+      urls.push(
+        `  <url><loc>${SITE_URL}/rankings/${ct}</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>`
+      );
+    }
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
+    reply.header("Content-Type", "application/xml; charset=utf-8");
+    reply.header("Cache-Control", "public, max-age=1800");
+    return reply.send(xml);
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* =====================================================
+   DYNAMIC EDUCATION HOME COMPONENTS & NEWS/RESULTS BULLETINS
+   (Controlled from Sabjab Manager & Manager Website)
+===================================================== */
+
+export const listEduBulletins = async (req, reply) => {
+  try {
+    const { category, exam, breaking, platform, limit = 20 } = req.query || {};
+    const filter = { status: "published" };
+    if (category && category !== "all") filter.category = category;
+    if (exam && exam !== "all") filter.examTag = { $in: [exam, "all"] };
+    if (breaking === "true" || breaking === "1") filter.isBreaking = true;
+    if (platform === "app" || platform === "web") {
+      filter.targetPlatform = { $in: [platform, "all"] };
+    }
+    const cap = Math.min(Math.max(Number(limit) || 20, 1), 100);
+    const bulletins = await EduBulletin.find(filter)
+      .sort({ isPinned: -1, priority: 1, createdAt: -1 })
+      .limit(cap)
+      .lean();
+    return reply.send({
+      success: true,
+      bulletins: bulletins.map((b) => ({ ...b, id: b.bulletinId || String(b._id) })),
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const getEduHomeLayout = async (req, reply) => {
+  try {
+    const platform = req.query?.platform === "web" ? "web" : req.query?.platform === "app" ? "app" : "all";
+    const platformFilter = platform === "all" ? {} : { targetPlatform: { $in: [platform, "all"] } };
+
+    const [components, bulletins, storeItems, courses] = await Promise.all([
+      EduHomeComponent.find({ isActive: true, ...platformFilter })
+        .sort({ order: 1, createdAt: 1 })
+        .lean(),
+      EduBulletin.find({ status: "published", ...platformFilter })
+        .sort({ isPinned: -1, priority: 1, createdAt: -1 })
+        .limit(40)
+        .lean(),
+      EduSchoolItem.find({ isActive: true }).sort({ createdAt: -1 }).limit(12).lean(),
+      EduCourse.find({ isActive: true, $or: [{ status: "published" }, { status: { $exists: false } }] })
+        .sort({ createdAt: -1 })
+        .limit(8)
+        .lean(),
+    ]);
+
+    const normBulletins = bulletins.map((b) => ({ ...b, id: b.bulletinId || String(b._id) }));
+    const breakingBulletins = normBulletins.filter((b) => b.isBreaking);
+    const normStore = storeItems.map((i) => ({
+      ...i,
+      id: i.productRef ? String(i.productRef) : i.itemId,
+      _id: i.productRef ? String(i.productRef) : String(i._id),
+    }));
+    const normCourses = courses.map((c) => ({ ...c, id: c.courseId }));
+
+    const hydrated = components.map((comp) => {
+      const lim = Math.min(Math.max(Number(comp.limit) || 6, 1), 20);
+      const out = { ...comp, id: comp.componentKey || String(comp._id) };
+      if (comp.type === "BREAKING_TICKER") {
+        out.resolvedBulletins = (breakingBulletins.length ? breakingBulletins : normBulletins).slice(0, lim);
+      } else if (comp.type === "RESULTS_BULLETIN_BOARD" || comp.type === "NEWS_CAROUSEL") {
+        const filtered = normBulletins.filter(
+          (b) =>
+            (!comp.categoryFilter || comp.categoryFilter === "all" || b.category === comp.categoryFilter) &&
+            (!comp.examFilter || comp.examFilter === "all" || b.examTag === comp.examFilter || b.examTag === "all")
+        );
+        out.resolvedBulletins = filtered.slice(0, lim);
+      } else if (comp.type === "IMPORTANT_DATES_BOARD") {
+        out.resolvedBulletins = normBulletins
+          .filter((b) => b.category === "exam_date" || b.category === "admit_card" || (b.importantDates || []).length > 0)
+          .slice(0, lim);
+      } else if (comp.type === "SCHOOL_STORE_SCROLLER") {
+        out.resolvedStoreItems = normStore.slice(0, lim);
+      } else if (comp.type === "COURSES_SCROLLER") {
+        out.resolvedCourses = normCourses.slice(0, lim);
+      }
+      return out;
+    });
+
+    return reply.send({
+      success: true,
+      componentTypes: EDU_COMPONENT_TYPES,
+      breakingBulletins: breakingBulletins.slice(0, 10),
+      components: hydrated,
+      bulletins: normBulletins,
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* ---------- Manager CRUD for Education Control Center ---------- */
+export const getManagerEduOverview = async (req, reply) => {
+  try {
+    const [
+      bulletinsCount,
+      breakingCount,
+      componentsCount,
+      activeComponentsCount,
+      questionsCount,
+      papersCount,
+      coursesCount,
+      storeCount,
+      institutesCount,
+      openDoubtsCount,
+      newLeadsCount,
+      pendingCoursesCount,
+    ] = await Promise.all([
+      EduBulletin.countDocuments({ status: "published" }),
+      EduBulletin.countDocuments({ status: "published", isBreaking: true }),
+      EduHomeComponent.countDocuments({}),
+      EduHomeComponent.countDocuments({ isActive: true }),
+      EduQuestion.countDocuments({ status: "published" }),
+      EduPaper.countDocuments({ isActive: true }),
+      EduCourse.countDocuments({ isActive: true, $or: [{ status: "published" }, { status: { $exists: false } }] }),
+      EduSchoolItem.countDocuments({ isActive: true }),
+      EduInstitute.countDocuments({ isActive: true }),
+      EduDoubtRequest.countDocuments({ status: "open" }),
+      EduCounselingLead.countDocuments({ status: "new" }),
+      EduCourse.countDocuments({ status: "pending" }),
+    ]);
+    return reply.send({
+      success: true,
+      overview: {
+        bulletinsCount,
+        breakingCount,
+        componentsCount,
+        activeComponentsCount,
+        questionsCount,
+        papersCount,
+        coursesCount,
+        pendingCoursesCount,
+        storeCount,
+        institutesCount,
+        openDoubtsCount,
+        newLeadsCount,
+      },
+      componentTypes: EDU_COMPONENT_TYPES,
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const listManagerEduHomeComponents = async (req, reply) => {
+  try {
+    const components = await EduHomeComponent.find({}).sort({ order: 1, createdAt: 1 }).lean();
+    return reply.send({ success: true, componentTypes: EDU_COMPONENT_TYPES, components });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const createManagerEduHomeComponent = async (req, reply) => {
+  try {
+    const b = req.body || {};
+    if (!b.title || !b.type || !EDU_COMPONENT_TYPES.includes(b.type)) {
+      return reply.code(400).send({ success: false, message: "Valid title and Education component type are required" });
+    }
+    const componentKey =
+      String(b.componentKey || "").trim() ||
+      `${b.type.toLowerCase()}-${Date.now()}`;
+    const doc = await EduHomeComponent.create({
+      ...b,
+      componentKey,
+      order: Number.isFinite(Number(b.order)) ? Number(b.order) : 50,
+    });
+    return reply.send({ success: true, component: doc });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const updateManagerEduHomeComponent = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const b = req.body || {};
+    if (b.type && !EDU_COMPONENT_TYPES.includes(b.type)) {
+      return reply.code(400).send({ success: false, message: "Invalid Education component type" });
+    }
+    const doc = await EduHomeComponent.findByIdAndUpdate(id, { $set: b }, { new: true }).lean();
+    if (!doc) return reply.code(404).send({ success: false, message: "Component not found" });
+    return reply.send({ success: true, component: doc });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const reorderManagerEduHomeComponent = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const { direction } = req.body || {};
+    const list = await EduHomeComponent.find({}).sort({ order: 1, createdAt: 1 });
+    const idx = list.findIndex((c) => String(c._id) === String(id));
+    if (idx === -1) return reply.code(404).send({ success: false, message: "Component not found" });
+    const swapIdx = direction === "up" ? idx - 1 : idx + 1;
+    if (swapIdx >= 0 && swapIdx < list.length) {
+      const tmp = list[idx];
+      list[idx] = list[swapIdx];
+      list[swapIdx] = tmp;
+    }
+    for (let i = 0; i < list.length; i += 1) {
+      list[i].order = (i + 1) * 10;
+      await list[i].save();
+    }
+    return reply.send({ success: true, components: list });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const deleteManagerEduHomeComponent = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    await EduHomeComponent.findByIdAndDelete(id);
+    return reply.send({ success: true });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const listManagerEduBulletins = async (req, reply) => {
+  try {
+    const bulletins = await EduBulletin.find({}).sort({ isPinned: -1, priority: 1, createdAt: -1 }).lean();
+    return reply.send({ success: true, bulletins });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const createManagerEduBulletin = async (req, reply) => {
+  try {
+    const b = req.body || {};
+    if (!b.title) return reply.code(400).send({ success: false, message: "Bulletin title is required" });
+    const bulletinId = String(b.bulletinId || "").trim() || `bul-${Date.now()}`;
+    const doc = await EduBulletin.create({
+      ...b,
+      bulletinId,
+      dateLabel: b.dateLabel || new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+    });
+    return reply.send({ success: true, bulletin: doc });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const updateManagerEduBulletin = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const doc = await EduBulletin.findByIdAndUpdate(id, { $set: req.body || {} }, { new: true }).lean();
+    if (!doc) return reply.code(404).send({ success: false, message: "Bulletin not found" });
+    return reply.send({ success: true, bulletin: doc });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const deleteManagerEduBulletin = async (req, reply) => {
+  try {
+    await EduBulletin.findByIdAndDelete(req.params.id);
+    return reply.send({ success: true });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const listManagerEduLeads = async (req, reply) => {
+  try {
+    const [leads, doubts] = await Promise.all([
+      EduCounselingLead.find({}).sort({ createdAt: -1 }).limit(50).lean(),
+      EduDoubtRequest.find({}).sort({ createdAt: -1 }).limit(50).lean(),
+    ]);
+    return reply.send({ success: true, leads, doubts });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const listManagerEduCourses = async (req, reply) => {
+  try {
+    const { status } = req.query || {};
+    const filter = status && status !== "all" ? { status } : {};
+    const courses = await EduCourse.find(filter).sort({ createdAt: -1 }).lean();
+    return reply.send({
+      success: true,
+      courses: courses.map((c) => ({
+        ...c,
+        id: c.courseId,
+        status: c.status || "published",
+      })),
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const updateManagerEduCourseStatus = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const { status, isActive } = req.body || {};
+    const allowed = ["published", "pending", "draft", "rejected"];
+    const patch = {};
+    if (status && allowed.includes(status)) patch.status = status;
+    if (typeof isActive === "boolean") patch.isActive = isActive;
+    const doc = await EduCourse.findByIdAndUpdate(id, { $set: patch }, { new: true }).lean();
+    if (!doc) return reply.code(404).send({ success: false, message: "Course not found" });
+    return reply.send({ success: true, course: { ...doc, id: doc.courseId } });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const deleteManagerEduCourse = async (req, reply) => {
+  try {
+    await EduCourse.findByIdAndDelete(req.params.id);
+    return reply.send({ success: true });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
