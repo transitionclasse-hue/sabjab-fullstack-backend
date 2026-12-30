@@ -75,6 +75,7 @@ const eduQuestionSchema = new mongoose.Schema(
     subject: { type: String, required: true, trim: true },
     chapter: { type: String, default: "General", trim: true },
     topic: { type: String, default: "", trim: true },
+    subtopic: { type: String, default: "", trim: true },
     year: { type: String, default: "" },
     marks: { type: Number, default: 4 },
     negativeMarks: { type: Number, default: 1 },

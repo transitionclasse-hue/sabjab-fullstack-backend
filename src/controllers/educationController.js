@@ -77,7 +77,8 @@ const formatQuestionForClient = (doc) => {
     board: doc.board || "All Boards",
     subject: doc.subject,
     chapter: doc.chapter || "General",
-    topic: doc.topic || "",
+    topic: doc.topic || doc.chapter || "General",
+    subtopic: doc.subtopic || doc.topic || doc.chapter || "General",
     year: doc.year || "",
     marks: doc.marks ?? 4,
     negativeMarks: doc.negativeMarks ?? 1,
@@ -464,7 +465,10 @@ export const listQuestions = async (req, reply) => {
       exam,
       subject,
       chapter,
+      topic,
+      subtopic,
       year,
+      marks,
       difficulty,
       type,
       pyqOnly,
@@ -485,7 +489,14 @@ export const listQuestions = async (req, reply) => {
     if (chapter && chapter !== "all") {
       filter.chapter = new RegExp(escapeRegex(chapter), "i");
     }
+    if (topic && topic !== "all") {
+      filter.topic = new RegExp(escapeRegex(topic), "i");
+    }
+    if (subtopic && subtopic !== "all") {
+      filter.subtopic = new RegExp(escapeRegex(subtopic), "i");
+    }
     if (year && year !== "all") filter.year = String(year);
+    if (marks && marks !== "all") filter.marks = Number(marks);
     if (difficulty && difficulty !== "all") filter.difficulty = difficulty;
     if (type && type !== "all") filter.type = type;
     if (pyqOnly === "true" || pyqOnly === "1") filter.isPyq = true;
@@ -504,6 +515,400 @@ export const listQuestions = async (req, reply) => {
       success: true,
       questions: docs.map(formatQuestionForClient),
     });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* ---------- PYQ Facets (Chapter / Topic / Subchapter / Year / Marks / Type) ---------- */
+const buildQuestionFilter = (q = {}) => {
+  const filter = { status: "published" };
+  if (q.exam && q.exam !== "all") {
+    if (q.exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
+    else if (q.exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
+    else filter.exam = q.exam;
+  }
+  if (q.subject && q.subject !== "All" && q.subject !== "all") {
+    filter.subject = new RegExp(`^${escapeRegex(q.subject)}$`, "i");
+  }
+  if (q.chapter && q.chapter !== "all") filter.chapter = new RegExp(escapeRegex(q.chapter), "i");
+  if (q.topic && q.topic !== "all") filter.topic = new RegExp(escapeRegex(q.topic), "i");
+  if (q.subtopic && q.subtopic !== "all") filter.subtopic = new RegExp(escapeRegex(q.subtopic), "i");
+  if (q.year && q.year !== "all") filter.year = String(q.year);
+  if (q.marks && q.marks !== "all") filter.marks = Number(q.marks);
+  if (q.type && q.type !== "all") filter.type = q.type;
+  if (q.difficulty && q.difficulty !== "all") filter.difficulty = q.difficulty;
+  if (q.paperId) filter.paperId = q.paperId;
+  if (q.pyqOnly === "true" || q.pyqOnly === "1") filter.isPyq = true;
+  if (q.q && String(q.q).trim()) {
+    const rx = new RegExp(escapeRegex(String(q.q).trim()), "i");
+    filter.$or = [
+      { question: rx },
+      { answer: rx },
+      { chapter: rx },
+      { topic: rx },
+      { subtopic: rx },
+      { subject: rx },
+      { keywords: rx },
+    ];
+  }
+  return filter;
+};
+
+export const getQuestionFacets = async (req, reply) => {
+  try {
+    const filter = buildQuestionFilter(req.query || {});
+    const docs = await EduQuestion.find(filter)
+      .select("exam examLabel subject chapter topic subtopic year marks type difficulty")
+      .lean();
+
+    const incMap = (obj, key, meta = {}) => {
+      if (!key) return;
+      if (!obj[key]) obj[key] = { ...meta, key, count: 0 };
+      obj[key].count += 1;
+    };
+
+    const chapters = {};
+    const topics = {};
+    const subtopics = {};
+    const years = {};
+    const marks = {};
+    const types = {};
+    const difficulties = {};
+
+    for (const d of docs) {
+      const ch = d.chapter || "General";
+      const tp = d.topic || ch;
+      const st = d.subtopic || tp;
+      incMap(chapters, `${d.exam}::${d.subject}::${ch}`, { exam: d.exam, examLabel: d.examLabel, subject: d.subject, chapter: ch });
+      incMap(topics, `${ch}::${tp}`, { exam: d.exam, subject: d.subject, chapter: ch, topic: tp });
+      incMap(subtopics, `${ch}::${tp}::${st}`, { exam: d.exam, subject: d.subject, chapter: ch, topic: tp, subtopic: st });
+      if (d.year) incMap(years, String(d.year), { year: String(d.year) });
+      incMap(marks, String(d.marks ?? 1), { marks: Number(d.marks ?? 1) });
+      incMap(types, d.type || "MCQ", { type: d.type || "MCQ" });
+      incMap(difficulties, d.difficulty || "Medium", { difficulty: d.difficulty || "Medium" });
+    }
+
+    return reply.send({
+      success: true,
+      total: docs.length,
+      chapters: Object.values(chapters).sort((a, b) => b.count - a.count || a.chapter.localeCompare(b.chapter)),
+      topics: Object.values(topics).sort((a, b) => b.count - a.count || a.topic.localeCompare(b.topic)),
+      subtopics: Object.values(subtopics).sort((a, b) => b.count - a.count || a.subtopic.localeCompare(b.subtopic)),
+      years: Object.values(years).sort((a, b) => Number(b.year) - Number(a.year)),
+      marks: Object.values(marks).sort((a, b) => a.marks - b.marks),
+      types: Object.values(types),
+      difficulties: Object.values(difficulties),
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+const escHtml = (s = "") =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const csvCellExport = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+export const exportQuestions = async (req, reply) => {
+  try {
+    const q = req.query || {};
+    const format = String(q.format || "html").toLowerCase(); // html | csv | json | txt | md
+    const rawMode = String(q.mode || "full").toLowerCase();
+    const mode = rawMode === "key" ? "answerkey" : rawMode; // full | questions | answerkey
+    const groupBy = String(q.group || "marks").toLowerCase(); // marks | year | topic | subtopic | chapter
+    const filter = buildQuestionFilter(q);
+
+    const sortSpec =
+      groupBy === "year"
+        ? { year: -1, marks: 1, questionCode: 1 }
+        : groupBy === "topic"
+          ? { topic: 1, subtopic: 1, marks: 1, year: -1, questionCode: 1 }
+          : groupBy === "subtopic"
+            ? { subtopic: 1, marks: 1, year: -1, questionCode: 1 }
+            : groupBy === "chapter"
+              ? { chapter: 1, topic: 1, marks: 1, year: -1, questionCode: 1 }
+              : { marks: 1, year: -1, questionCode: 1 };
+
+    const docs = await EduQuestion.find(filter).sort(sortSpec).limit(500).lean();
+    const items = docs.map(formatQuestionForClient);
+
+    const labelParts = [
+      q.exam && q.exam !== "all" ? q.exam.toUpperCase() : "All Exams",
+      q.subject && q.subject !== "All" && q.subject !== "all" ? q.subject : "All Subjects",
+      q.chapter && q.chapter !== "all" ? q.chapter : "",
+      q.topic && q.topic !== "all" ? q.topic : "",
+      q.subtopic && q.subtopic !== "all" ? q.subtopic : "",
+      q.year && q.year !== "all" ? `Year ${q.year}` : "",
+      q.marks && q.marks !== "all" ? `${q.marks}-Mark` : "",
+      q.type && q.type !== "all" ? q.type : "",
+      q.difficulty && q.difficulty !== "all" ? q.difficulty : "",
+    ].filter(Boolean);
+    const totalMarks = items.reduce((sum, it) => sum + (Number(it.marks) || 1), 0);
+    const docTitle = `Sabjab Education PYQ Booklet — ${labelParts.join(" • ")}`;
+    const safeFile =
+      `${labelParts.join("-")}-${mode}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+        .slice(0, 68) || "sabjab-pyqs";
+
+    if (format === "json") {
+      reply.header("Content-Disposition", `attachment; filename="${safeFile}.json"`);
+      return reply.send({
+        success: true,
+        title: docTitle,
+        mode,
+        groupBy,
+        count: items.length,
+        totalMarks,
+        questions: items,
+      });
+    }
+
+    if (format === "csv") {
+      const headers = [
+        "Question Code",
+        "Exam",
+        "Subject",
+        "Chapter",
+        "Topic",
+        "Subchapter",
+        "Year",
+        "Marks",
+        "Type",
+        "Difficulty",
+        "Question",
+        "Options",
+        "Answer",
+        "Shortcut",
+        "Hinglish",
+        "NCERT Ref",
+      ];
+      const lines = [headers.join(",")];
+      for (const it of items) {
+        lines.push(
+          [
+            it.questionCode,
+            it.examLabel,
+            it.subject,
+            it.chapter,
+            it.topic,
+            it.subtopic,
+            it.year,
+            it.marks,
+            it.type,
+            it.difficulty,
+            it.question,
+            (it.options || [])
+              .map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`)
+              .join(" | "),
+            mode === "questions" ? "" : it.answer,
+            mode === "questions" ? "" : it.solutions?.shortcut || "",
+            mode === "questions" ? "" : it.solutions?.hinglish || "",
+            it.ncertRef || "",
+          ]
+            .map(csvCellExport)
+            .join(",")
+        );
+      }
+      reply.header("Content-Type", "text/csv; charset=utf-8");
+      reply.header("Content-Disposition", `attachment; filename="${safeFile}.csv"`);
+      return reply.send(lines.join("\n"));
+    }
+
+    if (format === "txt" || format === "md") {
+      const isMd = format === "md";
+      const out = [
+        isMd ? `# ${docTitle}` : docTitle,
+        `${items.length} Questions | ${totalMarks} Total Marks | Mode: ${mode.toUpperCase()} | sabjab.com`,
+        "",
+      ];
+      if (mode !== "answerkey") {
+        items.forEach((it, idx) => {
+          out.push(
+            isMd
+              ? `### Q${idx + 1}. [${it.year || "PYQ"} • ${it.marks}M] ${it.chapter} › ${it.topic} › ${it.subtopic}`
+              : `Q${idx + 1}. [${it.year || "PYQ"} | ${it.marks}M] ${it.chapter} > ${it.topic} > ${it.subtopic}`
+          );
+          out.push(it.question);
+          if (Array.isArray(it.options) && it.options.length > 0) {
+            it.options.forEach((o, oi) => out.push(`  (${String.fromCharCode(65 + oi)}) ${o}`));
+          }
+          if (mode === "full") {
+            out.push(isMd ? `**Answer:** ${it.answer}` : `Answer: ${it.answer}`);
+            if (it.solutions?.shortcut) out.push(`Quick Trick: ${it.solutions.shortcut}`);
+            if (it.solutions?.hinglish) out.push(`Hinglish: ${it.solutions.hinglish}`);
+          }
+          out.push("");
+        });
+      }
+      if (mode === "answerkey") {
+        out.push(isMd ? "## Answer Key" : "--- ANSWER KEY ---");
+        items.forEach((it, idx) => {
+          const letter =
+            it.type === "MCQ" && Array.isArray(it.options) && it.options.length
+              ? `(${String.fromCharCode(65 + (it.correctOptionIndex ?? 0))}) `
+              : "";
+          out.push(`Q${idx + 1}: ${letter}${it.answer}`);
+        });
+      }
+      reply.header(
+        "Content-Type",
+        isMd ? "text/markdown; charset=utf-8" : "text/plain; charset=utf-8"
+      );
+      reply.header("Content-Disposition", `attachment; filename="${safeFile}.${format}"`);
+      return reply.send(out.join("\n"));
+    }
+
+    // Print-ready A4 Sabjab HTML/PDF Booklet grouped by marks/year/topic/subtopic/chapter
+    const getGroupHeading = (it) => {
+      if (groupBy === "year") return `Year ${it.year || "Practice"}`;
+      if (groupBy === "topic") return it.topic || it.chapter || "General";
+      if (groupBy === "subtopic") return `${it.topic || "General"} › ${it.subtopic || it.topic || "General"}`;
+      if (groupBy === "chapter") return `${it.subject || "Subject"} — ${it.chapter || "General"}`;
+      return `${it.marks || 1}-Mark ${
+        it.type === "MCQ"
+          ? "MCQs"
+          : it.marks >= 5
+            ? "Long Answer"
+            : it.marks === 4
+              ? "Case Study"
+              : it.marks === 3
+                ? "Short Answer (SA)"
+                : "Very Short Answer (VSA)"
+      }`;
+    };
+
+    const groups = {};
+    items.forEach((it, idx) => {
+      const num = idx + 1;
+      const gKey = getGroupHeading(it);
+      if (!groups[gKey]) groups[gKey] = [];
+      groups[gKey].push({ ...it, num });
+    });
+
+    const buildSwitchUrl = (overrides = {}) => {
+      const sp = new URLSearchParams();
+      Object.entries({ ...q, ...overrides }).forEach(([k, v]) => {
+        if (v !== undefined && v !== null && String(v) !== "") sp.set(k, String(v));
+      });
+      return `/api/questions/export?${sp.toString()}`;
+    };
+
+    const sectionsHtml =
+      mode === "answerkey"
+        ? ""
+        : Object.entries(groups)
+            .map(([heading, list]) => {
+              const rows = list
+                .map((it) => {
+                  const opts =
+                    Array.isArray(it.options) && it.options.length > 0
+                      ? `<div class="opts">${it.options
+                          .map((o, oi) => `<div><strong>(${String.fromCharCode(65 + oi)})</strong> ${escHtml(o)}</div>`)
+                          .join("")}</div>`
+                      : "";
+                  return `<div class="qcard">
+                  <div class="qmeta"><span><strong>Q${it.num}.</strong> ${escHtml(it.topic)}${it.subtopic && it.subtopic !== it.topic ? ` › ${escHtml(it.subtopic)}` : ""}</span><span class="yr">[${escHtml(it.year || "PYQ")}] • ${it.marks}M</span></div>
+                  <div class="qtext">${escHtml(it.question).replace(/\n/g, "<br/>")}</div>
+                  ${opts}
+                </div>`;
+                })
+                .join("");
+              return `<section><h2>${escHtml(heading)} <small>(${list.length} Qs)</small></h2>${rows}</section>`;
+            })
+            .join("");
+
+    const keyGrid =
+      mode === "questions"
+        ? ""
+        : `<div class="keybox"><h2>Answer Key at a Glance</h2><div class="kgrid">${items
+            .map((it, i) => {
+              const lbl =
+                it.type === "MCQ" && Array.isArray(it.options) && it.options.length
+                  ? `${String.fromCharCode(65 + (it.correctOptionIndex ?? 0))}`
+                  : "See Sol.";
+              return `<div class="kcell"><strong>Q${i + 1}</strong> <span>${escHtml(lbl)}</span></div>`;
+            })
+            .join("")}</div></div>`;
+
+    const solHtml =
+      mode === "full"
+        ? `<div class="pb"></div><h2>Detailed NCERT-Verified Solutions</h2>${items
+            .map((it, i) => {
+              const steps = (it.steps || []).map((s) => `<li>${escHtml(s)}</li>`).join("");
+              const crumb = [it.chapter, it.topic, it.subtopic && it.subtopic !== it.topic ? it.subtopic : ""]
+                .filter(Boolean)
+                .join(" › ");
+              return `<div class="scard">
+              <div class="qmeta"><span><strong>Q${i + 1}.</strong> ${escHtml(crumb)}</span><span class="yr">${escHtml(it.year)} • ${it.marks}M</span></div>
+              <div class="ans"><strong>Answer:</strong> ${escHtml(it.answer)}</div>
+              ${steps ? `<ol>${steps}</ol>` : ""}
+              ${it.solutions?.shortcut ? `<div class="tip"><strong>Quick Trick:</strong> ${escHtml(it.solutions.shortcut)}</div>` : ""}
+              ${it.solutions?.hinglish ? `<div class="hing"><strong>Hinglish:</strong> ${escHtml(it.solutions.hinglish)}</div>` : ""}
+              ${it.ncertRef ? `<div class="ref">${escHtml(it.ncertRef)}</div>` : ""}
+            </div>`;
+            })
+            .join("")}`
+        : "";
+
+    const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escHtml(docTitle)}</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; color: #0f172a; margin: 0 auto; max-width: 840px; padding: 18px; line-height: 1.5; }
+  .bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+  .btn { background: #03102e; color: #FFB300; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 12.5px; text-decoration: none; }
+  .btn-alt { background: #f1f5f9; color: #03102e; border: 1px solid #cbd5e1; }
+  .cover { background: #03102e; color: #fff; padding: 22px 26px; border-radius: 14px; margin-bottom: 18px; border-bottom: 5px solid #FFB300; }
+  .cover small { color: #FFB300; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; font-size: 11px; }
+  .cover h1 { margin: 6px 0 4px; font-size: 21px; }
+  .cover p { margin: 0; color: #cbd5e1; font-size: 13px; }
+  h2 { color: #03102e; border-bottom: 2px solid #FFB300; padding-bottom: 5px; font-size: 17px; margin-top: 22px; }
+  h2 small { color: #64748b; font-weight: 600; font-size: 12px; }
+  .qcard, .scard { border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; page-break-inside: avoid; }
+  .qmeta { display: flex; justify-content: space-between; font-size: 11.5px; color: #475569; margin-bottom: 4px; gap: 10px; }
+  .yr { color: #b45309; font-weight: 800; white-space: nowrap; }
+  .qtext { font-size: 13.5px; font-weight: 600; color: #0f172a; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin-top: 7px; font-size: 12.5px; }
+  .keybox { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-top: 18px; page-break-inside: avoid; }
+  .kgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .kcell { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 8px; font-size: 12px; display: flex; justify-content: space-between; }
+  .ans { background: #dcfce7; color: #065f46; padding: 6px 10px; border-radius: 6px; font-size: 12.5px; margin: 6px 0; }
+  .scard ol { margin: 6px 0 6px 18px; font-size: 12.5px; padding: 0; }
+  .tip { font-size: 12px; background: #fef3c7; color: #78350f; padding: 5px 8px; border-radius: 6px; margin-top: 4px; }
+  .hing { font-size: 12px; background: #eff6ff; color: #1e3a8a; padding: 5px 8px; border-radius: 6px; margin-top: 4px; }
+  .ref { font-size: 11px; color: #1d4ed8; font-weight: 700; margin-top: 5px; }
+  .pb { page-break-before: always; }
+  .foot { margin-top: 24px; text-align: center; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+  @media (max-width: 600px) { .opts { grid-template-columns: 1fr; } .kgrid { grid-template-columns: repeat(3, 1fr); } }
+  @media print { .bar { display: none; } body { padding: 0; } }
+</style></head>
+<body>
+  <div class="bar">
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "questions" }))}">Q-Only</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "answerkey" }))}">Key Only</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "full" }))}">Full Booklet</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "csv" }))}">CSV</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "txt" }))}">TXT Notes</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "md" }))}">Markdown</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "json" }))}">JSON</a>
+    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <div class="cover">
+    <small>Sabjab Education • Free NCERT-Verified PYQ Booklet</small>
+    <h1>${escHtml(labelParts.join(" — "))}</h1>
+    <p>${items.length} Questions • ${totalMarks} Total Marks • Mode: ${escHtml(mode.toUpperCase())} • Grouped by ${escHtml(groupBy.toUpperCase())} • sabjab.com</p>
+  </div>
+  ${sectionsHtml}
+  ${keyGrid}
+  ${solHtml}
+  <div class="foot">Sabjab Education — Free PYQs, Hint Ladders &amp; Solutions • https://sabjab.com</div>
+</body></html>`;
+
+    reply.header("Content-Type", "text/html; charset=utf-8");
+    return reply.send(html);
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }

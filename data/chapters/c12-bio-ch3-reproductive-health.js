@@ -747,3 +747,57 @@ export const CHAPTER_QUESTIONS = [
     "(a) Diseases, drugs, immunological ya psychological reasons. (b) IVF lab mein fertilise karke ZIFT/IUT se transfer karta hai. (c) Table: GIFT=in vivo gamete, ICSI=in vitro sperm injection.",
     "NCERT Class 12 Biology, Ch. 3, Sec. 3.5", ["infertility", "ivf", "gift", "icsi"]),
 ];
+
+/**
+ * Canonical NCERT Ch. 3 Topic → Subchapter (`subtopic`) taxonomy applied non-destructively
+ * to all 70 verified questions so students can browse & export Chapterwise, Topicwise,
+ * Subchapterwise, Yearwise, and Marks-Wise while keeping every original label searchable.
+ */
+const TAXONOMY_GROUPS = [
+  ["Population & Milestones", "Population Explosion", [61]],
+  ["Population & Milestones", "Demography (TFR & RL)", [44, 45]],
+  ["Population & Milestones", "Family Planning Milestones", [21]],
+  ["Reproductive Health & Awareness", "Adolescent Education", [66]],
+  ["Reproductive Health & Awareness", "Infertility & Social Awareness", [67]],
+  ["Reproductive Health & Awareness", "Legal Adoption", [12]],
+  ["Contraceptive Methods", "Ideal Contraceptive & Overview", [14, 16, 26, 29, 64]],
+  ["Contraceptive Methods", "Natural Methods", [13, 22, 37, 41]],
+  ["Contraceptive Methods", "Barrier Methods", [1, 11]],
+  ["Contraceptive Methods", "IUDs (Non-Medicated, Cu & Hormone)", [6, 9, 33, 42, 43, 49, 62, 63, 69]],
+  ["Contraceptive Methods", "Oral Contraceptives", [3, 34, 51, 52, 65]],
+  ["Contraceptive Methods", "Saheli (Non-Steroidal)", [7, 8]],
+  ["Contraceptive Methods", "Implants & Injectables", [10, 25]],
+  ["Contraceptive Methods", "Sterilisation (Vasectomy & Tubectomy)", [18, 59]],
+  ["Amniocentesis & MTP", "Amniocentesis & Ban", [19, 23, 27, 35, 36, 46]],
+  ["Amniocentesis & MTP", "MTP Act & Rules", [24, 28, 31, 48]],
+  ["STIs & Complications", "Viral vs Bacterial STIs", [17]],
+  ["STIs & Complications", "Symptoms, VDs & PID", [30]],
+  ["Infertility & ART", "IVF & Embryo Transfer (ZIFT/IUT)", [4, 32, 40, 47, 53, 68]],
+  ["Infertility & ART", "ICSI", [2, 15]],
+  ["Infertility & ART", "GIFT", [39, 57]],
+  ["Infertility & ART", "Artificial Insemination (AI & IUI)", [38, 55]],
+  ["Infertility & ART", "ART Selection & Full Forms", [5, 20, 50, 54, 56, 58, 60, 70]],
+];
+
+const TAXONOMY_BY_CODE = {};
+for (const [topic, subtopic, nums] of TAXONOMY_GROUPS) {
+  for (const n of nums) {
+    TAXONOMY_BY_CODE[`c12-bio-ch3-q${String(n).padStart(2, "0")}`] = { topic, subtopic };
+  }
+}
+
+for (const item of CHAPTER_QUESTIONS) {
+  const mapped = TAXONOMY_BY_CODE[item.questionCode];
+  if (!mapped) continue;
+  const oldTopic = item.topic;
+  item.topic = mapped.topic;
+  item.subtopic = mapped.subtopic;
+  item.keywords = [
+    ...new Set([
+      ...(item.keywords || []),
+      oldTopic ? oldTopic.toLowerCase() : "",
+      mapped.topic.toLowerCase(),
+      mapped.subtopic.toLowerCase(),
+    ].filter(Boolean)),
+  ];
+}

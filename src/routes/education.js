@@ -7,6 +7,8 @@ import {
   listPapers,
   listTestSeries,
   listQuestions,
+  getQuestionFacets,
+  exportQuestions,
   searchQuestions,
   scanQuestion,
   createDoubtRequest,
@@ -58,6 +60,8 @@ export const educationRoutes = async (fastify) => {
 
   // Phase 1: Question Bank, Search, OCR Scan & Doubt Flywheel
   fastify.get("/questions", listQuestions);
+  fastify.get("/questions/facets", getQuestionFacets);
+  fastify.get("/questions/export", exportQuestions);
   fastify.get("/questions/search", searchQuestions);
   fastify.get("/questions/seo-feed", getQuestionsSeoFeed);
   fastify.get("/questions/sitemap.xml", getQuestionsSitemapXml);

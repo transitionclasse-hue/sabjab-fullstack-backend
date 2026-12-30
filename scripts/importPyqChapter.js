@@ -184,7 +184,13 @@ const run = async () => {
     acc[q.type] = (acc[q.type] || 0) + 1;
     return acc;
   }, {});
-  console.log(`✅ Validated ${enriched.length} questions for "${paper.title}"`, counts);
+  const topicCount = new Set(enriched.map((q) => q.topic).filter(Boolean)).size;
+  const subtopicCount = new Set(enriched.map((q) => q.subtopic).filter(Boolean)).size;
+  console.log(
+    `✅ Validated ${enriched.length} questions for "${paper.title}"`,
+    counts,
+    `(${topicCount} topics, ${subtopicCount} subchapters)`
+  );
   console.log(`📄 Generated Hostinger SEO CSV: ${csvPath}`);
 
   if (dryRun) {
