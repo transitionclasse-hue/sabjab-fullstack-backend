@@ -498,7 +498,7 @@ export const listQuestions = async (req, reply) => {
       if (codeList.length > 0) filter.questionCode = { $in: codeList };
     }
 
-    const cap = Math.min(Math.max(Number(limit) || 50, 1), 200);
+    const cap = Math.min(Math.max(Number(limit) || 50, 1), 500);
     const docs = await EduQuestion.find(filter).limit(cap).lean();
     return reply.send({
       success: true,
