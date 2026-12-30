@@ -129,6 +129,12 @@ import {
   deleteManagerEduCourse,
   getManagerEduBranding,
   updateManagerEduBranding,
+  listManagerEduTopics,
+  createManagerEduTopic,
+  updateManagerEduTopic,
+  addManagerEduSubtopic,
+  removeManagerEduSubtopic,
+  deleteManagerEduTopic,
 } from "../controllers/educationController.js";
 import {
   getManagerGigSchedules,
@@ -307,4 +313,10 @@ export const managerRoutes = async (fastify) => {
   fastify.delete("/manager/edu/courses/:id", AUTH, deleteManagerEduCourse);
   fastify.get("/manager/edu/branding", AUTH, getManagerEduBranding);
   fastify.put("/manager/edu/branding", AUTH, updateManagerEduBranding);
+  fastify.get("/manager/edu/topics", AUTH, listManagerEduTopics);
+  fastify.post("/manager/edu/topics", AUTH, createManagerEduTopic);
+  fastify.put("/manager/edu/topics/:id", AUTH, updateManagerEduTopic);
+  fastify.post("/manager/edu/topics/:id/subtopics", AUTH, addManagerEduSubtopic);
+  fastify.delete("/manager/edu/topics/:id/subtopics", AUTH, removeManagerEduSubtopic);
+  fastify.delete("/manager/edu/topics/:id", AUTH, deleteManagerEduTopic);
 };

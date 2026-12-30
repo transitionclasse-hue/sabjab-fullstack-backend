@@ -21,6 +21,7 @@ import {
   EduCounselingLead,
   EduBulletin,
   EduHomeComponent,
+  EduTopic,
   EDU_COMPONENT_TYPES,
 } from "../models/education.js";
 import {
@@ -2699,6 +2700,193 @@ export const updateManagerEduBranding = async (req, reply) => {
       message: "PDF logo & branding updated. All exported PDFs now use this brand identity!",
       branding,
     });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+/* =====================================================
+   OFFICIAL NCERT TOPICS & MANAGER-CURATED SUBTOPICS
+===================================================== */
+
+const buildTopicFilter = (q = {}) => {
+  const filter = {};
+  if (q.exam && q.exam !== "all") filter.exam = String(q.exam).trim().toLowerCase();
+  if (q.subject && q.subject !== "all" && q.subject !== "All") {
+    filter.subject = new RegExp(`^${escapeRegex(String(q.subject).trim())}$`, "i");
+  }
+  if (q.chapter && q.chapter !== "all") {
+    filter.chapter = new RegExp(`^${escapeRegex(String(q.chapter).trim())}$`, "i");
+  }
+  return filter;
+};
+
+export const listPublicEduTopics = async (req, reply) => {
+  try {
+    const filter = { ...buildTopicFilter(req.query || {}), isActive: true };
+    const topics = await EduTopic.find(filter).sort({ order: 1, code: 1, title: 1 }).lean();
+    return reply.send({ success: true, topics });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const listManagerEduTopics = async (req, reply) => {
+  try {
+    const filter = buildTopicFilter(req.query || {});
+    const [topics, counts] = await Promise.all([
+      EduTopic.find(filter).sort({ exam: 1, subject: 1, chapter: 1, order: 1, code: 1 }).lean(),
+      EduQuestion.aggregate([
+        { $match: { status: "published" } },
+        {
+          $group: {
+            _id: {
+              exam: "$exam",
+              subject: "$subject",
+              chapter: "$chapter",
+              topic: "$topic",
+            },
+            count: { $sum: 1 },
+          },
+        },
+      ]),
+    ]);
+    const countMap = {};
+    for (const c of counts) {
+      const k = `${String(c._id.exam || "").toLowerCase()}::${String(c._id.subject || "").toLowerCase()}::${String(c._id.chapter || "").toLowerCase()}::${String(c._id.topic || "").toLowerCase()}`;
+      countMap[k] = c.count;
+    }
+    const enriched = topics.map((t) => ({
+      ...t,
+      questionsCount:
+        countMap[
+          `${String(t.exam).toLowerCase()}::${String(t.subject).toLowerCase()}::${String(t.chapter).toLowerCase()}::${String(t.title).toLowerCase()}`
+        ] || 0,
+    }));
+    return reply.send({ success: true, topics: enriched });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const createManagerEduTopic = async (req, reply) => {
+  try {
+    const b = req.body || {};
+    const exam = String(b.exam || "").trim().toLowerCase();
+    const subject = String(b.subject || "").trim();
+    const chapter = String(b.chapter || "").trim();
+    const title = String(b.title || "").trim();
+    if (!exam || !subject || !chapter || !title) {
+      return reply.code(400).send({
+        success: false,
+        message: "exam, subject, chapter and topic headline are required.",
+      });
+    }
+    const subtopics = Array.isArray(b.subtopics)
+      ? Array.from(new Set(b.subtopics.map((s) => String(s || "").trim()).filter(Boolean)))
+      : String(b.subtopics || "")
+          .split(/[,\n]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+    const doc = await EduTopic.create({
+      exam,
+      subject,
+      chapter,
+      code: String(b.code || "").trim(),
+      title,
+      order: Number.isFinite(Number(b.order)) ? Number(b.order) : 100,
+      subtopics: Array.from(new Set(subtopics)),
+      source: b.source === "ncert" ? "ncert" : "manager",
+      isActive: b.isActive !== false,
+    });
+    return reply.send({ success: true, topic: doc });
+  } catch (error) {
+    if (error?.code === 11000) {
+      return reply.code(409).send({
+        success: false,
+        message: "A topic with this headline already exists in this chapter.",
+      });
+    }
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const updateManagerEduTopic = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const b = req.body || {};
+    const existing = await EduTopic.findById(id);
+    if (!existing) return reply.code(404).send({ success: false, message: "Topic not found." });
+
+    const oldTitle = existing.title;
+    if (b.title !== undefined) existing.title = String(b.title).trim() || existing.title;
+    if (b.code !== undefined) existing.code = String(b.code).trim();
+    if (b.order !== undefined && Number.isFinite(Number(b.order))) existing.order = Number(b.order);
+    if (b.source === "ncert" || b.source === "manager") existing.source = b.source;
+    if (typeof b.isActive === "boolean") existing.isActive = b.isActive;
+    if (Array.isArray(b.subtopics)) {
+      existing.subtopics = Array.from(
+        new Set(b.subtopics.map((s) => String(s || "").trim()).filter(Boolean))
+      );
+    }
+    await existing.save();
+
+    if (b.renameInQuestions && oldTitle !== existing.title) {
+      await EduQuestion.updateMany(
+        {
+          exam: existing.exam,
+          subject: new RegExp(`^${escapeRegex(existing.subject)}$`, "i"),
+          chapter: new RegExp(`^${escapeRegex(existing.chapter)}$`, "i"),
+          topic: oldTitle,
+        },
+        { $set: { topic: existing.title } }
+      );
+    }
+
+    return reply.send({ success: true, topic: existing });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const addManagerEduSubtopic = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const name = String(req.body?.name || req.body?.subtopic || "").trim();
+    if (!name) return reply.code(400).send({ success: false, message: "Subtopic name is required." });
+    const doc = await EduTopic.findByIdAndUpdate(
+      id,
+      { $addToSet: { subtopics: name } },
+      { new: true }
+    ).lean();
+    if (!doc) return reply.code(404).send({ success: false, message: "Topic not found." });
+    return reply.send({ success: true, topic: doc });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const removeManagerEduSubtopic = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const name = String(req.query?.name || req.body?.name || "").trim();
+    if (!name) return reply.code(400).send({ success: false, message: "Subtopic name is required." });
+    const doc = await EduTopic.findByIdAndUpdate(
+      id,
+      { $pull: { subtopics: name } },
+      { new: true }
+    ).lean();
+    if (!doc) return reply.code(404).send({ success: false, message: "Topic not found." });
+    return reply.send({ success: true, topic: doc });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const deleteManagerEduTopic = async (req, reply) => {
+  try {
+    await EduTopic.findByIdAndDelete(req.params.id);
+    return reply.send({ success: true });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }

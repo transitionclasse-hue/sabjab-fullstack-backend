@@ -754,29 +754,35 @@ export const CHAPTER_QUESTIONS = [
  * Subchapterwise, Yearwise, and Marks-Wise while keeping every original label searchable.
  */
 const TAXONOMY_GROUPS = [
-  ["Population & Milestones", "Population Explosion", [61]],
-  ["Population & Milestones", "Demography (TFR & RL)", [44, 45]],
-  ["Population & Milestones", "Family Planning Milestones", [21]],
-  ["Reproductive Health & Awareness", "Adolescent Education", [66]],
-  ["Reproductive Health & Awareness", "Infertility & Social Awareness", [67]],
-  ["Reproductive Health & Awareness", "Legal Adoption", [12]],
-  ["Contraceptive Methods", "Ideal Contraceptive & Overview", [14, 16, 26, 29, 64]],
-  ["Contraceptive Methods", "Natural Methods", [13, 22, 37, 41]],
-  ["Contraceptive Methods", "Barrier Methods", [1, 11]],
-  ["Contraceptive Methods", "IUDs (Non-Medicated, Cu & Hormone)", [6, 9, 33, 42, 43, 49, 62, 63, 69]],
-  ["Contraceptive Methods", "Oral Contraceptives", [3, 34, 51, 52, 65]],
-  ["Contraceptive Methods", "Saheli (Non-Steroidal)", [7, 8]],
-  ["Contraceptive Methods", "Implants & Injectables", [10, 25]],
-  ["Contraceptive Methods", "Sterilisation (Vasectomy & Tubectomy)", [18, 59]],
-  ["Amniocentesis & MTP", "Amniocentesis & Ban", [19, 23, 27, 35, 36, 46]],
-  ["Amniocentesis & MTP", "MTP Act & Rules", [24, 28, 31, 48]],
-  ["STIs & Complications", "Viral vs Bacterial STIs", [17]],
-  ["STIs & Complications", "Symptoms, VDs & PID", [30]],
-  ["Infertility & ART", "IVF & Embryo Transfer (ZIFT/IUT)", [4, 32, 40, 47, 53, 68]],
-  ["Infertility & ART", "ICSI", [2, 15]],
-  ["Infertility & ART", "GIFT", [39, 57]],
-  ["Infertility & ART", "Artificial Insemination (AI & IUI)", [38, 55]],
-  ["Infertility & ART", "ART Selection & Full Forms", [5, 20, 50, 54, 56, 58, 60, 70]],
+  // 3.1 Reproductive Health – Problems and Strategies (Official NCERT Reprint 2026–27)
+  ["Reproductive Health – Problems and Strategies", "Family Planning Milestones", [21]],
+  ["Reproductive Health – Problems and Strategies", "Adolescent Education", [66]],
+  ["Reproductive Health – Problems and Strategies", "Amniocentesis & Ban", [23, 27, 35, 36, 46]],
+  // 3.2 Population Stabilisation and Birth Control (Official NCERT Reprint 2026–27)
+  ["Population Stabilisation and Birth Control", "Population Explosion", [61]],
+  ["Population Stabilisation and Birth Control", "Demography (TFR & RL)", [44, 45]],
+  ["Population Stabilisation and Birth Control", "Ideal Contraceptive & Overview", [14, 16, 26, 29, 64]],
+  ["Population Stabilisation and Birth Control", "Natural Methods", [13, 22, 37, 41]],
+  ["Population Stabilisation and Birth Control", "Barrier Methods", [1, 11]],
+  ["Population Stabilisation and Birth Control", "IUDs (Non-Medicated, Cu & Hormone)", [6, 9, 33, 42, 43, 49, 62, 63, 69]],
+  ["Population Stabilisation and Birth Control", "Oral Contraceptives", [3, 34, 51, 52, 65]],
+  ["Population Stabilisation and Birth Control", "Saheli (Non-Steroidal)", [7, 8]],
+  ["Population Stabilisation and Birth Control", "Implants & Injectables", [10, 25]],
+  ["Population Stabilisation and Birth Control", "Sterilisation (Vasectomy & Tubectomy)", [18, 59]],
+  // 3.3 Medical Termination of Pregnancy (MTP) (Official NCERT Reprint 2026–27)
+  ["Medical Termination of Pregnancy (MTP)", "MTP Act & Rules", [24, 28, 31, 48]],
+  ["Medical Termination of Pregnancy (MTP)", "Amniocentesis & Sex-Selective MTP", [19]],
+  // 3.4 Sexually Transmitted Infections (STIs) (Official NCERT Reprint 2026–27)
+  ["Sexually Transmitted Infections (STIs)", "Viral vs Bacterial STIs", [17]],
+  ["Sexually Transmitted Infections (STIs)", "Symptoms, VDs & PID", [30]],
+  // 3.5 Infertility (Official NCERT Reprint 2026–27)
+  ["Infertility", "Infertility & Social Awareness", [67]],
+  ["Infertility", "IVF & Embryo Transfer (ZIFT/IUT)", [4, 32, 40, 47, 53, 68]],
+  ["Infertility", "ICSI", [2, 15]],
+  ["Infertility", "GIFT", [39, 57]],
+  ["Infertility", "Artificial Insemination (AI & IUI)", [38, 55]],
+  ["Infertility", "ART Selection & Full Forms", [5, 20, 50, 54, 56, 58, 60, 70]],
+  ["Infertility", "Legal Adoption", [12]],
 ];
 
 const TAXONOMY_BY_CODE = {};

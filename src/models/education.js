@@ -719,6 +719,25 @@ export const EduCounselingLead =
 export const EduBulletin =
   mongoose.models.EduBulletin ||
   mongoose.model("EduBulletin", eduBulletinSchema);
+const eduTopicSchema = new mongoose.Schema(
+  {
+    exam: { type: String, required: true, trim: true, lowercase: true },
+    subject: { type: String, required: true, trim: true },
+    chapter: { type: String, required: true, trim: true },
+    code: { type: String, default: "", trim: true },
+    title: { type: String, required: true, trim: true },
+    order: { type: Number, default: 100 },
+    subtopics: [{ type: String, trim: true }],
+    source: { type: String, enum: ["ncert", "manager"], default: "ncert" },
+    isActive: { type: Boolean, default: true },
+  },
+  { timestamps: true }
+);
+eduTopicSchema.index({ exam: 1, subject: 1, chapter: 1, title: 1 }, { unique: true });
+eduTopicSchema.index({ exam: 1, subject: 1, chapter: 1, order: 1 });
+
 export const EduHomeComponent =
   mongoose.models.EduHomeComponent ||
   mongoose.model("EduHomeComponent", eduHomeComponentSchema);
+export const EduTopic =
+  mongoose.models.EduTopic || mongoose.model("EduTopic", eduTopicSchema);

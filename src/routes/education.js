@@ -44,6 +44,7 @@ import {
   getEduHomeLayout,
   getPublicEduBranding,
   getPublicEduLogoSvg,
+  listPublicEduTopics,
 } from "../controllers/educationController.js";
 
 /**
@@ -113,4 +114,7 @@ export const educationRoutes = async (fastify) => {
   // Public PDF / Brand Identity Config & Vector Fallback Logo
   fastify.get("/edu/branding", getPublicEduBranding);
   fastify.get("/edu/branding/logo.svg", getPublicEduLogoSvg);
+
+  // Official NCERT Topics & Manager-Curated Subtopics
+  fastify.get("/edu/topics", listPublicEduTopics);
 };
