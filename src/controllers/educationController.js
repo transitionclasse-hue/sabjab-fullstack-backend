@@ -887,18 +887,18 @@ export const exportQuestions = async (req, reply) => {
 </style></head>
 <body>
   <div class="bar">
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "questions" }))}">Q-Only</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "answerkey" }))}">Key Only</a>
-    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "full" }))}">Full Booklet</a>
     ${
       String(q.staff || "") === "1"
-        ? `<a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "csv" }))}">CSV</a>
+        ? `<a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "questions" }))}">Q-Only</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "answerkey" }))}">Key Only</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "html", mode: "full" }))}">Full Booklet</a>
+    <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "csv" }))}">CSV</a>
     <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "txt" }))}">TXT</a>
     <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "md" }))}">Markdown</a>
     <a class="btn btn-alt" href="${escHtml(buildSwitchUrl({ format: "json" }))}">JSON</a>`
         : ""
     }
-    <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+    <button class="btn" onclick="window.print()">Print / Save as PDF (Paper + Answer Key)</button>
   </div>
   <div class="cover">
     <small>Sabjab Education • Free NCERT-Verified PYQ Booklet</small>
