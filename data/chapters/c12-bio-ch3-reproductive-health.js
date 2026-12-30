@@ -261,7 +261,7 @@ export const CHAPTER_QUESTIONS = [
     "NCERT Class 12 Biology, Ch. 3, Sec. 3.4", ["sti", "gonorrhoea", "viral"]),
 
   mcq(18, 2023, "Medium", "Vasectomy",
-    "A human male opts for vasectomy (surgical contraception). In the male reproductive tract diagram (labels: S = urinary bladder, T = prostate gland, Q = vas deferens loop, P = urethra, R = epididymis), at which labelled point is a small portion cut and tied?",
+    "A human male opts for vasectomy (surgical contraception). In the male reproductive tract diagram shown below, at which labelled point (P, Q, R, S or T) is a small portion cut and tied?",
     ["Point S", "Point R", "Point Q", "Point P"], 2,
     "Point Q (vas deferens)",
     ["Which duct carries sperms from the epididymis toward the ejaculatory duct/urethra?"],
@@ -792,7 +792,27 @@ for (const [topic, subtopic, nums] of TAXONOMY_GROUPS) {
   }
 }
 
+const DIAGRAM_BY_CODE = {
+  "c12-bio-ch3-q18": {
+    imageUrl: "https://res.cloudinary.com/dkihsmzv8/image/upload/v1798658403/sabjab_edu_diagrams/c12-bio-ch3-q18-vasectomy.png",
+    imageAlt: "Human male reproductive tract diagram with labelled points P, Q, R, S and T",
+  },
+  "c12-bio-ch3-q15": {
+    imageUrl: "https://res.cloudinary.com/dkihsmzv8/image/upload/v1798658404/sabjab_edu_diagrams/c12-bio-ch3-q15-icsi.png",
+    imageAlt: "Assisted Reproductive Technology schematic showing holding pipette, ovum and fine micro-injection needle carrying a single sperm",
+  },
+  "c12-bio-ch3-q46": {
+    imageUrl: "https://res.cloudinary.com/dkihsmzv8/image/upload/v1798658405/sabjab_edu_diagrams/c12-bio-ch3-q46-amniocentesis.png",
+    imageAlt: "Stepwise schematic showing fluid withdrawal from amniotic cavity, centrifugation and foetal cell culture for genetic analysis",
+  },
+};
+
 for (const item of CHAPTER_QUESTIONS) {
+  const diag = DIAGRAM_BY_CODE[item.questionCode];
+  if (diag) {
+    item.imageUrl = diag.imageUrl;
+    item.imageAlt = diag.imageAlt;
+  }
   const mapped = TAXONOMY_BY_CODE[item.questionCode];
   if (!mapped) continue;
   const oldTopic = item.topic;

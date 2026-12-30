@@ -169,7 +169,7 @@ const run = async () => {
       slug,
       seoTitle: buildQuestionSeoTitle(item),
       seoDescription: buildQuestionSeoDescription(item),
-      imageAlt: buildQuestionImageAlt(item),
+      imageAlt: item.imageAlt || buildQuestionImageAlt(item),
       ocrText: item.ocrText || item.question,
       sourceDb: "mongodb",
       status: "published",

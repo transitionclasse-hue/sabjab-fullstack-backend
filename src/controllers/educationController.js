@@ -2891,3 +2891,100 @@ export const deleteManagerEduTopic = async (req, reply) => {
     return reply.code(500).send({ success: false, message: error.message });
   }
 };
+
+/* =====================================================
+   MANAGER — QUESTION DIAGRAMS & MEDIA
+===================================================== */
+
+const sanitizeDiagramUrl = (raw) => {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s)) return s.slice(0, 1200);
+  return "";
+};
+
+export const listManagerEduQuestions = async (req, reply) => {
+  try {
+    const q = req.query || {};
+    const filter = {};
+    if (q.exam && q.exam !== "all") filter.exam = String(q.exam).trim().toLowerCase();
+    if (q.subject && q.subject !== "all" && q.subject !== "All") {
+      filter.subject = new RegExp(`^${escapeRegex(String(q.subject).trim())}$`, "i");
+    }
+    if (q.chapter && q.chapter !== "all") {
+      filter.chapter = new RegExp(`^${escapeRegex(String(q.chapter).trim())}$`, "i");
+    }
+    if (q.status && q.status !== "all") {
+      filter.status = String(q.status).trim();
+    } else {
+      filter.status = "published";
+    }
+    if (q.hasDiagram === "1" || q.hasDiagram === "true") {
+      filter.imageUrl = { $ne: "" };
+    } else if (q.hasDiagram === "needs") {
+      filter.$or = [
+        { imageUrl: { $in: ["", null] } },
+        { imageUrl: { $exists: false } },
+      ];
+      filter.$and = [
+        {
+          $or: [
+            { question: /diagram|schematic|figure|labelled|shown below/i },
+            { keywords: { $in: ["diagram", "figure"] } },
+          ],
+        },
+      ];
+    }
+    const search = String(q.q || "").trim();
+    if (search) {
+      const rx = new RegExp(escapeRegex(search), "i");
+      const searchOr = [
+        { questionCode: rx },
+        { question: rx },
+        { topic: rx },
+        { subtopic: rx },
+        { chapter: rx },
+      ];
+      if (filter.$and) filter.$and.push({ $or: searchOr });
+      else filter.$and = [{ $or: searchOr }];
+    }
+    const limit = Math.min(200, Math.max(1, Number(q.limit) || 100));
+    const questions = await EduQuestion.find(filter)
+      .sort({ imageUrl: -1, updatedAt: -1, questionCode: 1 })
+      .limit(limit)
+      .select(
+        "questionCode exam examLabel board subject chapter topic subtopic year marks type question imageUrl imageAlt ncertFig status"
+      )
+      .lean();
+    return reply.send({ success: true, questions });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const updateManagerEduQuestionDiagram = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const b = req.body || {};
+    const imageUrl = sanitizeDiagramUrl(b.imageUrl);
+    const patch = { imageUrl };
+    if (b.imageAlt !== undefined) patch.imageAlt = String(b.imageAlt || "").trim().slice(0, 300);
+    if (b.ncertFig !== undefined) patch.ncertFig = String(b.ncertFig || "").trim().slice(0, 100);
+
+    const query = /^[0-9a-fA-F]{24}$/.test(id)
+      ? { _id: id }
+      : { questionCode: String(id).trim() };
+
+    const doc = await EduQuestion.findOneAndUpdate(query, { $set: patch }, { new: true })
+      .select("questionCode exam subject chapter topic year marks type question imageUrl imageAlt ncertFig")
+      .lean();
+    if (!doc) return reply.code(404).send({ success: false, message: "Question not found." });
+    return reply.send({
+      success: true,
+      message: imageUrl ? "Diagram saved! Now visible in Apps, Web & PDF exports." : "Diagram removed.",
+      question: doc,
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};

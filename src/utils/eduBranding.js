@@ -364,6 +364,9 @@ export const renderSabjabBookletHtml = ({
                 const crumb = [it.topic, it.subtopic && it.subtopic !== it.topic ? it.subtopic : ""]
                   .filter(Boolean)
                   .join(" › ");
+                const imgHtml = it.imageUrl
+                  ? `<figure class="q-diagram"><img src="${escHtml(it.imageUrl)}" alt="${escHtml(it.imageAlt || "Question diagram")}" /></figure>`
+                  : "";
                 return `<div class="qcard" style="border-left-color:${styleMeta.color}">
                   <div class="qmeta">
                     <div class="qmeta-left">
@@ -377,6 +380,7 @@ export const renderSabjabBookletHtml = ({
                     </div>
                   </div>
                   <div class="qtext">${formatQuestionHtml(it.question, escHtml)}</div>
+                  ${imgHtml}
                   ${opts}
                 </div>`;
               })
@@ -510,6 +514,8 @@ export const renderSabjabBookletHtml = ({
   .yr-pill { background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .m-pill { background: #f1f5f9; color: #0f172a; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
   .qtext { font-size: 13.5px; font-weight: 600; color: #0f172a; line-height: 1.5; }
+  .q-diagram { margin: 9px 0 4px; padding: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+  .q-diagram img { max-width: 100%; max-height: 290px; height: auto; border-radius: 7px; display: block; margin: 0 auto; object-fit: contain; }
   .qprompt { font-weight: 700; color: #0f172a; margin-bottom: 6px; }
   .mtbl { width: 100%; border-collapse: collapse; margin: 4px 0 2px; border: 1.5px solid #cbd5e1; border-radius: 8px; overflow: hidden; font-size: 12.2px; }
   .mtbl th { background: ${primary}; color: ${accent}; text-align: left; padding: 6px 9px; font-size: 11px; font-weight: 900; border-bottom: 2px solid ${accent}; }

@@ -135,6 +135,8 @@ import {
   addManagerEduSubtopic,
   removeManagerEduSubtopic,
   deleteManagerEduTopic,
+  listManagerEduQuestions,
+  updateManagerEduQuestionDiagram,
 } from "../controllers/educationController.js";
 import {
   getManagerGigSchedules,
@@ -319,4 +321,6 @@ export const managerRoutes = async (fastify) => {
   fastify.post("/manager/edu/topics/:id/subtopics", AUTH, addManagerEduSubtopic);
   fastify.delete("/manager/edu/topics/:id/subtopics", AUTH, removeManagerEduSubtopic);
   fastify.delete("/manager/edu/topics/:id", AUTH, deleteManagerEduTopic);
+  fastify.get("/manager/edu/questions", AUTH, listManagerEduQuestions);
+  fastify.put("/manager/edu/questions/:id/diagram", AUTH, updateManagerEduQuestionDiagram);
 };

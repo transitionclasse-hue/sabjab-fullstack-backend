@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <radialGradient id="cyto" cx="46%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="70%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.72"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1000" height="560" rx="18" fill="url(#bg)" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="0" y="0" width="1000" height="58" rx="18" fill="#03102e"/>
+  <rect x="0" y="40" width="1000" height="18" fill="#03102e"/>
+  <rect x="0" y="56" width="1000" height="4" fill="#FFB300"/>
+  <text x="32" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">Assisted Reproductive Technology (ART) — Schematic View</text>
+  <text x="968" y="36" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFB300">SabJab.com</text>
+
+  <!-- Soft microscope field backdrop -->
+  <circle cx="500" cy="292" r="210" fill="#F0F9FF" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Holding Pipette (Left) -->
+  <g>
+    <path d="M 38 242 L 265 242 C 296 242, 314 256, 336 264 L 352 264 L 352 320 L 336 320 C 314 328, 296 342, 265 342 L 38 342 Z" fill="url(#glass)" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Suction lumen -->
+    <path d="M 38 266 L 268 266 C 294 266, 316 278, 352 278 L 352 306 C 316 306, 294 318, 268 318 L 38 318 Z" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.5"/>
+    <!-- Gentle suction arrows -->
+    <path d="M 294 292 L 246 292 M 258 282 L 244 292 L 258 302" fill="none" stroke="#0369A1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Ovum (Egg Cell) -->
+  <g>
+    <!-- Zona Pellucida outer layer -->
+    <circle cx="496" cy="292" r="142" fill="#FEF9C3" stroke="#D97706" stroke-width="4" opacity="0.9"/>
+    <circle cx="496" cy="292" r="127" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 4"/>
+    <!-- Polar body -->
+    <circle cx="458" cy="182" r="15" fill="#FDE68A" stroke="#B45309" stroke-width="2.2"/>
+    <circle cx="458" cy="182" r="5" fill="#92400E"/>
+    <!-- Cytoplasm & Plasma Membrane -->
+    <circle cx="496" cy="292" r="114" fill="url(#cyto)" stroke="#B45309" stroke-width="3"/>
+    <!-- Cytoplasm subtle granules -->
+    <circle cx="448" cy="252" r="4" fill="#B45309" opacity="0.22"/>
+    <circle cx="430" cy="316" r="5" fill="#B45309" opacity="0.2"/>
+    <circle cx="478" cy="356" r="3.5" fill="#B45309" opacity="0.22"/>
+    <circle cx="526" cy="338" r="4.5" fill="#B45309" opacity="0.2"/>
+    <circle cx="486" cy="236" r="3" fill="#B45309" opacity="0.22"/>
+  </g>
+
+  <!-- Fine Micro-Injection Needle (Right, piercing into cytoplasm) -->
+  <g>
+    <polygon points="964,264 688,281 516,286 500,292 522,299 688,303 964,320" fill="url(#glass)" stroke="#03102e" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Single Sperm inside tip of needle -->
+    <g transform="translate(556,292)">
+      <!-- Head -->
+      <ellipse cx="0" cy="0" rx="13" ry="7.5" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
+      <!-- Midpiece -->
+      <rect x="13" y="-3" width="11" height="6" rx="2" fill="#991B1B"/>
+      <!-- Tail -->
+      <path d="M 24 0 C 34 -7, 46 7, 56 0 C 66 -6, 76 5, 84 0" fill="none" stroke="#7F1D1D" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <!-- Direction arrow pushing right -> left -->
+    <path d="M 880 292 L 802 292 M 818 280 L 800 292 L 818 304" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Neutral Non-Spoiler Labels -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+    <!-- Holding pipette -->
+    <line x1="176" y1="242" x2="176" y2="178" stroke="#03102e" stroke-width="2"/>
+    <circle cx="176" cy="242" r="4.5" fill="#03102e"/>
+    <rect x="76" y="144" width="200" height="34" rx="8" fill="#03102e"/>
+    <text x="176" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">Holding pipette</text>
+
+    <!-- Zona pellucida -->
+    <line x1="598" y1="194" x2="670" y2="136" stroke="#03102e" stroke-width="2"/>
+    <circle cx="598" cy="194" r="4.5" fill="#03102e"/>
+    <rect x="652" y="102" width="184" height="34" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="744" y="124" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">Zona pellucida</text>
+
+    <!-- Ovum cytoplasm -->
+    <line x1="452" y1="364" x2="362" y2="438" stroke="#03102e" stroke-width="2"/>
+    <circle cx="452" cy="364" r="4.5" fill="#03102e"/>
+    <rect x="242" y="438" width="218" height="34" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+    <text x="351" y="460" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">Ovum (egg cytoplasm)</text>
+
+    <!-- Single sperm -->
+    <line x1="560" y1="299" x2="604" y2="424" stroke="#DC2626" stroke-width="2"/>
+    <circle cx="560" cy="299" r="4.5" fill="#DC2626"/>
+    <rect x="520" y="424" width="166" height="34" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="603" y="446" text-anchor="middle" font-size="14" font-weight="800" fill="#991B1B">Single sperm cell</text>
+
+    <!-- Fine injection needle -->
+    <line x1="836" y1="274" x2="836" y2="206" stroke="#03102e" stroke-width="2"/>
+    <circle cx="836" cy="274" r="4.5" fill="#03102e"/>
+    <rect x="720" y="172" width="234" height="34" rx="8" fill="#03102e"/>
+    <text x="837" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#FFB300">Fine micro-injection needle</text>
+  </g>
+
+  <!-- Neutral Caption -->
+  <rect x="110" y="498" width="780" height="38" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="500" y="522" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">Identify the Assisted Reproductive Technology (ART) technique shown above.</text>
+</svg>
