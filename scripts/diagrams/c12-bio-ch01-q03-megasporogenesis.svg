@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="820" height="420" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="820" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="820" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">Embryo Sac Development — Identify Divisions a, b, c &amp; d</text>
+  <text x="792" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+  </defs>
+
+  <!-- Row 1 boxes -->
+  <rect x="44" y="102" width="190" height="82" rx="12" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="139" y="138" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Megaspore</text>
+  <text x="139" y="162" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Mother Cell</text>
+
+  <rect x="336" y="102" width="180" height="82" rx="12" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="426" y="138" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Megaspore</text>
+  <text x="426" y="162" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Dyad</text>
+
+  <!-- Arrow a -->
+  <line x1="234" y1="143" x2="328" y2="143" stroke="#0F1F44" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="285" cy="113" r="19" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.5"/>
+  <text x="285" y="119" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">‘a’</text>
+
+  <!-- Arrow b (right then down) -->
+  <path d="M 516 143 L 680 143 L 680 226" fill="none" stroke="#0F1F44" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="602" cy="113" r="19" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.5"/>
+  <text x="602" y="119" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">‘b’</text>
+
+  <!-- Row 2 boxes -->
+  <rect x="590" y="234" width="182" height="82" rx="12" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="681" y="270" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Megaspore</text>
+  <text x="681" y="294" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Tetrad</text>
+
+  <rect x="304" y="234" width="186" height="82" rx="12" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="397" y="270" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Functional</text>
+  <text x="397" y="294" fill="#0F1F44" font-size="17" font-weight="700" text-anchor="middle">Megaspore</text>
+
+  <!-- Arrow c -->
+  <line x1="590" y1="275" x2="498" y2="275" stroke="#0F1F44" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="541" cy="245" r="19" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.5"/>
+  <text x="541" y="251" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">‘c’</text>
+
+  <!-- Arrow d (left then down) -->
+  <path d="M 304 275 L 139 275 L 139 322" fill="none" stroke="#0F1F44" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="222" cy="245" r="19" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.5"/>
+  <text x="222" y="251" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">‘d’</text>
+
+  <!-- Final box -->
+  <rect x="44" y="330" width="190" height="62" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="139" y="357" fill="#0F1F44" font-size="15.5" font-weight="700" text-anchor="middle">7-celled stage of</text>
+  <text x="139" y="378" fill="#0F1F44" font-size="15.5" font-weight="700" text-anchor="middle">Embryo Sac</text>
+</svg>

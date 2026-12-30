@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="800" height="480" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="800" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="800" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">L.S. / T.S. of Monocot (Maize) Grain — Identify I, II &amp; III</text>
+  <text x="772" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <!-- Maize grain shape -->
+  <g transform="translate(380,255)">
+    <!-- Outer pericarp + seed coat fused -->
+    <path d="M -98 -125 C -58 -178, 52 -178, 86 -125 C 118 -72, 114 48, 82 118 C 58 168, -8 184, -46 156 C -84 126, -124 46, -122 -32 C -120 -78, -112 -106, -98 -125 Z" fill="#F5B700" stroke="#0F1F44" stroke-width="3.5"/>
+    <!-- Inner aleurone band -->
+    <path d="M -88 -116 C -52 -166, 46 -166, 76 -116 C 106 -68, 102 44, 72 110 C 50 156, -8 170, -40 146 C -74 120, -110 42, -108 -30 C -106 -72, -100 -98, -88 -116 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- Bulk Endosperm (upper-left zone) -->
+    <path d="M -88 -116 C -52 -166, 46 -166, 76 -116 C 98 -82, 98 -16, 86 24 L -54 118 C -88 78, -110 24, -108 -30 C -106 -72, -100 -98, -88 -116 Z" fill="#FEF3C7" stroke="#0F1F44" stroke-width="2"/>
+    <!-- Scutellum shield boundary -->
+    <path d="M -46 122 L 82 28 C 98 62, 78 122, 42 146 C 8 168, -28 158, -46 122 Z" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.5"/>
+    <!-- Embryonal axis (Plumule + Coleoptile, Radicle + Coleorhiza) -->
+    <g transform="translate(24,102) rotate(-18)">
+      <!-- Coleoptile + plumule (pointing up) -->
+      <path d="M -22 -4 C -26 -38, -8 -62, 10 -66 C 24 -52, 26 -24, 18 -2 Z" fill="#93C5FD" stroke="#0F1F44" stroke-width="2"/>
+      <path d="M -10 -8 C -12 -30, -2 -46, 8 -50 C 12 -38, 12 -20, 8 -6 Z" fill="#1D4ED8"/>
+      <!-- Coleorhiza sheath enclosing radicle (pointing down) -->
+      <path d="M -18 2 C -26 24, -14 54, 4 64 C 22 52, 26 26, 18 2 Z" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2.5"/>
+      <path d="M -9 4 C -11 22, -6 40, 2 46 C 10 40, 11 22, 9 4 Z" fill="#1E3A8A"/>
+    </g>
+  </g>
+
+  <!-- Label I: outer pericarp + seed coat fused -->
+  <line x1="468" y1="146" x2="572" y2="128" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="468" cy="146" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="596" cy="124" r="23" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="596" y="131" fill="#0F1F44" font-size="19" font-weight="800" text-anchor="middle">I</text>
+
+  <!-- Label II: bulky starchy endosperm -->
+  <line x1="422" y1="218" x2="572" y2="218" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="422" cy="218" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="596" cy="218" r="23" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="596" y="225" fill="#0F1F44" font-size="19" font-weight="800" text-anchor="middle">II</text>
+
+  <!-- Label III: coleorhiza sheath around radicle -->
+  <line x1="422" y1="398" x2="572" y2="398" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="422" cy="398" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="596" cy="398" r="23" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="596" y="405" fill="#0F1F44" font-size="19" font-weight="800" text-anchor="middle">III</text>
+
+  <text x="400" y="460" fill="#64748B" font-size="12.5" font-weight="500" text-anchor="middle">Monocot grain (caryopsis): I = outer fused coat, II = main food tissue, III = lower root sheath</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="820" height="480" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="820" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="820" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">T.S. of Young Angiosperm Anther — Identify A, B &amp; C</text>
+  <text x="792" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <!-- Bilobed dithecous butterfly shape -->
+  <g transform="translate(410,268)">
+    <!-- Outer epidermis contour -->
+    <path d="M -52 -32 C -78 -118, -210 -122, -210 -12 C -210 28, -192 50, -178 60 C -196 76, -212 104, -206 142 C -190 198, -74 190, -48 104 C -26 78, 26 78, 48 104 C 74 190, 190 198, 206 142 C 212 104, 196 76, 178 60 C 192 50, 210 28, 210 -12 C 210 -122, 78 -118, 52 -32 C 26 -54, -26 -54, -52 -32 Z" fill="#FEF3C7" stroke="#0F1F44" stroke-width="3.5"/>
+    <!-- Inner endothecium fibrous layer border -->
+    <path d="M -46 -22 C -74 -102, -194 -106, -194 -12 C -194 24, -178 44, -164 56 C -180 72, -196 98, -190 132 C -176 180, -72 174, -44 92 C -22 68, 22 68, 44 92 C 72 174, 176 180, 190 132 C 196 98, 180 72, 164 56 C 178 44, 194 24, 194 -12 C 194 -106, 74 -102, 46 -22 C 22 -42, -22 -42, -46 -22 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="3" stroke-dasharray="8,4"/>
+
+    <!-- Central Connective vascular bundle -->
+    <circle cx="0" cy="20" r="34" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2.2"/>
+    <circle cx="0" cy="20" r="14" fill="#94A3B8" stroke="#0F1F44" stroke-width="1.8"/>
+
+    <!-- Four microsporangia (pollen sacs) -->
+    <!-- Top-left -->
+    <g transform="translate(-122,-22)">
+      <circle cx="0" cy="0" r="46" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="34" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <circle cx="-12" cy="-10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="10" cy="-12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="0" cy="4" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="-14" cy="12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="14" cy="10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+    </g>
+    <!-- Top-right -->
+    <g transform="translate(122,-22)">
+      <circle cx="0" cy="0" r="46" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="34" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <circle cx="-12" cy="-10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="10" cy="-12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="0" cy="4" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="-14" cy="12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="14" cy="10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+    </g>
+    <!-- Bottom-left -->
+    <g transform="translate(-122,110)">
+      <circle cx="0" cy="0" r="46" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="34" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <circle cx="-12" cy="-10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="10" cy="-12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="0" cy="4" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="-14" cy="12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="14" cy="10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+    </g>
+    <!-- Bottom-right -->
+    <g transform="translate(122,110)">
+      <circle cx="0" cy="0" r="46" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.5"/>
+      <circle cx="0" cy="0" r="34" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <circle cx="-12" cy="-10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="10" cy="-12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="0" cy="4" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="-14" cy="12" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+      <circle cx="14" cy="10" r="6" fill="#F5B700" stroke="#0F1F44" stroke-width="1.3"/>
+    </g>
+  </g>
+
+  <!-- Leader lines: A = Connective, B = Endothecium, C = Pollen grain -->
+  <!-- A -> central Connective (410, 270) -->
+  <line x1="410" y1="126" x2="410" y2="270" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="410" cy="270" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="410" cy="104" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="410" y="111" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">A</text>
+
+  <!-- B -> fibrous blue dashed Endothecium layer (246, 198) -->
+  <line x1="124" y1="184" x2="246" y2="198" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="246" cy="198" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="102" cy="182" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="102" y="189" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">B</text>
+
+  <!-- C -> gold circular Pollen grain inside top-right locule (542, 234) -->
+  <line x1="704" y1="224" x2="546" y2="236" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="546" cy="236" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="726" cy="222" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="726" y="229" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">C</text>
+
+  <text x="410" y="460" fill="#64748B" font-size="12.5" font-weight="500" text-anchor="middle">Bilobed dithecous anther T.S. (4 microsporangia) — original SabJab vector replacing unreadable source image</text>
+</svg>

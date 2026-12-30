@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="800" height="500" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="800" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="800" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">Fertilised Embryo Sac — Identify A, B, C &amp; D</text>
+  <text x="772" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <!-- Elongated embryo sac -->
+  <g transform="translate(275,268)">
+    <path d="M -52 -102 C -48 -172, 48 -172, 52 -102 C 56 -32, 36 86, 20 156 C 12 184, -12 184, -20 156 C -36 86, -56 -32, -52 -102 Z" fill="#E2E8F0" stroke="#0F1F44" stroke-width="3"/>
+
+    <!-- Top micropylar: Degenerating synergids (A) -->
+    <ellipse cx="-14" cy="-142" rx="14" ry="18" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2" stroke-dasharray="3,2"/>
+    <ellipse cx="14" cy="-142" rx="14" ry="18" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2" stroke-dasharray="3,2"/>
+
+    <!-- Just below synergids: Zygote (B) -->
+    <ellipse cx="0" cy="-102" rx="22" ry="20" fill="#93C5FD" stroke="#0F1F44" stroke-width="2.5"/>
+    <circle cx="0" cy="-102" r="7" fill="#0F1F44"/>
+
+    <!-- Central large PEC containing PEN nucleus (C) -->
+    <circle cx="0" cy="-14" r="18" fill="#FEF3C7" stroke="#0F1F44" stroke-width="2.2"/>
+    <circle cx="0" cy="-14" r="8" fill="#0F1F44"/>
+
+    <!-- Bottom chalazal: 3 Degenerating antipodals (D) -->
+    <circle cx="-10" cy="144" r="11" fill="#CBD5E1" stroke="#0F1F44" stroke-width="1.8" stroke-dasharray="3,2"/>
+    <circle cx="10" cy="144" r="11" fill="#CBD5E1" stroke="#0F1F44" stroke-width="1.8" stroke-dasharray="3,2"/>
+    <circle cx="0" cy="162" r="11" fill="#CBD5E1" stroke="#0F1F44" stroke-width="1.8" stroke-dasharray="3,2"/>
+  </g>
+
+  <!-- A -> degenerating synergids -->
+  <line x1="292" y1="126" x2="438" y2="112" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="292" cy="126" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="460" cy="110" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="460" y="117" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">A</text>
+
+  <!-- B -> zygote -->
+  <line x1="297" y1="166" x2="438" y2="166" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="297" cy="166" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="460" cy="166" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="460" y="173" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">B</text>
+
+  <!-- Already labelled: Primary Endosperm Cell (PEC) -->
+  <line x1="316" y1="226" x2="432" y2="226" stroke="#64748B" stroke-width="2"/>
+  <text x="440" y="232" fill="#334155" font-size="16" font-weight="700">Primary Endosperm Cell (PEC)</text>
+
+  <!-- C -> central PEN nucleus -->
+  <line x1="293" y1="258" x2="438" y2="282" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="293" cy="258" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="460" cy="285" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="460" y="292" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">C</text>
+
+  <!-- D -> degenerating antipodals -->
+  <line x1="286" y1="422" x2="438" y2="422" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="286" cy="422" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="460" cy="422" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="460" y="429" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">D</text>
+
+  <text x="400" y="476" fill="#64748B" font-size="12.5" font-weight="500" text-anchor="middle">Post-fertilisation angiosperm embryo sac showing micropylar end (top) and chalazal end (bottom)</text>
+</svg>

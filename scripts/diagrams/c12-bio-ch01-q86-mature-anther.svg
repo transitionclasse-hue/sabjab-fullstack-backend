@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 490" width="800" height="490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="800" height="490" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="800" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="800" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">T.S. of Mature Dehisced Anther — Identify ‘a’ &amp; ‘b’</text>
+  <text x="772" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <!-- Dehisced bilobed anther -->
+  <g transform="translate(400,240)">
+    <!-- Left lobe outer wall with gap at line of dehiscence -->
+    <path d="M -32 -32 C -68 -134, -206 -128, -216 -24 L -178 -10 C -174 -84, -92 -90, -68 -36 C -62 -16, -62 124, -68 140 C -92 184, -172 180, -182 104 L -218 92 C -210 202, -68 214, -30 106 Z" fill="#FEF3C7" stroke="#0F1F44" stroke-width="3"/>
+    <!-- Left lobe fibrous endothecium inner contour -->
+    <path d="M -42 -26 C -74 -116, -188 -110, -198 -18" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="8,4"/>
+    <path d="M -198 100 C -190 184, -76 194, -44 98" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="8,4"/>
+
+    <!-- Right lobe outer wall with gap at line of dehiscence -->
+    <path d="M 32 -32 C 68 -134, 206 -128, 216 -24 L 178 -10 C 174 -84, 92 -90, 68 -36 C 62 -16, 62 124, 68 140 C 92 184, 172 180, 182 104 L 218 92 C 210 202, 68 214, 30 106 Z" fill="#FEF3C7" stroke="#0F1F44" stroke-width="3"/>
+    <!-- Right lobe fibrous endothecium inner contour -->
+    <path d="M 42 -26 C 74 -116, 188 -110, 198 -18" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="8,4"/>
+    <path d="M 198 100 C 190 184, 76 194, 44 98" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-dasharray="8,4"/>
+
+    <!-- Central connective tissue -->
+    <rect x="-34" y="-32" width="68" height="138" rx="18" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2.5"/>
+    <circle cx="0" cy="36" r="18" fill="#94A3B8" stroke="#0F1F44" stroke-width="2"/>
+
+    <!-- Pollen grains inside left locule + spilling out -->
+    <g fill="#F5B700" stroke="#0F1F44" stroke-width="1.5">
+      <circle cx="-118" cy="-22" r="9"/>
+      <circle cx="-96" cy="2" r="9"/>
+      <circle cx="-132" cy="18" r="9"/>
+      <circle cx="-108" cy="42" r="9"/>
+      <circle cx="-138" cy="60" r="9"/>
+      <circle cx="-110" cy="86" r="9"/>
+      <circle cx="-146" cy="108" r="9"/>
+      <circle cx="-170" cy="34" r="9"/>
+      <circle cx="-204" cy="22" r="9"/>
+      <circle cx="-226" cy="44" r="9"/>
+      <!-- Right locule -->
+      <circle cx="118" cy="-22" r="9"/>
+      <circle cx="96" cy="2" r="9"/>
+      <circle cx="132" cy="18" r="9"/>
+      <circle cx="108" cy="42" r="9"/>
+      <circle cx="138" cy="60" r="9"/>
+      <circle cx="110" cy="86" r="9"/>
+      <circle cx="146" cy="108" r="9"/>
+      <circle cx="170" cy="34" r="9"/>
+      <circle cx="204" cy="22" r="9"/>
+      <circle cx="226" cy="44" r="9"/>
+    </g>
+    <text x="0" y="138" fill="#475569" font-size="12" font-weight="600" text-anchor="middle">Line of</text>
+    <text x="0" y="153" fill="#475569" font-size="12" font-weight="600" text-anchor="middle">dehiscence</text>
+  </g>
+
+  <!-- Label 'a' -> escaping pollen grains -->
+  <line x1="174" y1="284" x2="108" y2="284" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="174" cy="284" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="84" cy="284" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="84" y="291" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">a</text>
+
+  <!-- Label 'b' -> blue dashed fibrous endothecium layer -->
+  <line x1="572" y1="164" x2="670" y2="136" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="572" cy="164" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="694" cy="128" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="694" y="135" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">b</text>
+
+  <text x="400" y="468" fill="#64748B" font-size="12.5" font-weight="500" text-anchor="middle">Original SabJab diagram replacing misplaced graph in source booklet (identify ‘a’ &amp; ‘b’ and state functions)</text>
+</svg>

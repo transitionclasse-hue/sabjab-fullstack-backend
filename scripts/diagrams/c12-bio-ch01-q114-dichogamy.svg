@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" width="820" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="820" height="430" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="820" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="820" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">Outbreeding Device in Hermaphrodite Flowers (Q114)</text>
+  <text x="792" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <!-- Left Flower: Plant 1 (Stigma receptive, Anthers NOT shedding) -->
+  <g transform="translate(295,232)">
+    <!-- Petals -->
+    <path d="M -28 84 C -84 42, -90 -44, -58 -96 C -38 -62, -28 -22, -28 84 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <path d="M 28 84 C 84 42, 90 -44, 58 -96 C 38 -62, 28 -22, 28 84 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <!-- Central Pistil (receptive stigma highlighted) -->
+    <path d="M -22 80 C -26 42, -16 8, -10 -46 L -22 -74 C -14 -82, -6 -76, 0 -64 C 6 -76, 14 -82, 22 -74 L 10 -46 C 16 8, 26 42, 22 80 Z" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.5"/>
+    <ellipse cx="0" cy="-73" rx="18" ry="6" fill="#2563EB" fill-opacity="0.4"/>
+    <!-- Stamens (anthers closed, NOT shedding pollen) -->
+    <line x1="-22" y1="54" x2="-46" y2="-38" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="-46" cy="-42" rx="7" ry="13" fill="#94A3B8" stroke="#0F1F44" stroke-width="2"/>
+    <line x1="22" y1="54" x2="46" y2="-38" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="46" cy="-42" rx="7" ry="13" fill="#94A3B8" stroke="#0F1F44" stroke-width="2"/>
+  </g>
+
+  <!-- Right Flower: Plant 2 (Stigma NOT receptive, Anthers shedding pollen) -->
+  <g transform="translate(525,232)">
+    <!-- Petals -->
+    <path d="M -28 84 C -84 42, -90 -44, -58 -96 C -38 -62, -28 -22, -28 84 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <path d="M 28 84 C 84 42, 90 -44, 58 -96 C 38 -62, 28 -22, 28 84 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <!-- Central Pistil (immature/closed stigma) -->
+    <path d="M -22 80 C -26 42, -16 8, -9 -46 L -14 -70 L 0 -64 L 14 -70 L 9 -46 C 16 8, 26 42, 22 80 Z" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2.5"/>
+    <!-- Stamens (anthers shedding gold pollen grains!) -->
+    <line x1="-22" y1="54" x2="-46" y2="-38" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="-46" cy="-42" rx="8" ry="14" fill="#F5B700" stroke="#0F1F44" stroke-width="2"/>
+    <line x1="22" y1="54" x2="46" y2="-38" stroke="#334155" stroke-width="2.5"/>
+    <ellipse cx="46" cy="-42" rx="8" ry="14" fill="#F5B700" stroke="#0F1F44" stroke-width="2"/>
+    <!-- Shedding pollen dots -->
+    <g fill="#F5B700" stroke="#0F1F44" stroke-width="0.9">
+      <circle cx="-62" cy="-58" r="3.5"/><circle cx="-68" cy="-34" r="3.5"/><circle cx="-58" cy="-16" r="3"/>
+      <circle cx="62" cy="-56" r="3.5"/><circle cx="68" cy="-30" r="3.5"/><circle cx="58" cy="-12" r="3"/>
+      <circle cx="-38" cy="-64" r="3"/><circle cx="38" cy="-64" r="3"/>
+    </g>
+  </g>
+
+  <!-- Callouts Left -->
+  <line x1="274" y1="158" x2="188" y2="128" stroke="#2563EB" stroke-width="2"/>
+  <text x="178" y="132" fill="#0F1F44" font-size="14.5" font-weight="700" text-anchor="end">Stigma receptive</text>
+
+  <line x1="242" y1="190" x2="188" y2="190" stroke="#475569" stroke-width="2"/>
+  <text x="178" y="186" fill="#334155" font-size="14" font-weight="600" text-anchor="end">Anthers not</text>
+  <text x="178" y="204" fill="#334155" font-size="14" font-weight="600" text-anchor="end">shedding pollen</text>
+
+  <!-- Callouts Right -->
+  <line x1="540" y1="162" x2="630" y2="128" stroke="#475569" stroke-width="2"/>
+  <text x="640" y="132" fill="#334155" font-size="14.5" font-weight="700">Stigma not receptive</text>
+
+  <line x1="580" y1="190" x2="630" y2="190" stroke="#B45309" stroke-width="2"/>
+  <text x="640" y="186" fill="#0F1F44" font-size="14" font-weight="700">Anthers</text>
+  <text x="640" y="204" fill="#0F1F44" font-size="14" font-weight="700">shedding pollen</text>
+
+  <!-- Plant divider -->
+  <line x1="410" y1="330" x2="410" y2="352" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="200" y="348" width="420" height="36" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <text x="410" y="371" fill="#0F1F44" font-size="14.5" font-weight="700" text-anchor="middle">Flowers present on different plants of same species</text>
+</svg>

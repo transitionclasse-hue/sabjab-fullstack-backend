@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="800" height="480" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="800" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="800" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">Developing Dicot Embryo — Identify X, Y, Z &amp; U</text>
+  <text x="772" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <!-- Developing dicot embryo (mature/torpedo inverted orientation) -->
+  <g transform="translate(390,94)">
+    <!-- Suspensor (Y): top stalk of cells -->
+    <ellipse cx="0" cy="18" rx="22" ry="18" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2.2"/>
+    <rect x="-13" y="36" width="26" height="20" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2"/>
+    <rect x="-13" y="56" width="26" height="20" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2"/>
+    <rect x="-13" y="76" width="26" height="20" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2"/>
+    <rect x="-13" y="96" width="26" height="20" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2"/>
+
+    <!-- Hypocotyl / Radicle tip (Z): base attached to suspensor -->
+    <path d="M -28 116 L 28 116 L 34 176 L -34 176 Z" fill="#BFDBFE" stroke="#0F1F44" stroke-width="2.5"/>
+    <ellipse cx="0" cy="134" rx="18" ry="10" fill="#3B82F6" fill-opacity="0.35" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+    <!-- Two Cotyledons (U): large paired curved arms -->
+    <path d="M -34 176 C -76 208, -94 278, -68 326 C -50 356, -24 344, -22 310 C -20 278, -12 246, -4 232 L -4 176 Z" fill="#93C5FD" stroke="#0F1F44" stroke-width="2.8"/>
+    <path d="M 34 176 C 76 208, 94 278, 68 326 C 50 356, 24 344, 22 310 C 20 278, 12 246, 4 232 L 4 176 Z" fill="#93C5FD" stroke="#0F1F44" stroke-width="2.8"/>
+
+    <!-- Plumule (X): shoot apex nestled between cotyledons -->
+    <ellipse cx="0" cy="236" rx="15" ry="20" fill="#FDE68A" stroke="#0F1F44" stroke-width="2.2"/>
+    <circle cx="0" cy="236" r="5" fill="#0F1F44"/>
+  </g>
+
+  <!-- Y -> Suspensor -->
+  <line x1="404" y1="160" x2="544" y2="146" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="404" cy="160" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="568" cy="144" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="568" y="151" fill="#0F1F44" font-size="19" font-weight="800" text-anchor="middle">Y</text>
+
+  <!-- Z -> Radicle -->
+  <line x1="366" y1="226" x2="226" y2="210" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="366" cy="226" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="202" cy="208" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="202" y="215" fill="#0F1F44" font-size="19" font-weight="800" text-anchor="middle">Z</text>
+
+  <!-- X -> Plumule (shoot apex between cotyledons) -->
+  <line x1="390" y1="340" x2="390" y2="392" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="390" cy="340" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="390" cy="414" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="390" y="421" fill="#0F1F44" font-size="19" font-weight="800" text-anchor="middle">X</text>
+
+  <!-- U -> Cotyledon -->
+  <line x1="454" y1="340" x2="554" y2="340" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="454" cy="340" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="578" cy="340" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="578" y="347" fill="#0F1F44" font-size="19" font-weight="800" text-anchor="middle">U</text>
+
+  <text x="400" y="462" fill="#64748B" font-size="12.5" font-weight="500" text-anchor="middle">Original SabJab diagram replacing misplaced figure in source booklet (identify X, Y, Z, U &amp; ploidy)</text>
+</svg>

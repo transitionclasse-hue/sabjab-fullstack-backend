@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="800" height="480" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="800" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="800" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">Sectional View of Apple (False Fruit) — Identify P, Q, R &amp; S</text>
+  <text x="772" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <!-- Outer apple T.S. -->
+  <g transform="translate(415,268)">
+    <!-- Outer fleshy thalamus -->
+    <circle cx="0" cy="0" r="168" fill="#FEF9E7" stroke="#0F1F44" stroke-width="3"/>
+    <!-- Middle dotted ring: mesocarp boundary (inner pericarp) -->
+    <circle cx="0" cy="0" r="96" fill="#F1F5F9" stroke="#2563EB" stroke-width="2" stroke-dasharray="6,5"/>
+    <!-- Vascular dots around mesocarp ring -->
+    <circle cx="0" cy="-96" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="91" cy="-30" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="56" cy="78" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="-56" cy="78" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="-91" cy="-30" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="0" cy="96" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="75" cy="59" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="-75" cy="59" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="75" cy="-59" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+    <circle cx="-75" cy="-59" r="4" fill="#FFFFFF" stroke="#0F1F44" stroke-width="1.5"/>
+
+    <!-- 5-pointed star core (Endocarp enclosing seeds) -->
+    <g id="carpels">
+      <!-- Carpel 1 (top) -->
+      <ellipse cx="0" cy="-38" rx="14" ry="30" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2.5"/>
+      <ellipse cx="0" cy="-38" rx="6" ry="13" fill="#0F1F44"/>
+      <!-- Carpel 2 -->
+      <g transform="rotate(72)">
+        <ellipse cx="0" cy="-38" rx="14" ry="30" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2.5"/>
+        <ellipse cx="0" cy="-38" rx="6" ry="13" fill="#0F1F44"/>
+      </g>
+      <!-- Carpel 3 -->
+      <g transform="rotate(144)">
+        <ellipse cx="0" cy="-38" rx="14" ry="30" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2.5"/>
+        <ellipse cx="0" cy="-38" rx="6" ry="13" fill="#0F1F44"/>
+      </g>
+      <!-- Carpel 4 -->
+      <g transform="rotate(216)">
+        <ellipse cx="0" cy="-38" rx="14" ry="30" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2.5"/>
+        <ellipse cx="0" cy="-38" rx="6" ry="13" fill="#0F1F44"/>
+      </g>
+      <!-- Carpel 5 -->
+      <g transform="rotate(288)">
+        <ellipse cx="0" cy="-38" rx="14" ry="30" fill="#CBD5E1" stroke="#0F1F44" stroke-width="2.5"/>
+        <ellipse cx="0" cy="-38" rx="6" ry="13" fill="#0F1F44"/>
+      </g>
+      <!-- Center star hub -->
+      <circle cx="0" cy="0" r="10" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Leader lines (P=Seed, Q=Thalamus, R=Endocarp, S=Mesocarp) -->
+  <!-- P -> black seed inside top-left carpel (~379, 256) -->
+  <line x1="210" y1="138" x2="379" y2="256" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="379" cy="256" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="190" cy="128" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="190" y="135" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">P</text>
+
+  <!-- Q -> outer fleshy thalamus (~285, 222) -->
+  <line x1="176" y1="204" x2="288" y2="224" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="288" cy="224" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="154" cy="200" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="154" y="207" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">Q</text>
+
+  <!-- R -> stony endocarp wall of bottom-left carpel (~383, 306) -->
+  <line x1="218" y1="364" x2="383" y2="306" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="383" cy="306" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="196" cy="371" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="196" y="378" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">R</text>
+
+  <!-- S -> middle pericarp/mesocarp layer (~435, 342) -->
+  <line x1="590" y1="398" x2="462" y2="322" stroke="#0F1F44" stroke-width="2.2"/>
+  <circle cx="462" cy="322" r="4" fill="#F5B700" stroke="#0F1F44" stroke-width="1.5"/>
+  <circle cx="610" cy="408" r="22" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+  <text x="610" y="415" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+
+  <text x="400" y="460" fill="#64748B" font-size="12.5" font-weight="500" text-anchor="middle">Transverse section of an apple showing outer receptacle, middle wall &amp; inner core with seeds</text>
+</svg>

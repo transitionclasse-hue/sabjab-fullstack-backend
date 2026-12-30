@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" width="840" height="450" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="840" height="450" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="840" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="840" height="20" fill="#0F1F44"/>
+  <text x="28" y="34" fill="#FFFFFF" font-size="18" font-weight="700">Modes of Pollen Transfer — Identify Methods 1, 2 &amp; 3</text>
+  <text x="812" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+  </defs>
+
+  <!-- Ground line -->
+  <line x1="60" y1="382" x2="780" y2="382" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6,4"/>
+
+  <!-- Plant A (left): TWO flowers on same plant -->
+  <g transform="translate(260,382)">
+    <path d="M 0 0 L 0 -92" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
+    <!-- Leaves -->
+    <path d="M 0 -54 Q -42 -42, -56 -72 Q -22 -74, 0 -54 Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>
+    <path d="M 0 -54 Q 42 -42, 56 -72 Q 22 -74, 0 -54 Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>
+    <!-- Left branch -->
+    <path d="M 0 -92 Q -60 -132, -88 -192" fill="none" stroke="#15803D" stroke-width="5"/>
+    <!-- Right branch -->
+    <path d="M 0 -92 Q 60 -132, 88 -192" fill="none" stroke="#15803D" stroke-width="5"/>
+
+    <!-- Flower A1 -->
+    <g transform="translate(-88,-196)">
+      <path d="M -32 -12 C -42 -48, -14 -54, 0 -36 C 14 -54, 42 -48, 32 -12 L 12 8 L -12 8 Z" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.2"/>
+      <line x1="-14" y1="4" x2="-22" y2="-46" stroke="#334155" stroke-width="2"/>
+      <circle cx="-22" cy="-48" r="5" fill="#F5B700" stroke="#0F1F44" stroke-width="1.2"/>
+      <line x1="14" y1="4" x2="22" y2="-46" stroke="#334155" stroke-width="2"/>
+      <circle cx="22" cy="-48" r="5" fill="#F5B700" stroke="#0F1F44" stroke-width="1.2"/>
+      <line x1="0" y1="4" x2="0" y2="-42" stroke="#0F1F44" stroke-width="3.2"/>
+      <ellipse cx="0" cy="-44" rx="7" ry="4" fill="#1D4ED8"/>
+    </g>
+    <!-- Flower A2 -->
+    <g transform="translate(88,-196)">
+      <path d="M -32 -12 C -42 -48, -14 -54, 0 -36 C 14 -54, 42 -48, 32 -12 L 12 8 L -12 8 Z" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.2"/>
+      <line x1="-14" y1="4" x2="-22" y2="-46" stroke="#334155" stroke-width="2"/>
+      <circle cx="-22" cy="-48" r="5" fill="#F5B700" stroke="#0F1F44" stroke-width="1.2"/>
+      <line x1="14" y1="4" x2="22" y2="-46" stroke="#334155" stroke-width="2"/>
+      <circle cx="22" cy="-48" r="5" fill="#F5B700" stroke="#0F1F44" stroke-width="1.2"/>
+      <line x1="0" y1="4" x2="0" y2="-42" stroke="#0F1F44" stroke-width="3.2"/>
+      <ellipse cx="0" cy="-44" rx="7" ry="4" fill="#1D4ED8"/>
+    </g>
+    <text x="0" y="28" fill="#475569" font-size="13.5" font-weight="700" text-anchor="middle">Plant 1 (same species)</text>
+  </g>
+
+  <!-- Plant B (right): ONE flower -->
+  <g transform="translate(620,382)">
+    <path d="M 0 0 L 0 -192" stroke="#15803D" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 0 -54 Q -42 -42, -56 -72 Q -22 -74, 0 -54 Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>
+    <path d="M 0 -54 Q 42 -42, 56 -72 Q 22 -74, 0 -54 Z" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>
+    <g transform="translate(0,-196)">
+      <path d="M -32 -12 C -42 -48, -14 -54, 0 -36 C 14 -54, 42 -48, 32 -12 L 12 8 L -12 8 Z" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.2"/>
+      <line x1="-14" y1="4" x2="-22" y2="-46" stroke="#334155" stroke-width="2"/>
+      <circle cx="-22" cy="-48" r="5" fill="#F5B700" stroke="#0F1F44" stroke-width="1.2"/>
+      <line x1="14" y1="4" x2="22" y2="-46" stroke="#334155" stroke-width="2"/>
+      <circle cx="22" cy="-48" r="5" fill="#F5B700" stroke="#0F1F44" stroke-width="1.2"/>
+      <line x1="0" y1="4" x2="0" y2="-42" stroke="#0F1F44" stroke-width="3.2"/>
+      <ellipse cx="0" cy="-44" rx="7" ry="4" fill="#1D4ED8"/>
+    </g>
+    <text x="0" y="28" fill="#475569" font-size="13.5" font-weight="700" text-anchor="middle">Plant 2 (same species)</text>
+  </g>
+
+  <!-- Method 2: between two flowers on Plant 1 -->
+  <path d="M 326 134 C 282 90, 232 90, 178 134" fill="none" stroke="#0F1F44" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="256" cy="96" r="19" fill="#FEF3C7" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="256" y="102" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">2</text>
+
+  <!-- Method 3: from Plant 1 across to Plant 2 -->
+  <path d="M 370 132 C 446 72, 540 72, 610 132" fill="none" stroke="#2563EB" stroke-width="3.2" marker-end="url(#arr)"/>
+  <circle cx="490" cy="86" r="19" fill="#DBEAFE" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="490" y="92" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">3</text>
+
+  <!-- Method 1: within same flower on Plant 2 -->
+  <path d="M 642 136 C 674 102, 650 78, 626 132" fill="none" stroke="#0F1F44" stroke-width="3" marker-end="url(#arr)"/>
+  <circle cx="668" cy="108" r="19" fill="#DCFCE7" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="668" y="114" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">1</text>
+
+  <text x="420" y="434" fill="#64748B" font-size="12.5" font-weight="500" text-anchor="middle">Pollination pathways: (1) within same flower · (2) between flowers of same plant · (3) across different plants</text>
+</svg>
