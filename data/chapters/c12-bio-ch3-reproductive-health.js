@@ -801,3 +801,103 @@ for (const item of CHAPTER_QUESTIONS) {
     ].filter(Boolean)),
   ];
 }
+
+/**
+ * Exact NCERT Class 12 Biology (Reprint 2026–27) Chapter 3 Page / Paragraph / Line / Figure Map.
+ * Every question verified against the official PDF (Book pp. 41–50).
+ */
+const NCERT_EDITION = "Reprint 2026–27";
+const NCERT_LINE_MAP = {
+  1:  { sec: "3.2", p: "44", para: "Para 2", line: "Lines 4–10", fig: "Fig. 3.1(a)" },
+  2:  { sec: "3.5", p: "48", para: "Para 3", line: "Lines 5–7", fig: "" },
+  3:  { sec: "3.2", p: "45", para: "Para 2", line: "Lines 1–8", fig: "" },
+  4:  { sec: "3.5", p: "48", para: "Para 2", line: "Lines 6–10", fig: "" },
+  5:  { sec: "3.5", p: "48", para: "Para 2–3", line: "IUT (p.48 Para 2 L8–10); ICSI (Para 3 L5–7)", fig: "" },
+  6:  { sec: "3.2", p: "44", para: "Para 3", line: "Lines 3–7", fig: "Fig. 3.2" },
+  7:  { sec: "3.1", p: "42–43", para: "Para 4 → Top", line: "p.42 L4–5; p.43 L1–2 (CDRI Lucknow)", fig: "" },
+  8:  { sec: "3.2", p: "45", para: "Para 2", line: "Lines 10–12 (Saheli); IUDs p.44 Para 3 L7", fig: "" },
+  9:  { sec: "3.2", p: "44", para: "Para 3", line: "Lines 5–9 (LNG-20 is hormone-releasing)", fig: "Fig. 3.2" },
+  10: { sec: "3.2", p: "45", para: "Para 3", line: "Lines 1–4 (much longer effective period)", fig: "Fig. 3.3" },
+  11: { sec: "3.2", p: "44", para: "Para 2", line: "Lines 1–8", fig: "Fig. 3.1(a)" },
+  12: { sec: "3.5", p: "48", para: "Para 4", line: "Lines 5–10 (factors ARE deterrents)", fig: "" },
+  13: { sec: "3.2", p: "44", para: "Para 1", line: "Lines 2–5 (Day 10 to 17)", fig: "" },
+  14: { sec: "3.2", p: "44–46", para: "Multiple", line: "Condom p.44, CuT p.44, Pill p.45, Vas. p.46", fig: "Fig. 3.4(a)" },
+  15: { sec: "3.5", p: "48", para: "Para 3", line: "Lines 5–7", fig: "" },
+  16: { sec: "3.2", p: "44–45", para: "p.44 Para 3; p.45 Para 2–3", line: "Lippes p.44 L7; Norplant p.45 Para 3", fig: "Fig. 3.3" },
+  17: { sec: "3.4", p: "47", para: "Para 1", line: "Lines 4–6 (Gonorrhoea is bacterial)", fig: "" },
+  18: { sec: "3.2", p: "46", para: "Para 1", line: "Lines 3–6 (vas deferens)", fig: "Fig. 3.4(a)" },
+  19: { sec: "3.1 & 3.3", p: "42, 46", para: "p.42 Para 3; p.46 Para 3", line: "p.42 L7–13; p.46 L5–7", fig: "" },
+  20: { sec: "3.5", p: "48", para: "Para 2–3", line: "ZIFT/IUT Para 2; GIFT/ICSI/IUI Para 3", fig: "" },
+  21: { sec: "3.1–3.3", p: "41–46", para: "Key Years", line: "1951 (p.41); 1971 (p.46); Amnio (p.42); Saheli (p.45)", fig: "" },
+  22: { sec: "3.2", p: "44", para: "Para 1", line: "Lines 9–14 (Lactational amenorrhea)", fig: "" },
+  23: { sec: "3.1", p: "42", para: "Para 3", line: "Lines 7–9", fig: "" },
+  24: { sec: "3.3", p: "46", para: "Para 1", line: "Lines 6–10", fig: "" },
+  25: { sec: "3.2", p: "45", para: "Para 3", line: "Lines 1–4", fig: "Fig. 3.3" },
+  26: { sec: "3.2", p: "44–46", para: "Summary Table", line: "Diaph. p.44; CuT p.44; Saheli p.45; Tubec. p.46", fig: "Fig. 3.4(b)" },
+  27: { sec: "3.1", p: "42", para: "Para 3", line: "Lines 7–13", fig: "" },
+  28: { sec: "3.3 & 3.4", p: "46–47", para: "p.46 Para 1; p.47 Para 2", line: "MTP p.46 L1–9; STI signs p.47 L7–9", fig: "" },
+  29: { sec: "3.2 & 3.5", p: "43–44, 48", para: "Ideal p.43; LAM p.44; ART p.48", line: "p.43 Para 3 L1–4; p.44 L9–14", fig: "" },
+  30: { sec: "3.1 & 3.4", p: "42, 47", para: "p.42 Para 3; p.47 Para 2", line: "Amnio p.42 L7–13; PID p.47 L11–14", fig: "" },
+  31: { sec: "3.3 & 3.4", p: "46–47", para: "p.46 Para 3; p.47 Para 1–2", line: "1st trim. 12 wks p.46 L1–2; PID p.47 L12", fig: "" },
+  32: { sec: "3.5", p: "48", para: "Para 2", line: "Lines 1–10 (test tube baby)", fig: "" },
+  33: { sec: "3.2", p: "44", para: "Para 3", line: "Lines 5–9 (CuT, Cu7, Multiload 375)", fig: "Fig. 3.2" },
+  34: { sec: "3.2", p: "45", para: "Para 2", line: "Lines 1–3 & 10–12 (Saheli)", fig: "" },
+  35: { sec: "3.1", p: "42", para: "Para 3", line: "Lines 9–13 (Down, haemophilia, sickle-cell)", fig: "" },
+  36: { sec: "3.1", p: "42", para: "Para 3", line: "Lines 7–13", fig: "" },
+  37: { sec: "3.2 & 3.3", p: "44, 46", para: "p.44 Para 1; p.46 Para 1", line: "LAM p.44 L9–14; MTP p.46 L6–10", fig: "" },
+  38: { sec: "3.5", p: "48", para: "Para 3", line: "Lines 8–13 (AI & IUI)", fig: "" },
+  39: { sec: "3.5", p: "48", para: "Para 3", line: "Lines 1–7 (GIFT & ICSI)", fig: "" },
+  40: { sec: "3.5", p: "48", para: "Para 2", line: "Lines 3–10 (donor gametes + IVF-ET)", fig: "" },
+  41: { sec: "3.2", p: "44", para: "Para 1", line: "Lines 9–16 (max 6 months)", fig: "" },
+  42: { sec: "3.2", p: "44–45", para: "p.44 Para 3 → p.45 Top", line: "p.44 L5–9; p.45 L1–3", fig: "Fig. 3.2" },
+  43: { sec: "3.2", p: "44–45", para: "p.44 Para 3 → p.45 Top", line: "p.45 L3–5 (space children)", fig: "Fig. 3.2" },
+  44: { sec: "3.2", p: "43", para: "Supplementary (cf. Para 1)", line: "Pre-2010 Demography", fig: "" },
+  45: { sec: "3.2", p: "43", para: "Supplementary (cf. Para 1)", line: "Pre-2010 Demography", fig: "" },
+  46: { sec: "3.1–3.2", p: "42, 45", para: "p.42 Para 3; p.45 Para 2", line: "Amnio p.42 L7–13; Saheli p.45 L10–12", fig: "" },
+  47: { sec: "3.5", p: "48", para: "Para 2–3", line: "IVF Para 2 L1–10; GIFT Para 3 L1–4", fig: "" },
+  48: { sec: "3.1 & 3.3", p: "42, 46", para: "p.42 Para 3; p.46 Box + Para 3", line: "p.46 Box (12w/24w RMP rules; 2017 Act in book)", fig: "" },
+  49: { sec: "3.2", p: "44–45", para: "p.44 Para 3; p.45 Para 2", line: "CuT p.44 L7–9; Pills p.45 L7–9", fig: "Fig. 3.2" },
+  50: { sec: "3.1 & 3.5", p: "42, 48", para: "p.42 Para 3; p.48 Para 2–3", line: "Full forms p.48 L6–10 & Para 3", fig: "" },
+  51: { sec: "3.2", p: "44–46", para: "p.45 Para 2; p.46 Para 1", line: "21d+7d p.45 L4–7; Surgery p.46 L1–7", fig: "Fig. 3.4(a, b)" },
+  52: { sec: "3.2", p: "45", para: "Para 2", line: "Lines 4–9 (21 days + 7-day gap)", fig: "" },
+  53: { sec: "3.5", p: "48", para: "Para 2–3", line: "IVF Para 2; GIFT Para 3 L1–4", fig: "" },
+  54: { sec: "3.5", p: "48", para: "Para 2–3", line: "Lines 1–13 (IVF-ET, GIFT, ICSI, AI)", fig: "" },
+  55: { sec: "3.5", p: "48", para: "Para 2–3", line: "IUT Para 2 L8–10; IUI Para 3 L11–13", fig: "" },
+  56: { sec: "3.5", p: "48", para: "Para 1 & 3", line: "ART Para 1; ICSI & AI Para 3 L5–13", fig: "" },
+  57: { sec: "3.5", p: "48", para: "Para 2–3", line: "GIFT = in vivo (Para 3 L1–4) + Ch. 1 OR", fig: "" },
+  58: { sec: "3.5", p: "48", para: "Para 2–3", line: "GIFT, ZIFT, IUI", fig: "" },
+  59: { sec: "3.2", p: "46", para: "Para 1", line: "Lines 2–7 (vasectomy)", fig: "Fig. 3.4(a)" },
+  60: { sec: "3.1 & 3.5", p: "42, 48", para: "p.42 Para 3; p.48 Para 2–3", line: "IUT >8 blastomeres (p.48 L8–9); IUI L12–13", fig: "" },
+  61: { sec: "3.2", p: "43", para: "Para 1–2", line: "4 causes Para 1 L8–10; Norms Para 2 L5–9", fig: "" },
+  62: { sec: "3.2", p: "44–45", para: "p.44 Para 3; p.45 Top & Para 2", line: "CuT p.44; Hormone IUD p.45 L1–3; Saheli L10–12", fig: "Fig. 3.2" },
+  63: { sec: "3.2", p: "44–45", para: "p.44 Para 3; p.45 Top & Para 2", line: "IUDs p.44–45; Saheli p.45 L10–12", fig: "Fig. 3.2" },
+  64: { sec: "3.2", p: "43–44", para: "p.43 Para 3; p.44 Para 3", line: "Ideal p.43 L1–4; CuT/Cu7 p.44 L5–6 + Ch. 1 OR", fig: "" },
+  65: { sec: "3.2", p: "45", para: "Para 2", line: "Lines 1–12 (Progestogen, Oestrogen, Saheli) + Ch. 1 OR", fig: "" },
+  66: { sec: "3.1", p: "42", para: "Para 2", line: "Lines 1–11 (sex education & parents)", fig: "" },
+  67: { sec: "3.5", p: "48", para: "Para 1 & 3", line: "Female blame Para 1 L3–4; AI/ICSI Para 3", fig: "" },
+  68: { sec: "3.5", p: "48", para: "Para 2–3", line: "IVF-ET Para 2 L1–10; GIFT Para 3 L1–4", fig: "" },
+  69: { sec: "3.2", p: "44–46", para: "p.44 Para 3; p.46 Para 1", line: "IUDs p.44–45; Vas./Tubec. p.46 L1–7", fig: "Fig. 3.4(a, b)" },
+  70: { sec: "3.5", p: "48", para: "Para 1–3", line: "Causes Para 1 L1–2; IVF Para 2; GIFT/ICSI Para 3", fig: "" },
+};
+
+for (const item of CHAPTER_QUESTIONS) {
+  const m = item.questionCode.match(/q(\d+)$/);
+  if (!m) continue;
+  const info = NCERT_LINE_MAP[parseInt(m[1], 10)];
+  if (!info) continue;
+  item.ncertEdition = NCERT_EDITION;
+  item.ncertPage = `p. ${info.p}`;
+  item.ncertPara = info.para;
+  item.ncertLine = info.line;
+  item.ncertFig = info.fig;
+  item.ncertRef = [
+    `NCERT ${NCERT_EDITION}`,
+    `Ch. 3 (Sec. ${info.sec})`,
+    `p. ${info.p}`,
+    info.para,
+    info.line ? info.line : "",
+    info.fig ? info.fig : "",
+  ]
+    .filter(Boolean)
+    .join(" • ");
+}
