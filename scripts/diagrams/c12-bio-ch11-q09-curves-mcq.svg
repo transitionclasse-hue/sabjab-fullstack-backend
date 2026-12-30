@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#03102e"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" rx="18" fill="url(#bg)" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="0" y="0" width="1000" height="58" rx="18" fill="#03102e"/>
+  <rect x="0" y="40" width="1000" height="18" fill="#03102e"/>
+  <rect x="0" y="56" width="1000" height="4" fill="#FFB300"/>
+  <text x="32" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">Population Growth Curves — Select Option (Q9)</text>
+  <text x="968" y="36" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFB300">SabJab.com</text>
+
+  <!-- Panel (A) Flat horizontal -->
+  <g transform="translate(65,86)">
+    <rect x="0" y="0" width="415" height="205" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <circle cx="34" cy="34" r="18" fill="#03102e"/>
+    <text x="34" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#FFB300">A</text>
+    <line x1="112" y1="168" x2="112" y2="28" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="112" y1="168" x2="365" y2="168" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="114" y1="78" x2="310" y2="78" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="84" y="102" text-anchor="middle" transform="rotate(-90 84 102)" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Population density</text>
+    <text x="236" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Time &#8594;</text>
+  </g>
+
+  <!-- Panel (B) Linear upward -->
+  <g transform="translate(520,86)">
+    <rect x="0" y="0" width="415" height="205" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <circle cx="34" cy="34" r="18" fill="#03102e"/>
+    <text x="34" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#FFB300">B</text>
+    <line x1="112" y1="168" x2="112" y2="28" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="112" y1="168" x2="365" y2="168" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="114" y1="166" x2="318" y2="42" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="84" y="102" text-anchor="middle" transform="rotate(-90 84 102)" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Population density</text>
+    <text x="236" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Time &#8594;</text>
+  </g>
+
+  <!-- Panel (C) J-curve -->
+  <g transform="translate(65,314)">
+    <rect x="0" y="0" width="415" height="205" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <circle cx="34" cy="34" r="18" fill="#03102e"/>
+    <text x="34" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#FFB300">C</text>
+    <line x1="112" y1="168" x2="112" y2="28" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="112" y1="168" x2="365" y2="168" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <path d="M 114 162 C 185 158, 255 135, 305 38" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="84" y="102" text-anchor="middle" transform="rotate(-90 84 102)" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Population density</text>
+    <text x="236" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Time &#8594;</text>
+  </g>
+
+  <!-- Panel (D) S-curve -->
+  <g transform="translate(520,314)">
+    <rect x="0" y="0" width="415" height="205" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <circle cx="34" cy="34" r="18" fill="#03102e"/>
+    <text x="34" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="800" fill="#FFB300">D</text>
+    <line x1="112" y1="168" x2="112" y2="28" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <line x1="112" y1="168" x2="365" y2="168" stroke="#03102e" stroke-width="2.5" marker-end="url(#arr)"/>
+    <path d="M 114 164 C 165 162, 185 128, 212 96 C 238 64, 268 58, 342 56" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="84" y="102" text-anchor="middle" transform="rotate(-90 84 102)" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Population density</text>
+    <text x="236" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#334155">Time &#8594;</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#03102e"/>
+    </marker>
+    <pattern id="hatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#F59E0B" stroke-width="2" opacity="0.65"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="560" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="0" y="0" width="1000" height="58" rx="18" fill="#03102e"/>
+  <rect x="0" y="40" width="1000" height="18" fill="#03102e"/>
+  <rect x="0" y="56" width="1000" height="4" fill="#FFB300"/>
+  <text x="32" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">Population Growth Curves A and B with Shaded Gap (Q47)</text>
+  <text x="968" y="36" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFB300">SabJab.com</text>
+
+  <rect x="64" y="84" width="872" height="412" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Shaded area between Curve A and Curve B -->
+  <path d="M 188 424 C 315 416, 425 352, 488 130 L 820 130 L 820 214 C 632 216, 562 238, 492 308 C 415 385, 325 426, 188 426 Z" fill="url(#hatch)" opacity="0.8"/>
+
+  <!-- Axes -->
+  <line x1="185" y1="432" x2="185" y2="114" stroke="#03102e" stroke-width="3.2" marker-end="url(#arr)"/>
+  <line x1="185" y1="432" x2="865" y2="432" stroke="#03102e" stroke-width="3.2" marker-end="url(#arr)"/>
+  <text x="138" y="278" text-anchor="middle" transform="rotate(-90 138 278)" font-family="Arial, sans-serif" font-size="19" font-weight="800" fill="#03102e">Population density (N) &#8594;</text>
+  <text x="530" y="472" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="800" fill="#03102e">Time (t) &#8594;</text>
+
+  <!-- Carrying Capacity Line -->
+  <line x1="187" y1="212" x2="848" y2="212" stroke="#03102e" stroke-width="2.4" stroke-dasharray="10 7"/>
+  <rect x="652" y="176" width="186" height="30" rx="6" fill="#03102e"/>
+  <text x="745" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#FFB300">Carrying Capacity (K)</text>
+
+  <!-- Curve A -->
+  <path d="M 188 424 C 315 416, 425 352, 488 130" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+  <rect x="498" y="114" width="38" height="32" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="517" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#991B1B">A</text>
+
+  <!-- Curve B -->
+  <path d="M 188 426 C 325 426, 415 385, 492 308 C 562 238, 632 216, 822 214" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+  <rect x="572" y="256" width="38" height="32" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="591" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="800" fill="#1E40AF">B</text>
+
+  <!-- Shaded region label (non-spoiler) -->
+  <rect x="568" y="140" width="180" height="28" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+  <text x="658" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#92400E">Shaded difference</text>
+
+  <rect x="190" y="508" width="620" height="34" rx="8" fill="#EFF6FF"/>
+  <text x="500" y="530" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">Study curves A and B along with the Carrying Capacity (K) line.</text>
+</svg>

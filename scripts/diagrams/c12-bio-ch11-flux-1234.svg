@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#03102e"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="500" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="0" y="0" width="1000" height="58" rx="18" fill="#03102e"/>
+  <rect x="0" y="40" width="1000" height="18" fill="#03102e"/>
+  <rect x="0" y="56" width="1000" height="4" fill="#FFB300"/>
+  <text x="32" y="37" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">Population Density Flux — Identify 1, 2, 3 and 4 (Q127)</text>
+  <text x="968" y="36" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFB300">SabJab.com</text>
+
+  <rect x="64" y="88" width="872" height="340" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Top Box: 2 -->
+  <rect x="424" y="108" width="152" height="56" rx="10" fill="#ECFDF5" stroke="#15803D" stroke-width="3"/>
+  <text x="500" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#166534">2</text>
+  <line x1="500" y1="166" x2="500" y2="206" stroke="#03102e" stroke-width="3.5" marker-end="url(#arr)"/>
+  <text x="524" y="194" font-family="Arial, sans-serif" font-size="24" font-weight="900" fill="#15803D">+</text>
+
+  <!-- Center Box: Population Density (N) -->
+  <rect x="318" y="214" width="364" height="90" rx="14" fill="#03102e" stroke="#FFB300" stroke-width="3"/>
+  <text x="500" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">Population</text>
+  <text x="500" y="284" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="800" fill="#FFB300">Density (N)</text>
+
+  <!-- Left Oval: 1 -->
+  <ellipse cx="166" cy="259" rx="58" ry="38" fill="#DBEAFE" stroke="#2563EB" stroke-width="3.5"/>
+  <text x="166" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#1E40AF">1</text>
+  <line x1="226" y1="259" x2="308" y2="259" stroke="#03102e" stroke-width="3.5" marker-end="url(#arr)"/>
+  <text x="267" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="900" fill="#15803D">+</text>
+
+  <!-- Right Oval: 3 -->
+  <line x1="684" y1="259" x2="766" y2="259" stroke="#03102e" stroke-width="3.5" marker-end="url(#arr)"/>
+  <text x="725" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#DC2626">&#8722;</text>
+  <ellipse cx="832" cy="259" rx="58" ry="38" fill="#FEE2E2" stroke="#DC2626" stroke-width="3.5"/>
+  <text x="832" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#991B1B">3</text>
+
+  <!-- Bottom Box: 4 -->
+  <line x1="500" y1="306" x2="500" y2="346" stroke="#03102e" stroke-width="3.5" marker-end="url(#arr)"/>
+  <text x="524" y="334" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#DC2626">&#8722;</text>
+  <rect x="424" y="354" width="152" height="56" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="3"/>
+  <text x="500" y="391" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="900" fill="#991B1B">4</text>
+
+  <rect x="175" y="446" width="650" height="34" rx="8" fill="#EFF6FF"/>
+  <text x="500" y="468" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#1E3A8A">Complete: N(t + 1) = N(t) + [ (1 + 2) &#8722; (3 + 4) ] by identifying 1, 2, 3 and 4.</text>
+</svg>
