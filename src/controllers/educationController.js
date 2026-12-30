@@ -722,6 +722,11 @@ export const exportQuestions = async (req, reply) => {
       return reply.send(lines.join("\n"));
     }
 
+    const fmtExamYear = (it) => {
+      const b = it.board && it.board !== "All Boards" ? it.board : (it.examLabel || "PYQ");
+      return [b, it.year].filter(Boolean).join(" ").trim() || "PYQ";
+    };
+
     if (format === "txt" || format === "md") {
       const isMd = format === "md";
       const out = [
@@ -733,8 +738,8 @@ export const exportQuestions = async (req, reply) => {
         items.forEach((it, idx) => {
           out.push(
             isMd
-              ? `### Q${idx + 1}. [${it.year || "PYQ"} • ${it.marks}M] ${it.chapter} › ${it.topic} › ${it.subtopic}`
-              : `Q${idx + 1}. [${it.year || "PYQ"} | ${it.marks}M] ${it.chapter} > ${it.topic} > ${it.subtopic}`
+              ? `### Q${idx + 1}. [${fmtExamYear(it)} • ${it.marks}M] ${it.chapter} › ${it.topic} › ${it.subtopic}`
+              : `Q${idx + 1}. [${fmtExamYear(it)} | ${it.marks}M] ${it.chapter} > ${it.topic} > ${it.subtopic}`
           );
           out.push(it.question);
           if (Array.isArray(it.options) && it.options.length > 0) {
@@ -815,7 +820,7 @@ export const exportQuestions = async (req, reply) => {
                           .join("")}</div>`
                       : "";
                   return `<div class="qcard">
-                  <div class="qmeta"><span><strong>Q${it.num}.</strong> ${escHtml(it.topic)}${it.subtopic && it.subtopic !== it.topic ? ` › ${escHtml(it.subtopic)}` : ""}</span><span class="yr">[${escHtml(it.year || "PYQ")}] • ${it.marks}M</span></div>
+                  <div class="qmeta"><span><strong>Q${it.num}.</strong> ${escHtml(it.topic)}${it.subtopic && it.subtopic !== it.topic ? ` › ${escHtml(it.subtopic)}` : ""}</span><span class="yr">[${escHtml(fmtExamYear(it))}] • ${it.marks}M</span></div>
                   <div class="qtext">${escHtml(it.question).replace(/\n/g, "<br/>")}</div>
                   ${opts}
                 </div>`;
@@ -847,7 +852,7 @@ export const exportQuestions = async (req, reply) => {
                 .filter(Boolean)
                 .join(" › ");
               return `<div class="scard">
-              <div class="qmeta"><span><strong>Q${i + 1}.</strong> ${escHtml(crumb)}</span><span class="yr">${escHtml(it.year)} • ${it.marks}M</span></div>
+              <div class="qmeta"><span><strong>Q${i + 1}.</strong> ${escHtml(crumb)}</span><span class="yr">${escHtml(fmtExamYear(it))} • ${it.marks}M</span></div>
               <div class="ans"><strong>Answer:</strong> ${escHtml(it.answer)}</div>
               ${steps ? `<ol>${steps}</ol>` : ""}
               ${it.solutions?.shortcut ? `<div class="tip"><strong>Quick Trick:</strong> ${escHtml(it.solutions.shortcut)}</div>` : ""}
