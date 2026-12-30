@@ -1400,10 +1400,10 @@ const DIAGRAM_BY_CODE = {
 };
 
 const TOPIC_TO_SEC = {
-  "Population Attributes": "11.1.1",
-  "Population Growth": "11.1.2",
-  "Life History Variation": "11.1.3",
-  "Population Interactions": "11.1.4",
+  "Population Attributes": "11.1",
+  "Population Growth": "11.2",
+  "Life History Variation": "11.3",
+  "Population Interactions": "11.4",
   "Pre-2023 Syllabus (Organism & Environment)": "Pre-2023",
 };
 

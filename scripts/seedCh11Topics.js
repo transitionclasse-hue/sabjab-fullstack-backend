@@ -8,7 +8,7 @@ const CH11_TOPICS = [
     exam: "class12",
     subject: "Biology",
     chapter: "Organisms and Populations",
-    code: "11.1.1",
+    code: "11.1",
     title: "Population Attributes",
     order: 1,
     subtopics: [
@@ -23,7 +23,7 @@ const CH11_TOPICS = [
     exam: "class12",
     subject: "Biology",
     chapter: "Organisms and Populations",
-    code: "11.1.2",
+    code: "11.2",
     title: "Population Growth",
     order: 2,
     subtopics: [
@@ -38,7 +38,7 @@ const CH11_TOPICS = [
     exam: "class12",
     subject: "Biology",
     chapter: "Organisms and Populations",
-    code: "11.1.3",
+    code: "11.3",
     title: "Life History Variation",
     order: 3,
     subtopics: [
@@ -51,7 +51,7 @@ const CH11_TOPICS = [
     exam: "class12",
     subject: "Biology",
     chapter: "Organisms and Populations",
-    code: "11.1.4",
+    code: "11.4",
     title: "Population Interactions",
     order: 4,
     subtopics: [
