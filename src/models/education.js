@@ -31,8 +31,11 @@ const eduCourseSchema = new mongoose.Schema(
     mode: { type: String, default: "Live + Recorded" },
     language: { type: String, default: "Hinglish" },
     instructor: { type: String, default: "Sabjab Faculty" },
-    rating: { type: Number, default: 4.8 },
-    studentsLabel: { type: String, default: "1,000+ Enrolled" },
+    rating: { type: Number, default: null },
+    outline: [{ _id: false, subject: String, chapters: [String] }],
+    showEnrollmentCount: { type: Boolean, default: false },
+    lessonText: { type: String, default: "", maxlength: 100000 },
+    retiredSeed: Boolean,
     duration: { type: String, default: "12 Months" },
     badge: { type: String, default: "" },
     price: { type: Number, default: 0 },
@@ -369,6 +372,7 @@ eduSprintLogSchema.index({ dateKey: 1, score: -1 });
 const eduEnrollmentSchema = new mongoose.Schema(
   {
     enrollmentCode: { type: String, required: true, unique: true },
+    courseOwner: { type: String, unique: true, sparse: true },
     userId: { type: mongoose.Schema.Types.ObjectId, ref: "Customer" },
     guestId: { type: String, default: "" },
     studentName: { type: String, required: true },
@@ -395,6 +399,7 @@ const eduEnrollmentSchema = new mongoose.Schema(
 );
 
 eduEnrollmentSchema.index({ userId: 1, createdAt: -1 });
+eduEnrollmentSchema.index({ itemType: 1, itemId: 1, paymentStatus: 1 });
 eduEnrollmentSchema.index({ phone: 1, itemId: 1 });
 
 const eduCenterSchema = new mongoose.Schema(

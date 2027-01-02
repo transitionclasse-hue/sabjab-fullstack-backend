@@ -1,3 +1,4 @@
+import { courseIdentity, courseViews, enrolled, freeTrack, liveCourses } from '../utils/courseAccess.js';
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import Razorpay from "razorpay";
@@ -232,11 +233,7 @@ export const listCourses = async (req, reply) => {
     const courses = await EduCourse.find(filter).sort({ createdAt: -1 }).lean();
     return reply.send({
       success: true,
-      courses: courses.map((c) => ({
-        ...c,
-        id: c.courseId,
-        students: c.studentsLabel,
-      })),
+      courses: await courseViews(courses),
     });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
@@ -254,14 +251,12 @@ export const getCourseById = async (req, reply) => {
     if (!course) {
       return reply.code(404).send({ success: false, message: "Course not found" });
     }
-    return reply.send({
-      success: true,
-      course: {
-        ...course,
-        id: course.courseId,
-        students: course.studentsLabel,
-      },
-    });
+    const userId = getOptionalUser(req)?.userId;
+    const identity = courseIdentity(req, courseId, userId);
+    const unlocked = await enrolled(course, identity, userId);
+    const [view] = await courseViews([course], { unlocked });
+    reply.header('Cache-Control', 'private, no-store');
+    return reply.send({ success: true, course: view, deviceKey: identity.key });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
@@ -350,7 +345,6 @@ export const submitTeacherCourse = async (req, reply) => {
       price,
       originalPrice,
       isFree: Boolean(b.isFree) || price === 0,
-      studentsLabel: "New Batch",
       features: features.length ? features : ["Teacher-led Classes", "Solved Notes & PYQs", "Doubt Support"],
       syllabus,
       freeNotes,
@@ -363,7 +357,7 @@ export const submitTeacherCourse = async (req, reply) => {
     return reply.send({
       success: true,
       message: "Course submitted! It will go live on Sabjab after quick verification in Sabjab Manager.",
-      course: { ...doc.toObject(), id: doc.courseId, students: doc.studentsLabel },
+      course: { ...doc.toObject(), id: doc.courseId },
     });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
@@ -1529,11 +1523,22 @@ export const createEnrollment = async (req, reply) => {
     let isFree = false;
 
     if (itemType === "course") {
-      const course = await EduCourse.findOne({ courseId: itemId }).lean();
-      if (course) {
-        amount = course.isFree ? 0 : course.price;
-        isFree = Boolean(course.isFree || amount === 0);
-        title = course.title;
+      if (typeof itemId !== 'string' || typeof studentName !== 'string' || !studentName.trim())
+        return reply.code(400).send({ message: 'Choose a course and enter your name.' });
+      const course = await EduCourse.findOne({ ...liveCourses, courseId: itemId }).lean();
+      if (!course || course.enrollmentOpen === false)
+        return reply.code(404).send({ message: 'This course is unavailable for enrolment.' });
+      amount = course.isFree || freeTrack(course) ? 0 : course.price;
+      title = course.title;
+      if (amount === 0) {
+        const { courseOwner, key } = courseIdentity(req, itemId, owner.userId);
+        const record = await EduEnrollment.findOneAndUpdate({ courseOwner }, { $setOnInsert: {
+          courseOwner, itemType, itemId, itemTitle: title, enrollmentCode: makeShortCode('ENR'),
+          userId: owner.userId || undefined, studentName: studentName.trim(), phone: String(phone).trim(),
+          email: String(email).trim(), amount: 0, paymentStatus: 'free',
+        } }, { upsert: true, new: true, runValidators: true }).lean();
+        return reply.send({ success: true, deviceKey: key,
+          enrollment: { enrollmentCode: record.enrollmentCode, itemId, paymentStatus: record.paymentStatus } });
       }
     } else if (itemType === "test_series") {
       const series = await EduTestSeries.findOne({ seriesId: itemId }).lean();
@@ -2389,7 +2394,7 @@ export const getEduHomeLayout = async (req, reply) => {
       id: i.productRef ? String(i.productRef) : i.itemId,
       _id: i.productRef ? String(i.productRef) : String(i._id),
     }));
-    const normCourses = courses.map((c) => ({ ...c, id: c.courseId }));
+    const normCourses = await courseViews(courses);
 
     const hydrated = components.map((comp) => {
       const lim = Math.min(Math.max(Number(comp.limit) || 6, 1), 20);
@@ -2617,15 +2622,12 @@ export const listManagerEduLeads = async (req, reply) => {
 export const listManagerEduCourses = async (req, reply) => {
   try {
     const { status } = req.query || {};
-    const filter = status && status !== "all" ? { status } : {};
+    const filter = { retiredSeed: { $ne: true } };
+    if (status && status !== "all") filter.status = status;
     const courses = await EduCourse.find(filter).sort({ createdAt: -1 }).lean();
     return reply.send({
       success: true,
-      courses: courses.map((c) => ({
-        ...c,
-        id: c.courseId,
-        status: c.status || "published",
-      })),
+      courses: await courseViews(courses, { manager: true }),
     });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
@@ -2640,9 +2642,15 @@ export const updateManagerEduCourseStatus = async (req, reply) => {
     const patch = {};
     if (status && allowed.includes(status)) patch.status = status;
     if (typeof isActive === "boolean") patch.isActive = isActive;
-    const doc = await EduCourse.findByIdAndUpdate(id, { $set: patch }, { new: true }).lean();
+    if (typeof req.body?.showEnrollmentCount === 'boolean') patch.showEnrollmentCount = req.body.showEnrollmentCount;
+    if (typeof req.body?.lessonText === 'string') {
+      if (req.body.lessonText.length > 100000) return reply.code(400).send({ message: 'Course text is too long.' });
+      patch.lessonText = req.body.lessonText.trim();
+    }
+    if (!Object.keys(patch).length) return reply.code(400).send({ message: 'No valid course changes.' });
+    const doc = await EduCourse.findOneAndUpdate({ _id: id, retiredSeed: { $ne: true } }, { $set: patch }, { new: true, runValidators: true }).lean();
     if (!doc) return reply.code(404).send({ success: false, message: "Course not found" });
-    return reply.send({ success: true, course: { ...doc, id: doc.courseId } });
+    return reply.send({ success: true, course: (await courseViews([doc], { manager: true }))[0] });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
