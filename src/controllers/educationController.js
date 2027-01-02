@@ -2399,6 +2399,9 @@ export const getEduHomeLayout = async (req, reply) => {
     const hydrated = components.map((comp) => {
       const lim = Math.min(Math.max(Number(comp.limit) || 6, 1), 20);
       const out = { ...comp, id: comp.componentKey || String(comp._id) };
+      if (comp.type === 'QUICK_ACTION_GRID') {
+        out.items = (comp.items || []).filter(tile => !['SchoolStore', 'Orders', 'Cart', 'Checkout'].includes(tile.screen));
+      }
       if (comp.type === "BREAKING_TICKER") {
         out.resolvedBulletins = (breakingBulletins.length ? breakingBulletins : normBulletins).slice(0, lim);
       } else if (comp.type === "RESULTS_BULLETIN_BOARD" || comp.type === "NEWS_CAROUSEL") {

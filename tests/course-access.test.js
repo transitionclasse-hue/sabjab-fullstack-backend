@@ -50,7 +50,7 @@ async function service(t) {
   t.mock.method(EduCourse, 'findOne', filter => chain(filter.courseId === course.courseId && filter.isActive ? course : null));
   t.mock.method(EduCourse, 'find', () => chain([course]));
   t.mock.method(EduCourse, 'findOneAndUpdate', (filter, change) => chain(Object.assign(course, change.$set)));
-  t.mock.method(EduHomeComponent, 'find', () => chain([{ type: 'COURSES_SCROLLER' }]));
+  t.mock.method(EduHomeComponent, 'find', () => chain([{ type: 'COURSES_SCROLLER' }, { type: 'QUICK_ACTION_GRID', items: ['Courses', 'Orders', 'SchoolStore', 'PYQ'].map(screen => ({ screen })) }]));
   t.mock.method(EduSchoolItem, 'find', () => chain([]));
   t.mock.method(EduBulletin, 'find', () => chain([]));
   t.mock.method(EduEnrollment, 'findOneAndUpdate', ({ courseOwner }, update, options) => {
@@ -98,6 +98,7 @@ test('free enrolment unlocks only the enrolled device or account, with no guest 
 
 test('home and course catalogue omit lessons and hidden counts. Manager can change visibility', async t => {
   const { call, course, detail, enroll, manager } = await service(t);
+  assert.deepEqual((await call('/edu/home-layout')).components[1].items.map(t => t.screen), ['Courses', 'PYQ']);
   const path = '/manager/edu/courses/' + course._id + '/status';
   const device = { 'x-course-key': (await detail()).deviceKey };
   await enroll(device);

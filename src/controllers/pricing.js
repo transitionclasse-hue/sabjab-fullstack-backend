@@ -1,3 +1,4 @@
+import { boardOptions } from '../utils/educationBoards.js';
 import PricingConfig from "../models/pricingConfig.js";
 import { SlotPromotion } from "../models/slotPromotion.js";
 import jwt from "jsonwebtoken";
@@ -362,6 +363,20 @@ const sanitizeIncentiveSlots = (slots) => {
     .filter((slot) => slot.name.length > 0);
 };
 
+// Update only the Education navigation preference, independent of checkout and store pricing.
+export const updateEduFooterStyle = async (req, reply) => {
+  const style = req.body?.eduFooterStyle;
+  if (!FOOTER_STYLES.has(style)) {
+    return reply.code(400).send({ message: "Choose a valid Education footer style." });
+  }
+  const config = await PricingConfig.findOneAndUpdate(
+    { key: "primary" },
+    { $set: { eduFooterStyle: style } },
+    { upsert: true, new: true, runValidators: true }
+  );
+  return reply.send({ eduFooterStyle: config.eduFooterStyle });
+};
+
 export const getPricingConfig = async (req, reply) => {
   try {
     const config = await PricingConfig.findOneAndUpdate(
@@ -706,4 +721,31 @@ export const checkSlotPromotions = async (req, reply) => {
       error: error.message
     });
   }
+};
+
+const sections = boardOptions.map(({ id, state }) => ({ id, state }));
+export const getEduSections = async (req, reply) => {
+  const config = await PricingConfig.findOne({ key: 'primary' }).select('eduHiddenSections eduFooterStyle eduShowBookstore').lean();
+  return reply.header('Cache-Control', 'no-store').send({ options: sections, showBookstore: config?.eduShowBookstore === true, hidden: config?.eduHiddenSections || [], eduFooterStyle: config?.eduFooterStyle || "floating" });
+};
+
+export const updateEduSections = async (req, reply) => {
+  const { hidden, showBookstore } = req.body || {};
+  const patch = {};
+  if (hidden !== undefined) {
+    if (!Array.isArray(hidden) || hidden.some(id => !sections.some(option => option.id === id))) {
+      return reply.code(400).send({ message: 'Choose valid boards or exams.' });
+    }
+    patch.eduHiddenSections = [...new Set(hidden)];
+  }
+  if (showBookstore !== undefined) {
+    if (typeof showBookstore !== 'boolean') return reply.code(400).send({ message: 'Choose whether to show the bookstore.' });
+    patch.eduShowBookstore = showBookstore;
+  }
+  if (!Object.keys(patch).length) return reply.code(400).send({ message: 'No education settings supplied.' });
+  const config = await PricingConfig.findOneAndUpdate(
+    { key: 'primary' }, { $set: patch },
+    { upsert: true, new: true, runValidators: true }
+  );
+  return reply.send({ options: sections, hidden: config.eduHiddenSections, showBookstore: config.eduShowBookstore === true });
 };
