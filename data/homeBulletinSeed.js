@@ -95,8 +95,8 @@ export const EDU_DEFAULT_HOME_COMPONENTS = [
     items: [
       { label: "Mock Test", screen: "TestSeries", bg: "#FFF1F2", color: "#E11D48", icon: "Target" },
       { label: "Practice Qs", screen: "PracticeQuestions", bg: "#ECFDF5", color: "#059669", icon: "Zap" },
-      { label: "Paper Gen", screen: "PaperGenerator", bg: "#EEF2FF", color: "#4338CA", icon: "FileSpreadsheet", badge: "Teacher" },
-      { label: "Homework", screen: "HomeworkGenerator", bg: "#FEF3C7", color: "#B45309", icon: "ClipboardList", badge: "Teacher" },
+      { label: "Build", screen: "PaperGenerator", bg: "#6941C6", color: "#FFFFFF", icon: "Build" },
+      { label: "Homework", screen: "HomeworkGenerator", bg: "#FEF3C7", color: "#B45309", icon: "ClipboardList" },
       { label: "Mistakes", screen: "MistakeVault", bg: "#F0F9FF", color: "#0284C7", icon: "Brain" },
     ],
   },
