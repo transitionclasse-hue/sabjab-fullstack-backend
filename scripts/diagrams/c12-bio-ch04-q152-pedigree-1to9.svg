@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 320" width="540" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="540" height="320" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="540" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="540" height="18" fill="#0F1F44"/>
+  <text x="24" y="33" fill="#FFFFFF" font-size="16.5" font-weight="700">Pedigree Chart (Individuals 1–9)</text>
+  <text x="518" y="32" fill="#F5B700" font-size="12.5" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  
+    
+  <rect x="194" y="80" width="32" height="32" rx="3" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="210" y="101" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">1</text>
+   <line x1="226" y1="96" x2="294" y2="96" stroke="#0F1F44" stroke-width="2.2"/> 
+  <circle cx="310" cy="96" r="16" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="310" y="101" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">2</text>
+  
+    <line x1="260" y1="96" x2="260" y2="134" stroke="#0F1F44" stroke-width="2.2"/> <line x1="160" y1="134" x2="360" y2="134" stroke="#0F1F44" stroke-width="2.2"/>
+    <line x1="160" y1="134" x2="160" y2="158" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="144" y="158" width="32" height="32" rx="3" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="160" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">3</text>
+   <line x1="176" y1="174" x2="214" y2="174" stroke="#0F1F44" stroke-width="2.2"/> 
+  <circle cx="230" cy="174" r="16" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="230" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">4</text>
+  
+    <line x1="360" y1="134" x2="360" y2="158" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="344" y="158" width="32" height="32" rx="3" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="360" y="179" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">5</text>
+   <line x1="376" y1="174" x2="414" y2="174" stroke="#0F1F44" stroke-width="2.2"/> 
+  <circle cx="430" cy="174" r="16" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="430" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">6</text>
+  
+    <line x1="195" y1="174" x2="195" y2="216" stroke="#0F1F44" stroke-width="2.2"/> <line x1="160" y1="216" x2="230" y2="216" stroke="#0F1F44" stroke-width="2.2"/>
+    <line x1="160" y1="216" x2="160" y2="236" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="144" y="236" width="32" height="32" rx="3" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="160" y="257" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">7</text>
+  
+    <line x1="230" y1="216" x2="230" y2="236" stroke="#0F1F44" stroke-width="2.2"/> 
+  <circle cx="230" cy="252" r="16" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="230" y="257" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">8</text>
+  
+    <line x1="395" y1="174" x2="395" y2="236" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="379" y="236" width="32" height="32" rx="3" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="395" y="257" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">9</text>
+  
+  
+</svg>

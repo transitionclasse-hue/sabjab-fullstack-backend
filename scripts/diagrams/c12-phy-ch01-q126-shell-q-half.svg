@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="560" height="300" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="560" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="560" height="18" fill="#0F1F44"/>
+  <text x="22" y="33" fill="#FFFFFF" font-size="15" font-weight="700">Q126 · Spherical Shell (Q) &amp; Charges</text>
+  <text x="540" y="32" fill="#F5B700" font-size="12" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+  
+    <circle cx="176" cy="186" r="82" fill="#EFF6FF" stroke="#0F1F44" stroke-width="2.8"/>
+    <text x="116" y="108" fill="#0F1F44" font-size="15" font-weight="800">Q</text>
+    <circle cx="176" cy="186" r="5" fill="#DC2626"/>
+    <text x="164" y="176" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="end">C</text>
+    <text x="176" y="208" fill="#DC2626" font-size="14" font-weight="800" text-anchor="middle">Q/2</text>
+    <circle cx="444" cy="108" r="5.5" fill="#DC2626"/>
+    <text x="458" y="108" fill="#0F1F44" font-size="14" font-weight="800">A</text>
+    <text x="444" y="130" fill="#DC2626" font-size="14" font-weight="800" text-anchor="middle">+2Q</text>
+    <line x1="184" y1="184" x2="438" y2="110" stroke="#475569" stroke-width="1.8" stroke-dasharray="6,4" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <text x="314" y="138" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">x</text>
+  <text x="280" y="286" fill="#475569" font-size="11.5" text-anchor="middle">Force at C = 0 (shielded); Force at A = (1/4πε₀)(3Q²/x²)</text>
+</svg>

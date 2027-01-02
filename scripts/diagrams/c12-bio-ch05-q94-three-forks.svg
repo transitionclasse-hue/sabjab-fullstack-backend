@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="680" height="310" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="680" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="680" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Replicating Forks of DNA in E. coli — (i), (ii) and (iii)</text>
+  <text x="656" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+  <g>
+    <rect x="27" y="74" width="190" height="205" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="98" y="102" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="end">3'</text>
+    <text x="146" y="102" fill="#0F1F44" font-size="14" font-weight="800">5'</text>
+    <path d="M 106 98 L 106 158 L 62 230" fill="none" stroke="#0F1F44" stroke-width="3"/>
+    <path d="M 138 98 L 138 158 L 182 230" fill="none" stroke="#0F1F44" stroke-width="3"/>
+    <line x1="109" y1="112" x2="135" y2="112" stroke="#475569" stroke-width="1.6"/>
+    <line x1="109" y1="126" x2="135" y2="126" stroke="#475569" stroke-width="1.6"/>
+    <line x1="109" y1="140" x2="135" y2="140" stroke="#475569" stroke-width="1.6"/>
+    <line x1="109" y1="154" x2="135" y2="154" stroke="#475569" stroke-width="1.6"/>
+    <text x="56" y="244" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">5'</text>
+    <text x="188" y="244" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">3'</text>
+    <line x1="78" y1="222" x2="112" y2="168" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <line x1="132" y1="168" x2="166" y2="222" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <text x="122" y="268" fill="#0F1F44" font-size="14" font-weight="700" text-anchor="middle">(i)</text>
+  </g>
+  <g>
+    <rect x="245" y="74" width="190" height="205" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="316" y="102" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="end">5'</text>
+    <text x="364" y="102" fill="#0F1F44" font-size="14" font-weight="800">3'</text>
+    <path d="M 324 98 L 324 158 L 280 230" fill="none" stroke="#0F1F44" stroke-width="3"/>
+    <path d="M 356 98 L 356 158 L 400 230" fill="none" stroke="#0F1F44" stroke-width="3"/>
+    <line x1="327" y1="112" x2="353" y2="112" stroke="#475569" stroke-width="1.6"/>
+    <line x1="327" y1="126" x2="353" y2="126" stroke="#475569" stroke-width="1.6"/>
+    <line x1="327" y1="140" x2="353" y2="140" stroke="#475569" stroke-width="1.6"/>
+    <line x1="327" y1="154" x2="353" y2="154" stroke="#475569" stroke-width="1.6"/>
+    <text x="274" y="244" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">3'</text>
+    <text x="406" y="244" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">5'</text>
+    <line x1="296" y1="222" x2="330" y2="168" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <line x1="350" y1="168" x2="384" y2="222" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <text x="340" y="268" fill="#0F1F44" font-size="14" font-weight="700" text-anchor="middle">(ii)</text>
+  </g>
+  <g>
+    <rect x="463" y="74" width="190" height="205" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <text x="534" y="102" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="end">3'</text>
+    <text x="582" y="102" fill="#0F1F44" font-size="14" font-weight="800">5'</text>
+    <path d="M 542 98 L 542 158 L 498 230" fill="none" stroke="#0F1F44" stroke-width="3"/>
+    <path d="M 574 98 L 574 158 L 618 230" fill="none" stroke="#0F1F44" stroke-width="3"/>
+    <line x1="545" y1="112" x2="571" y2="112" stroke="#475569" stroke-width="1.6"/>
+    <line x1="545" y1="126" x2="571" y2="126" stroke="#475569" stroke-width="1.6"/>
+    <line x1="545" y1="140" x2="571" y2="140" stroke="#475569" stroke-width="1.6"/>
+    <line x1="545" y1="154" x2="571" y2="154" stroke="#475569" stroke-width="1.6"/>
+    <text x="492" y="244" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">5'</text>
+    <text x="624" y="244" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">3'</text>
+    <line x1="548" y1="168" x2="514" y2="222" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <line x1="568" y1="168" x2="602" y2="222" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <text x="558" y="268" fill="#0F1F44" font-size="14" font-weight="700" text-anchor="middle">(iii)</text>
+  </g>
+  
+</svg>

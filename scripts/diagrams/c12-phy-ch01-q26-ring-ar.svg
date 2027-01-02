@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 340" width="500" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="500" height="340" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="500" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="500" height="18" fill="#0F1F44"/>
+  <text x="22" y="33" fill="#FFFFFF" font-size="15" font-weight="700">Q26 · Uniformly Charged Two-Half Circular Ring</text>
+  <text x="480" y="32" fill="#F5B700" font-size="12" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+  
+    <circle cx="250" cy="186" r="96" fill="none" stroke="#0F1F44" stroke-width="2.6"/>
+    <!-- Vertical & Horizontal dashed diameters -->
+    <line x1="250" y1="90" x2="250" y2="282" stroke="#475569" stroke-width="2" stroke-dasharray="6,5"/>
+    <line x1="154" y1="186" x2="346" y2="186" stroke="#475569" stroke-width="2" stroke-dasharray="6,5"/>
+    <circle cx="250" cy="186" r="5" fill="#0F1F44"/>
+    <text x="262" y="178" fill="#0F1F44" font-size="14" font-weight="800">O</text>
+    <text x="250" y="76" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">A</text>
+    <text x="250" y="308" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">C</text>
+    <text x="132" y="191" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="end">B</text>
+    <text x="368" y="191" fill="#0F1F44" font-size="15" font-weight="800">D</text>
+    <!-- + signs on upper semicircle ABD -->
+    <text x="144.8" y="152.7" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text><text x="164.2" y="119.0" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text><text x="194.0" y="94.0" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text><text x="230.6" y="80.7" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text><text x="269.4" y="80.7" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text><text x="306.0" y="94.0" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text><text x="335.8" y="119.0" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text><text x="355.2" y="152.7" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">+</text>
+    <!-- - signs on lower semicircle BCD -->
+    <text x="355.2" y="229.3" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text><text x="335.8" y="263.0" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text><text x="306.0" y="288.0" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text><text x="269.4" y="301.3" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text><text x="230.6" y="301.3" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text><text x="194.0" y="288.0" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text><text x="164.2" y="263.0" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text><text x="144.8" y="229.3" fill="#2563EB" font-size="18" font-weight="800" text-anchor="middle">−</text>
+    <!-- Field vector along OC -->
+    <line x1="250" y1="194" x2="250" y2="256" stroke="#059669" stroke-width="3" marker-end="url(#arr)"/>
+    <text x="262" y="242" fill="#059669" font-size="14" font-weight="800" font-style="italic">E</text>
+  <text x="250" y="326" fill="#475569" font-size="11.5" text-anchor="middle">Upper half (+) and lower half (−) produce net field downward along OC; potential V₀ = 0</text>
+</svg>

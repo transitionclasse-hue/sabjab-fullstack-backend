@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 530" width="660" height="530" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="660" height="530" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="660" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="660" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Transcription Unit Diagrams — Choose the Correct One</text>
+  <text x="636" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+  <g>
+    <rect x="30" y="62" width="600" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <circle cx="58" cy="115" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="58" y="120" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">A</text>
+    <text x="142" y="84" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Terminator</text>
+    <text x="276" y="84" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">Structural gene</text>
+    <text x="434" y="84" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Promoter</text>
+    <rect x="114" y="90" width="54" height="68" rx="4" fill="#FEF3C7" stroke="#F5B700" stroke-width="1.6"/>
+    <rect x="408" y="90" width="54" height="68" rx="4" fill="#DCFCE7" stroke="#059669" stroke-width="1.6"/>
+    <line x1="104" y1="98" x2="474" y2="98" stroke="#0F1F44" stroke-width="2.2"/>
+    <line x1="104" y1="150" x2="474" y2="150" stroke="#0F1F44" stroke-width="2.2"/>
+    <text x="98" y="102" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">3'</text>
+    <text x="482" y="102" fill="#0F1F44" font-size="12" font-weight="700">5'</text>
+    <text x="98" y="154" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">5'</text>
+    <text x="482" y="154" fill="#0F1F44" font-size="12" font-weight="700">3'</text>
+    <text x="512" y="116" fill="#475569" font-size="10.5" font-weight="700">Template strand</text>
+    <text x="512" y="136" fill="#2563EB" font-size="10.5" font-weight="700">Coding strand</text>
+    <line x1="152" y1="98" x2="152" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="152" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="152" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="152" y1="140" x2="152" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="174" y1="98" x2="174" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="174" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="174" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="174" y1="140" x2="174" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="196" y1="98" x2="196" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="196" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="196" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="196" y1="140" x2="196" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="218" y1="98" x2="218" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="218" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="218" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="218" y1="140" x2="218" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="240" y1="98" x2="240" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="240" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="240" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="240" y1="140" x2="240" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="262" y1="98" x2="262" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="262" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="262" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="262" y1="140" x2="262" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="284" y1="98" x2="284" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="284" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="284" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="284" y1="140" x2="284" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="306" y1="98" x2="306" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="306" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="306" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="306" y1="140" x2="306" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="328" y1="98" x2="328" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="328" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="328" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="328" y1="140" x2="328" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="350" y1="98" x2="350" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="350" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="350" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="350" y1="140" x2="350" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="372" y1="98" x2="372" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="372" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="372" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="372" y1="140" x2="372" y2="150" stroke="#475569" stroke-width="1.2"/><line x1="394" y1="98" x2="394" y2="108" stroke="#475569" stroke-width="1.2"/>
+    <text x="394" y="121" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="394" y="136" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="394" y1="140" x2="394" y2="150" stroke="#475569" stroke-width="1.2"/>
+  </g>
+  <g>
+    <rect x="30" y="174" width="600" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <circle cx="58" cy="227" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="58" y="232" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">B</text>
+    <text x="142" y="196" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Promoter</text>
+    <text x="276" y="196" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">Structural gene</text>
+    <text x="434" y="196" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Terminator</text>
+    <rect x="114" y="202" width="54" height="68" rx="4" fill="#FEF3C7" stroke="#F5B700" stroke-width="1.6"/>
+    <rect x="408" y="202" width="54" height="68" rx="4" fill="#DCFCE7" stroke="#059669" stroke-width="1.6"/>
+    <line x1="104" y1="210" x2="474" y2="210" stroke="#0F1F44" stroke-width="2.2"/>
+    <line x1="104" y1="262" x2="474" y2="262" stroke="#0F1F44" stroke-width="2.2"/>
+    <text x="98" y="214" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">5'</text>
+    <text x="482" y="214" fill="#0F1F44" font-size="12" font-weight="700">3'</text>
+    <text x="98" y="266" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">3'</text>
+    <text x="482" y="266" fill="#0F1F44" font-size="12" font-weight="700">5'</text>
+    <text x="512" y="228" fill="#475569" font-size="10.5" font-weight="700">Template strand</text>
+    <text x="512" y="248" fill="#2563EB" font-size="10.5" font-weight="700">Coding strand</text>
+    <line x1="152" y1="210" x2="152" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="152" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="152" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="152" y1="252" x2="152" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="174" y1="210" x2="174" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="174" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="174" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="174" y1="252" x2="174" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="196" y1="210" x2="196" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="196" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="196" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="196" y1="252" x2="196" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="218" y1="210" x2="218" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="218" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="218" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="218" y1="252" x2="218" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="240" y1="210" x2="240" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="240" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="240" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="240" y1="252" x2="240" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="262" y1="210" x2="262" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="262" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="262" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="262" y1="252" x2="262" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="284" y1="210" x2="284" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="284" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="284" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="284" y1="252" x2="284" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="306" y1="210" x2="306" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="306" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="306" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="306" y1="252" x2="306" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="328" y1="210" x2="328" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="328" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="328" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="328" y1="252" x2="328" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="350" y1="210" x2="350" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="350" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="350" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="350" y1="252" x2="350" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="372" y1="210" x2="372" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="372" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="372" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="372" y1="252" x2="372" y2="262" stroke="#475569" stroke-width="1.2"/><line x1="394" y1="210" x2="394" y2="220" stroke="#475569" stroke-width="1.2"/>
+    <text x="394" y="233" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="394" y="248" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="394" y1="252" x2="394" y2="262" stroke="#475569" stroke-width="1.2"/>
+  </g>
+  <g>
+    <rect x="30" y="286" width="600" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <circle cx="58" cy="339" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="58" y="344" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">C</text>
+    <text x="142" y="308" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Promoter</text>
+    <text x="276" y="308" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">Structural gene</text>
+    <text x="434" y="308" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Terminator</text>
+    <rect x="114" y="314" width="54" height="68" rx="4" fill="#FEF3C7" stroke="#F5B700" stroke-width="1.6"/>
+    <rect x="408" y="314" width="54" height="68" rx="4" fill="#DCFCE7" stroke="#059669" stroke-width="1.6"/>
+    <line x1="104" y1="322" x2="474" y2="322" stroke="#0F1F44" stroke-width="2.2"/>
+    <line x1="104" y1="374" x2="474" y2="374" stroke="#0F1F44" stroke-width="2.2"/>
+    <text x="98" y="326" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">3'</text>
+    <text x="482" y="326" fill="#0F1F44" font-size="12" font-weight="700">5'</text>
+    <text x="98" y="378" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">5'</text>
+    <text x="482" y="378" fill="#0F1F44" font-size="12" font-weight="700">3'</text>
+    <text x="512" y="340" fill="#475569" font-size="10.5" font-weight="700">Template strand</text>
+    <text x="512" y="360" fill="#2563EB" font-size="10.5" font-weight="700">Coding strand</text>
+    <line x1="152" y1="322" x2="152" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="152" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="152" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="152" y1="364" x2="152" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="174" y1="322" x2="174" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="174" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="174" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="174" y1="364" x2="174" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="196" y1="322" x2="196" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="196" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="196" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="196" y1="364" x2="196" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="218" y1="322" x2="218" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="218" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="218" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="218" y1="364" x2="218" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="240" y1="322" x2="240" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="240" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="240" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="240" y1="364" x2="240" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="262" y1="322" x2="262" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="262" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="262" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="262" y1="364" x2="262" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="284" y1="322" x2="284" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="284" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="284" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="284" y1="364" x2="284" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="306" y1="322" x2="306" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="306" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="306" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="306" y1="364" x2="306" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="328" y1="322" x2="328" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="328" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="328" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="328" y1="364" x2="328" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="350" y1="322" x2="350" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="350" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="350" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="350" y1="364" x2="350" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="372" y1="322" x2="372" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="372" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="372" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="372" y1="364" x2="372" y2="374" stroke="#475569" stroke-width="1.2"/><line x1="394" y1="322" x2="394" y2="332" stroke="#475569" stroke-width="1.2"/>
+    <text x="394" y="345" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="394" y="360" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="394" y1="364" x2="394" y2="374" stroke="#475569" stroke-width="1.2"/>
+  </g>
+  <g>
+    <rect x="30" y="398" width="600" height="106" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <circle cx="58" cy="451" r="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="58" y="456" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">D</text>
+    <text x="142" y="420" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Promoter</text>
+    <text x="276" y="420" fill="#475569" font-size="11" font-weight="600" text-anchor="middle">Structural gene</text>
+    <text x="434" y="420" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">Terminator</text>
+    <rect x="114" y="426" width="54" height="68" rx="4" fill="#FEF3C7" stroke="#F5B700" stroke-width="1.6"/>
+    <rect x="408" y="426" width="54" height="68" rx="4" fill="#DCFCE7" stroke="#059669" stroke-width="1.6"/>
+    <line x1="104" y1="434" x2="474" y2="434" stroke="#0F1F44" stroke-width="2.2"/>
+    <line x1="104" y1="486" x2="474" y2="486" stroke="#0F1F44" stroke-width="2.2"/>
+    <text x="98" y="438" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">3'</text>
+    <text x="482" y="438" fill="#0F1F44" font-size="12" font-weight="700">5'</text>
+    <text x="98" y="490" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">5'</text>
+    <text x="482" y="490" fill="#0F1F44" font-size="12" font-weight="700">3'</text>
+    <text x="512" y="452" fill="#475569" font-size="10.5" font-weight="700">Coding strand</text>
+    <text x="512" y="472" fill="#2563EB" font-size="10.5" font-weight="700">Template strand</text>
+    <line x1="152" y1="434" x2="152" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="152" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="152" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="152" y1="476" x2="152" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="174" y1="434" x2="174" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="174" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="174" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="174" y1="476" x2="174" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="196" y1="434" x2="196" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="196" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="196" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="196" y1="476" x2="196" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="218" y1="434" x2="218" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="218" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="218" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="218" y1="476" x2="218" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="240" y1="434" x2="240" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="240" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="240" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="240" y1="476" x2="240" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="262" y1="434" x2="262" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="262" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="262" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="262" y1="476" x2="262" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="284" y1="434" x2="284" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="284" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="284" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="284" y1="476" x2="284" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="306" y1="434" x2="306" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="306" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <text x="306" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <line x1="306" y1="476" x2="306" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="328" y1="434" x2="328" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="328" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="328" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="328" y1="476" x2="328" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="350" y1="434" x2="350" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="350" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <text x="350" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <line x1="350" y1="476" x2="350" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="372" y1="434" x2="372" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="372" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">C</text>
+    <text x="372" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">G</text>
+    <line x1="372" y1="476" x2="372" y2="486" stroke="#475569" stroke-width="1.2"/><line x1="394" y1="434" x2="394" y2="444" stroke="#475569" stroke-width="1.2"/>
+    <text x="394" y="457" fill="#0F1F44" font-size="11.5" font-weight="700" text-anchor="middle">T</text>
+    <text x="394" y="472" fill="#2563EB" font-size="11.5" font-weight="700" text-anchor="middle">A</text>
+    <line x1="394" y1="476" x2="394" y2="486" stroke="#475569" stroke-width="1.2"/>
+  </g>
+  
+</svg>

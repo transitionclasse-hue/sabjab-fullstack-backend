@@ -379,14 +379,8 @@ export const updateEduFooterStyle = async (req, reply) => {
 
 export const getPricingConfig = async (req, reply) => {
   try {
-    const config = await PricingConfig.findOneAndUpdate(
-      { key: "primary" },
-      { $setOnInsert: DEFAULT_PRICING_CONFIG },
-      { upsert: true, new: true }
-    );
-
-    // Merge with defaults to ensure new fields exist for old records
-    const mergedConfig = { ...DEFAULT_PRICING_CONFIG, ...config.toObject() };
+    const config = await PricingConfig.findOne({ key: "primary" });
+    const mergedConfig = { ...DEFAULT_PRICING_CONFIG, ...(config || new PricingConfig(DEFAULT_PRICING_CONFIG)).toObject() };
 
     return reply.send(mergedConfig);
   } catch (error) {

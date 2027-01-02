@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { scheduleEducationNews } from './src/utils/educationNews.js';
 import Fastify from 'fastify';
 import fastifySocketIO from 'fastify-socket.io';
 import fastifyCookie from '@fastify/cookie';
@@ -183,6 +184,7 @@ const start = async () => {
 
     // ---------------- START SERVER ----------------
     await app.listen({ port: PORT, host: "0.0.0.0" });
+    scheduleEducationNews(app.log);
 
     console.log(`✅ SabJab Backend running on http://localhost:${PORT}`);
 

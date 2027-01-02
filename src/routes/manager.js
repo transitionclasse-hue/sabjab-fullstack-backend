@@ -1,3 +1,9 @@
+import { refreshEducationNews } from '../utils/educationNews.js';
+import { listPyqPaths, savePyqPath } from "../controllers/pyqCatalog.js";
+import { publishPhotoPyq } from "../controllers/pyqPhoto.js";
+import multipart from '@fastify/multipart';
+import { deletePdf, listPdfs, maxPdfBytes, scanPdf } from '../controllers/pyqPdf.js';
+import { importPyqs, scanPyqs, publishPdfPyqs } from "../controllers/pyqImport.js";
 import {
   assignDriverByManager,
   getSuggestedDriverEarning,
@@ -132,11 +138,15 @@ import {
   listManagerEduTopics,
   createManagerEduTopic,
   updateManagerEduTopic,
+  reorderManagerEduTopics,
   addManagerEduSubtopic,
+  renameManagerEduSubtopic,
+  reorderManagerEduSubtopics,
   removeManagerEduSubtopic,
   deleteManagerEduTopic,
   listManagerEduQuestions,
   updateManagerEduQuestionDiagram,
+  bulkMoveManagerEduQuestions,
 } from "../controllers/educationController.js";
 import {
   getManagerGigSchedules,
@@ -306,6 +316,7 @@ export const managerRoutes = async (fastify) => {
   fastify.patch("/manager/edu/home-components/:id/reorder", AUTH, reorderManagerEduHomeComponent);
   fastify.delete("/manager/edu/home-components/:id", AUTH, deleteManagerEduHomeComponent);
   fastify.get("/manager/edu/bulletins", AUTH, listManagerEduBulletins);
+  fastify.post("/manager/edu/bulletins/refresh", AUTH, async () => ({ feeds: await refreshEducationNews() }));
   fastify.post("/manager/edu/bulletins", AUTH, createManagerEduBulletin);
   fastify.put("/manager/edu/bulletins/:id", AUTH, updateManagerEduBulletin);
   fastify.delete("/manager/edu/bulletins/:id", AUTH, deleteManagerEduBulletin);
@@ -317,10 +328,28 @@ export const managerRoutes = async (fastify) => {
   fastify.put("/manager/edu/branding", AUTH, updateManagerEduBranding);
   fastify.get("/manager/edu/topics", AUTH, listManagerEduTopics);
   fastify.post("/manager/edu/topics", AUTH, createManagerEduTopic);
+  fastify.patch("/manager/edu/topics/reorder", AUTH, reorderManagerEduTopics);
   fastify.put("/manager/edu/topics/:id", AUTH, updateManagerEduTopic);
   fastify.post("/manager/edu/topics/:id/subtopics", AUTH, addManagerEduSubtopic);
+  fastify.put("/manager/edu/topics/:id/subtopics", AUTH, renameManagerEduSubtopic);
+  fastify.patch("/manager/edu/topics/:id/subtopics/reorder", AUTH, reorderManagerEduSubtopics);
   fastify.delete("/manager/edu/topics/:id/subtopics", AUTH, removeManagerEduSubtopic);
   fastify.delete("/manager/edu/topics/:id", AUTH, deleteManagerEduTopic);
   fastify.get("/manager/edu/questions", AUTH, listManagerEduQuestions);
+  fastify.patch("/manager/edu/questions/move", AUTH, bulkMoveManagerEduQuestions);
+  fastify.get("/manager/edu/pyq-catalog", AUTH, listPyqPaths);
+  fastify.post("/manager/edu/pyq-catalog", AUTH, savePyqPath);
+  fastify.post("/manager/edu/questions/import", { ...AUTH, bodyLimit: 4 * 1024 * 1024 }, importPyqs);
+  fastify.register(async papers => {
+    await papers.register(multipart, { limits: { files: 1, fields: 0, fileSize: maxPdfBytes } });
+    const path = "/manager/edu/pyq-pdfs";
+    papers.get(path, AUTH, listPdfs);
+    papers.post(path, AUTH, scanPdf);
+    papers.post(path + "/:id/scan", AUTH, scanPdf);
+    papers.delete(path + "/:id", AUTH, deletePdf);
+    papers.post(path + "/publish", { ...AUTH, bodyLimit: 4 * 1024 * 1024 }, publishPdfPyqs);
+  });
+  fastify.post("/manager/edu/questions/photo", { ...AUTH, bodyLimit: 13 * 1024 * 1024 }, publishPhotoPyq);
+  fastify.post("/manager/edu/questions/scan", { ...AUTH, bodyLimit: 13 * 1024 * 1024 }, scanPyqs);
   fastify.put("/manager/edu/questions/:id/diagram", AUTH, updateManagerEduQuestionDiagram);
 };

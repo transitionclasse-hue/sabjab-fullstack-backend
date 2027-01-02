@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="520" height="300" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="520" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="520" height="18" fill="#0F1F44"/>
+  <text x="22" y="33" fill="#FFFFFF" font-size="15" font-weight="700">Q51 · Field Lines: −Q Near Plate</text>
+  <text x="500" y="32" fill="#F5B700" font-size="12" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+  
+    <rect x="296" y="78" width="38" height="178" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2.4"/>
+    <text x="315" y="274" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="middle">Plate</text>
+    <!-- Induced charges -->
+    
+      <text x="288" y="101" fill="#DC2626" font-size="14" font-weight="800" text-anchor="end">+</text>
+      <text x="342" y="101" fill="#2563EB" font-size="15" font-weight="800">−</text>
+    
+      <text x="288" y="135" fill="#DC2626" font-size="14" font-weight="800" text-anchor="end">+</text>
+      <text x="342" y="135" fill="#2563EB" font-size="15" font-weight="800">−</text>
+    
+      <text x="288" y="171" fill="#DC2626" font-size="14" font-weight="800" text-anchor="end">+</text>
+      <text x="342" y="171" fill="#2563EB" font-size="15" font-weight="800">−</text>
+    
+      <text x="288" y="207" fill="#DC2626" font-size="14" font-weight="800" text-anchor="end">+</text>
+      <text x="342" y="207" fill="#2563EB" font-size="15" font-weight="800">−</text>
+    
+      <text x="288" y="241" fill="#DC2626" font-size="14" font-weight="800" text-anchor="end">+</text>
+      <text x="342" y="241" fill="#2563EB" font-size="15" font-weight="800">−</text>
+    
+    
+  <circle cx="146" cy="167" r="16" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="146" y="172" fill="#FFFFFF" font-size="12.5" font-weight="800" text-anchor="middle">−Q</text>
+    <!-- Field lines ending normally on plate & going to -Q -->
+    <line x1="296" y1="167" x2="165" y2="167" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <path d="M 296 130 Q 225 130 162 156" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <path d="M 296 204 Q 225 204 162 178" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <path d="M 296 96 Q 210 92 154 150" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <path d="M 296 238 Q 210 242 154 184" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <!-- Lines exiting far side straight -->
+    <line x1="438" y1="96" x2="336" y2="96" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/><line x1="438" y1="132" x2="336" y2="132" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/><line x1="438" y1="167" x2="336" y2="167" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/><line x1="438" y1="202" x2="336" y2="202" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/><line x1="438" y1="238" x2="336" y2="238" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <text x="260" y="286" fill="#475569" font-size="11.5" text-anchor="middle">Lines meet the conducting plate normally; zero field inside the plate</text>
+</svg>

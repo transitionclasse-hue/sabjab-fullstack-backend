@@ -73,6 +73,7 @@ const orderSchema = new mongoose.Schema({
     },
   ],
 
+  channel: { type: String, enum: ["education"] },
   orderType: {
     type: String,
     enum: ["quick", "choice", "tokri"],

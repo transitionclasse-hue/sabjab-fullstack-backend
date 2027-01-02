@@ -1,4 +1,6 @@
 import GlobalConfig from "../models/globalConfig.js";
+import { solutionLines } from "./solutionLines.js";
+import { formatMathHtml, MATH_HTML_CSS } from "./mathHtml.js";
 
 const CONFIG_KEY = "edu_pdf_branding";
 
@@ -176,7 +178,7 @@ const formatQuestionHtml = (rawText = "", escHtml) => {
   const arMatch = text.match(/^(?:([\s\S]*?)\s+)?Assertion\s*\(A\)\s*:\s*([\s\S]+?)\s*Reason\s*\(R\)\s*:\s*([\s\S]+)$/i);
   if (arMatch) {
     const intro = (arMatch[1] || "").trim();
-    return `${intro ? `<div class="qprompt">${escHtml(intro)}</div>` : ""}<div class="ar-stack"><div class="ar-box ar-a"><span>ASSERTION (A)</span>${escHtml(arMatch[2].trim())}</div><div class="ar-box ar-r"><span>REASON (R)</span>${escHtml(arMatch[3].trim())}</div></div>`;
+    return `${intro ? `<div class="qprompt">${formatMathHtml(intro, escHtml)}</div>` : ""}<div class="ar-stack"><div class="ar-box ar-a"><span>ASSERTION (A)</span>${formatMathHtml(arMatch[2].trim(), escHtml)}</div><div class="ar-box ar-r"><span>REASON (R)</span>${formatMathHtml(arMatch[3].trim(), escHtml)}</div></div>`;
   }
 
   const getHeaders = (prompt) => {
@@ -184,10 +186,10 @@ const formatQuestionHtml = (rawText = "", escHtml) => {
     return hm ? [hm[1].trim(), hm[2].trim()] : ["Column A", "Column B"];
   };
   const renderTbl = (prompt, leftH, rightH, rows) =>
-    `<div class="qprompt">${escHtml(prompt)}</div><table class="mtbl"><thead><tr><th>${escHtml(leftH)}</th><th>${escHtml(rightH)}</th></tr></thead><tbody>${rows
+    `<div class="qprompt">${formatMathHtml(prompt, escHtml)}</div><table class="mtbl"><thead><tr><th>${formatMathHtml(leftH, escHtml)}</th><th>${formatMathHtml(rightH, escHtml)}</th></tr></thead><tbody>${rows
       .map(
         (r) =>
-          `<tr><td>${r.lk ? `<strong class="mk-l">${escHtml(r.lk)}</strong> ` : ""}${escHtml(r.lt)}</td><td>${r.rk ? `<strong class="mk-r">${escHtml(r.rk)}</strong> ` : ""}${escHtml(r.rt)}</td></tr>`
+          `<tr><td>${r.lk ? `<strong class="mk-l">${escHtml(r.lk)}</strong> ` : ""}${formatMathHtml(r.lt, escHtml)}</td><td>${r.rk ? `<strong class="mk-r">${escHtml(r.rk)}</strong> ` : ""}${formatMathHtml(r.rt, escHtml)}</td></tr>`
       )
       .join("")}</tbody></table>`;
 
@@ -264,14 +266,14 @@ const formatQuestionHtml = (rawText = "", escHtml) => {
     if (idx > 10) {
       const items = splitMatchTokens(text.slice(idx), /(?:^|\s+)\(\s*(i{1,3}|iv|v|vi|[1-6])\s*\)\s+/i);
       if (items.length >= 3) {
-        return `<div class="qprompt">${escHtml(text.slice(0, idx).trim())}</div><div class="stmt-list">${items
-          .map((it) => `<div class="stmt-it"><b>(${escHtml(it.key)})</b> ${escHtml(it.text)}</div>`)
+        return `<div class="qprompt">${formatMathHtml(text.slice(0, idx).trim(), escHtml)}</div><div class="stmt-list">${items
+          .map((it) => `<div class="stmt-it"><b>(${escHtml(it.key)})</b> ${formatMathHtml(it.text, escHtml)}</div>`)
           .join("")}</div>`;
       }
     }
   }
 
-  return escHtml(text).replace(/\n/g, "<br/>");
+  return formatMathHtml(text, escHtml).replace(/\n/g, "<br/>");
 };
 
 const formatNcertPointer = (it = {}) => {
@@ -307,6 +309,7 @@ export const renderSabjabBookletHtml = ({
   fmtExamYear,
   escHtml,
 }) => {
+  const solutionHtml = value => solutionLines(value).map(line => formatMathHtml(line, escHtml)).join("<br/>");
   const b = normalizeEduBranding(branding);
   const primary = b.primaryColor;
   const accent = b.accentColor;
@@ -355,7 +358,7 @@ export const renderSabjabBookletHtml = ({
                     ? `<div class="opts">${it.options
                         .map(
                           (o, oi) =>
-                            `<div class="opt-item"><span class="opt-ltr">${String.fromCharCode(65 + oi)}</span><span>${escHtml(o)}</span></div>`
+                            `<div class="opt-item"><span class="opt-ltr">${String.fromCharCode(65 + oi)}</span><span>${formatMathHtml(o, escHtml)}</span></div>`
                         )
                         .join("")}</div>`
                     : mode === "questions"
@@ -426,7 +429,7 @@ export const renderSabjabBookletHtml = ({
         ${items
           .map((it, i) => {
             const styleMeta = getCardAccent(it);
-            const steps = (it.steps || []).map((s) => `<li>${escHtml(s)}</li>`).join("");
+            const steps = (it.steps || []).map((s) => `<li>${solutionHtml(s)}</li>`).join("");
             const crumb = [
               it.chapter,
               it.topic && it.topic !== it.chapter ? it.topic : "",
@@ -448,11 +451,12 @@ export const renderSabjabBookletHtml = ({
               </div>
               <div class="ans">
                 <span class="ans-tag">FINAL ANSWER</span>
-                <div class="ans-body">${escHtml(it.answer || "")}</div>
+                <div class="ans-body">${solutionHtml(it.answer)}</div>
               </div>
+              ${it.solutionImageUrl ? `<figure class="q-diagram"><img src="${escHtml(it.solutionImageUrl)}" alt="${escHtml(it.solutionImageAlt || "Solution explanation diagram")}" /></figure>` : ""}
               ${steps ? `<div class="steps-lbl">Board Marking Steps</div><ol>${steps}</ol>` : ""}
-              ${it.solutions?.shortcut ? `<div class="tip"><strong>Quick Trick:</strong> ${escHtml(it.solutions.shortcut)}</div>` : ""}
-              ${it.solutions?.hinglish ? `<div class="hing"><strong>Hinglish Recall:</strong> ${escHtml(it.solutions.hinglish)}</div>` : ""}
+              ${it.solutions?.shortcut ? `<div class="tip"><strong>Quick Trick:</strong> ${solutionHtml(it.solutions.shortcut)}</div>` : ""}
+              ${it.solutions?.hinglish ? `<div class="hing"><strong>Hinglish Recall:</strong> ${solutionHtml(it.solutions.hinglish)}</div>` : ""}
               ${refStr ? `<div class="ref">NCERT Pointer: ${escHtml(refStr)}</div>` : ""}
             </div>`;
           })
@@ -576,6 +580,7 @@ export const renderSabjabBookletHtml = ({
     .sheet { max-width: 100%; border-radius: 0; box-shadow: none; padding: 0; overflow: visible; }
     .wm { display: block; }
   }
+  ${MATH_HTML_CSS}
 </style></head>
 <body>
   <div class="bar">

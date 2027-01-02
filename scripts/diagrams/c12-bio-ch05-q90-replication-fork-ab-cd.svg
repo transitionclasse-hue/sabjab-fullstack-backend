@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="640" height="310" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="640" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="640" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Replicating Fork — Identify Polarity of Strands a–b &amp; c–d</text>
+  <text x="616" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+    <text x="292" y="96" fill="#0F1F44" font-size="18" font-weight="800" text-anchor="end">b</text>
+    <text x="348" y="96" fill="#0F1F44" font-size="18" font-weight="800">c</text>
+    <path d="M 304 90 L 304 176 L 210 264" fill="none" stroke="#0F1F44" stroke-width="3.5"/>
+    <path d="M 336 90 L 336 176 L 430 264" fill="none" stroke="#0F1F44" stroke-width="3.5"/>
+    <line x1="306" y1="110" x2="334" y2="110" stroke="#475569" stroke-width="1.8"/>
+    <line x1="306" y1="128" x2="334" y2="128" stroke="#475569" stroke-width="1.8"/>
+    <line x1="306" y1="146" x2="334" y2="146" stroke="#475569" stroke-width="1.8"/>
+    <line x1="306" y1="164" x2="334" y2="164" stroke="#475569" stroke-width="1.8"/>
+    <text x="196" y="274" fill="#0F1F44" font-size="18" font-weight="800" text-anchor="end">a</text>
+    <text x="444" y="274" fill="#0F1F44" font-size="18" font-weight="800">d</text>
+    <!-- Continuous strand on left template (3'->5') -->
+    <line x1="234" y1="262" x2="306" y2="194" stroke="#059669" stroke-width="3.5" marker-end="url(#arr)"/>
+    <text x="180" y="220" fill="#059669" font-size="12.5" font-weight="700" text-anchor="middle">Continuous</text>
+    <!-- Discontinuous strand on right template (5'->3') -->
+    <line x1="358" y1="214" x2="338" y2="194" stroke="#2563EB" stroke-width="3.5"/>
+    <line x1="386" y1="242" x2="366" y2="222" stroke="#2563EB" stroke-width="3.5"/>
+    <line x1="412" y1="268" x2="394" y2="250" stroke="#2563EB" stroke-width="3.5"/>
+    <text x="468" y="220" fill="#2563EB" font-size="12.5" font-weight="700" text-anchor="middle">Discontinuous</text>
+  
+</svg>

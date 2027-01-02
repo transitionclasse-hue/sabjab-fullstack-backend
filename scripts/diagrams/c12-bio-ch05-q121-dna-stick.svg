@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="700" height="300" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="700" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="700" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Single Strand of DNA (‘Stick’ Diagram) — Bonds (a) &amp; (b)</text>
+  <text x="676" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+    <!-- Vertical sugar sticks -->
+    <line x1="200" y1="120" x2="200" y2="232" stroke="#0F1F44" stroke-width="3.5"/>
+    <line x1="360" y1="120" x2="360" y2="232" stroke="#0F1F44" stroke-width="3.5"/>
+    <line x1="520" y1="120" x2="520" y2="232" stroke="#0F1F44" stroke-width="3.5"/>
+    <!-- Bases A, T, G -->
+    <rect x="180" y="76" width="40" height="38" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+    <text x="200" y="102" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">A</text>
+    <rect x="340" y="76" width="40" height="38" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+    <text x="360" y="102" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">T</text>
+    <rect x="500" y="76" width="40" height="38" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+    <text x="520" y="102" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">G</text>
+    <!-- Slanting bond (a): P to 5' -->
+    <line x1="122" y1="168" x2="200" y2="232" stroke="#DC2626" stroke-width="3"/>
+    <circle cx="110" cy="160" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.4"/>
+    <text x="110" y="167" fill="#0F1F44" font-size="18" font-weight="800" text-anchor="middle">P</text>
+    <text x="148" y="218" fill="#DC2626" font-size="15" font-weight="800">(a)</text>
+    <!-- Slanting bond (b): 3' to 5' -->
+    <line x1="200" y1="158" x2="360" y2="232" stroke="#2563EB" stroke-width="3"/>
+    <text x="276" y="220" fill="#2563EB" font-size="15" font-weight="800">(b)</text>
+    <line x1="360" y1="158" x2="520" y2="232" stroke="#2563EB" stroke-width="3"/>
+    <!-- Terminal 3'-OH -->
+    <line x1="520" y1="158" x2="594" y2="204" stroke="#0F1F44" stroke-width="2.6"/>
+    <circle cx="614" cy="212" r="22" fill="#DCFCE7" stroke="#059669" stroke-width="2.4"/>
+    <text x="614" y="218" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">OH</text>
+    <!-- Polarity marks -->
+    <text x="210" y="152" fill="#475569" font-size="14" font-weight="700">3'</text>
+    <text x="370" y="152" fill="#475569" font-size="14" font-weight="700">3'</text>
+    <text x="530" y="152" fill="#475569" font-size="14" font-weight="700">3'</text>
+    <text x="196" y="254" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">5'</text>
+    <text x="360" y="254" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">5'</text>
+    <text x="520" y="254" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">5'</text>
+    <text x="614" y="254" fill="#475569" font-size="14" font-weight="700" text-anchor="middle">3'</text>
+  
+</svg>

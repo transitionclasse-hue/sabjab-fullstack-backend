@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" width="480" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="480" height="310" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="480" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="480" height="18" fill="#0F1F44"/>
+  <text x="22" y="33" fill="#FFFFFF" font-size="15" font-weight="700">Q164 (OR) · Concentric Spheres S₁, S₂</text>
+  <text x="460" y="32" fill="#F5B700" font-size="12" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+  
+    <circle cx="240" cy="182" r="106" fill="#EFF6FF" fill-opacity="0.5" stroke="#2563EB" stroke-width="2.6"/>
+    <circle cx="240" cy="182" r="62" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.6"/>
+    <text x="240" y="186" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">2Q</text>
+    <text x="240" y="106" fill="#DC2626" font-size="16" font-weight="800" text-anchor="middle">4Q</text>
+    <text x="240" y="262" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">S₁</text>
+    <text x="362" y="186" fill="#2563EB" font-size="14" font-weight="800">S₂</text>
+  <text x="240" y="296" fill="#475569" font-size="11.5" text-anchor="middle">S₁ encloses 2Q; S₂ encloses 2Q + 4Q = 6Q → Φ₁ : Φ₂ = 1 : 3</text>
+</svg>

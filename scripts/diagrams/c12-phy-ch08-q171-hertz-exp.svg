@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 340" width="580" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="580" height="340" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="580" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="580" height="18" fill="#0F1F44"/>
+  <text x="22" y="33" fill="#FFFFFF" font-size="15" font-weight="700">Q171 — Hertz's Experimental Setup (1887)</text>
+  <text x="560" y="32" fill="#F5B700" font-size="12" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  
+  <!-- Transmitter plates P1, P2 -->
+  <rect x="78" y="80" width="96" height="16" rx="3" fill="#1E3A8A"/>
+  <text x="126" y="73" fill="#0F1F44" font-size="12" font-weight="800" text-anchor="middle">Metal Plate P₁</text>
+  <rect x="78" y="254" width="96" height="16" rx="3" fill="#1E3A8A"/>
+  <text x="126" y="287" fill="#0F1F44" font-size="12" font-weight="800" text-anchor="middle">Metal Plate P₂</text>
+
+  <!-- Connecting rods to spark spheres S1, S2 -->
+  <line x1="126" y1="96" x2="126" y2="152" stroke="#0F1F44" stroke-width="3.2"/>
+  <line x1="126" y1="254" x2="126" y2="198" stroke="#0F1F44" stroke-width="3.2"/>
+  <circle cx="126" cy="158" r="10" fill="#F5B700" stroke="#0F1F44" stroke-width="2"/>
+  <circle cx="126" cy="192" r="10" fill="#F5B700" stroke="#0F1F44" stroke-width="2"/>
+  <text x="148" y="161" fill="#0F1F44" font-size="11.5" font-weight="700">S₁</text>
+  <text x="148" y="196" fill="#0F1F44" font-size="11.5" font-weight="700">S₂</text>
+
+  <!-- Spark zigzag across gap -->
+  <polyline points="122,169 128,172 121,176 130,180 124,183" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+  <line x1="136" y1="176" x2="174" y2="176" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="178" y="180" fill="#DC2626" font-size="11" font-weight="800">Spark gap</text>
+
+  <!-- Induction coil on far left -->
+  <rect x="16" y="150" width="68" height="50" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="50" y="172" fill="#2563EB" font-size="10.5" font-weight="800" text-anchor="middle">Induction</text>
+  <text x="50" y="186" fill="#2563EB" font-size="10.5" font-weight="800" text-anchor="middle">Coil</text>
+  <path d="M 84 160 L 116 160" stroke="#2563EB" stroke-width="1.8"/>
+  <path d="M 84 190 L 116 190" stroke="#2563EB" stroke-width="1.8"/>
+
+  <!-- Radiated EM waves moving right -->
+  <path d="M 248 130 Q 272 175 248 220" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+  <path d="M 278 112 Q 312 175 278 238" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+  <path d="M 310 96 Q 354 175 310 254" fill="none" stroke="#0D9488" stroke-width="2.2"/>
+  <line x1="258" y1="175" x2="358" y2="175" stroke="#0D9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+  <text x="308" y="84" fill="#0D9488" font-size="12" font-weight="800" text-anchor="middle">Radiated EM Waves</text>
+
+  <!-- Receiver circular loop -->
+  <path d="M 412 162 A 54 54 0 1 1 412 188" fill="none" stroke="#0F1F44" stroke-width="3.6"/>
+  <circle cx="412" cy="162" r="7" fill="#F5B700" stroke="#0F1F44" stroke-width="1.8"/>
+  <circle cx="412" cy="188" r="7" fill="#F5B700" stroke="#0F1F44" stroke-width="1.8"/>
+  <polyline points="410,169 415,173 409,177 414,181" fill="none" stroke="#DC2626" stroke-width="2"/>
+  <text x="470" y="254" fill="#0F1F44" font-size="12" font-weight="800" text-anchor="middle">Receiver Loop</text>
+  <text x="470" y="270" fill="#475569" font-size="10.8" text-anchor="middle">(Detected spark in gap)</text>
+
+  <text x="126" y="308" fill="#475569" font-size="11.5" font-weight="700" text-anchor="middle">LC Oscillator: ν = 1 / (2π√LC)</text>
+  
+  <text x="290" y="326" fill="#475569" font-size="11.5" text-anchor="middle">Transmitter plates &amp; spheres form an LC spark-gap oscillator; oscillating charges radiate EM waves.</text>
+</svg>

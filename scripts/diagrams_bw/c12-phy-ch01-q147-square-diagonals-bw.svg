@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" width="480" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="480" height="310" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  
+  
+  
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+  </defs>
+  
+    <rect x="152" y="96" width="176" height="176" fill="#F9FAFB" fill-opacity="0.45" stroke="#111827" stroke-width="2" stroke-dasharray="6,5"/>
+    <line x1="152" y1="96" x2="328" y2="272" stroke="#111827" stroke-width="2.4"/>
+    <line x1="328" y1="96" x2="152" y2="272" stroke="#111827" stroke-width="2.4"/>
+    
+  <circle cx="152" cy="96" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+  <text x="152" y="101" fill="#111827" font-size="12.5" font-weight="800" text-anchor="middle">+q</text> <text x="126" y="100" fill="#111827" font-size="14" font-weight="800" text-anchor="end">A</text>
+    
+  <circle cx="328" cy="96" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+  <text x="328" y="101" fill="#111827" font-size="12.5" font-weight="800" text-anchor="middle">−q</text> <text x="354" y="100" fill="#111827" font-size="14" font-weight="800">B</text>
+    
+  <circle cx="328" cy="272" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+  <text x="328" y="277" fill="#111827" font-size="12.5" font-weight="800" text-anchor="middle">−q</text> <text x="354" y="276" fill="#111827" font-size="14" font-weight="800">C</text>
+    
+  <circle cx="152" cy="272" r="16" fill="#FFFFFF" stroke="#111827" stroke-width="2.2"/>
+  <text x="152" y="277" fill="#111827" font-size="12.5" font-weight="800" text-anchor="middle">+q</text> <text x="126" y="276" fill="#111827" font-size="14" font-weight="800" text-anchor="end">D</text>
+    <circle cx="240" cy="184" r="5" fill="#111827"/>
+    <text x="240" y="168" fill="#111827" font-size="14" font-weight="800" text-anchor="middle">O</text>
+    <text x="240" y="294" fill="#374151" font-size="12.5" font-weight="700" text-anchor="middle">Side = √2 m</text>
+    <text x="464" y="22" fill="#9CA3AF" font-size="10" font-weight="600" text-anchor="end">SabJab.com</text>
+</svg>

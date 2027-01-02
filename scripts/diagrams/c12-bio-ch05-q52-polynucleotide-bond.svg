@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" width="540" height="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="540" height="330" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="540" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="540" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Schematic DNA Polynucleotide Chain — Identify Dotted Bond</text>
+  <text x="516" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+    
+        <text x="148" y="104" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        <text x="214" y="104" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="164" y1="98" x2="198" y2="98" stroke="#0F1F44" stroke-width="2.2"/>
+        <line x1="232" y1="98" x2="308" y2="98" stroke="#DC2626" stroke-width="3" stroke-dasharray="7,6"/>
+        <text x="326" y="104" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="342" y1="98" x2="376" y2="98" stroke="#0F1F44" stroke-width="2.2"/>
+        <text x="392" y="104" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        <line x1="138" y1="106" x2="110" y2="125" stroke="#0F1F44" stroke-width="2.2"/>
+               <line x1="110" y1="125" x2="138" y2="144" stroke="#0F1F44" stroke-width="2.2"/>
+               <text x="96" y="131" fill="#0D9488" font-size="18" font-weight="800" text-anchor="middle">P</text>
+               <line x1="402" y1="106" x2="430" y2="125" stroke="#0F1F44" stroke-width="2.2"/>
+               <line x1="430" y1="125" x2="402" y2="144" stroke="#0F1F44" stroke-width="2.2"/>
+               <text x="444" y="131" fill="#0D9488" font-size="18" font-weight="800" text-anchor="middle">P</text>
+        <text x="148" y="158" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        <text x="214" y="158" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="164" y1="152" x2="198" y2="152" stroke="#0F1F44" stroke-width="2.2"/>
+        <line x1="232" y1="152" x2="308" y2="152" stroke="#DC2626" stroke-width="3" stroke-dasharray="7,6"/>
+        <text x="326" y="158" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="342" y1="152" x2="376" y2="152" stroke="#0F1F44" stroke-width="2.2"/>
+        <text x="392" y="158" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        <line x1="138" y1="160" x2="110" y2="179" stroke="#0F1F44" stroke-width="2.2"/>
+               <line x1="110" y1="179" x2="138" y2="198" stroke="#0F1F44" stroke-width="2.2"/>
+               <text x="96" y="185" fill="#0D9488" font-size="18" font-weight="800" text-anchor="middle">P</text>
+               <line x1="402" y1="160" x2="430" y2="179" stroke="#0F1F44" stroke-width="2.2"/>
+               <line x1="430" y1="179" x2="402" y2="198" stroke="#0F1F44" stroke-width="2.2"/>
+               <text x="444" y="185" fill="#0D9488" font-size="18" font-weight="800" text-anchor="middle">P</text>
+        <text x="148" y="212" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        <text x="214" y="212" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="164" y1="206" x2="198" y2="206" stroke="#0F1F44" stroke-width="2.2"/>
+        <line x1="232" y1="206" x2="308" y2="206" stroke="#DC2626" stroke-width="3" stroke-dasharray="7,6"/>
+        <text x="326" y="212" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="342" y1="206" x2="376" y2="206" stroke="#0F1F44" stroke-width="2.2"/>
+        <text x="392" y="212" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        <line x1="138" y1="214" x2="110" y2="233" stroke="#0F1F44" stroke-width="2.2"/>
+               <line x1="110" y1="233" x2="138" y2="252" stroke="#0F1F44" stroke-width="2.2"/>
+               <text x="96" y="239" fill="#0D9488" font-size="18" font-weight="800" text-anchor="middle">P</text>
+               <line x1="402" y1="214" x2="430" y2="233" stroke="#0F1F44" stroke-width="2.2"/>
+               <line x1="430" y1="233" x2="402" y2="252" stroke="#0F1F44" stroke-width="2.2"/>
+               <text x="444" y="239" fill="#0D9488" font-size="18" font-weight="800" text-anchor="middle">P</text>
+        <text x="148" y="266" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        <text x="214" y="266" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="164" y1="260" x2="198" y2="260" stroke="#0F1F44" stroke-width="2.2"/>
+        <line x1="232" y1="260" x2="308" y2="260" stroke="#DC2626" stroke-width="3" stroke-dasharray="7,6"/>
+        <text x="326" y="266" fill="#2563EB" font-size="20" font-weight="800" text-anchor="middle">B</text>
+        <line x1="342" y1="260" x2="376" y2="260" stroke="#0F1F44" stroke-width="2.2"/>
+        <text x="392" y="266" fill="#0F1F44" font-size="20" font-weight="800" text-anchor="middle">S</text>
+        
+  <text x="270" y="316" fill="#475569" font-size="12" text-anchor="middle">S = Sugar, P = Phosphate, B = Nitrogenous base (identify the dashed bond between complementary bases)</text>
+</svg>

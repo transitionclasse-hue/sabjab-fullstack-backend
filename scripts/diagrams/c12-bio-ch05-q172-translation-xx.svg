@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="760" height="320" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="760" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="760" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Schematic Representation of Translation — Polarity ‘X’ to ‘X’</text>
+  <text x="736" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+    <!-- Ribosome large subunit -->
+    <path d="M 236 180 C 236 96, 514 96, 514 180 Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.6"/>
+    <text x="320" y="160" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="middle">Large subunit</text>
+    <!-- Ribosome small subunit -->
+    <ellipse cx="375" cy="212" rx="134" ry="34" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.4"/>
+    <!-- mRNA ribbon -->
+    <rect x="92" y="182" width="576" height="32" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+    <circle cx="62" cy="198" r="18" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.5"/>
+    <text x="62" y="204" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">X</text>
+    <circle cx="698" cy="198" r="18" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.5"/>
+    <text x="698" y="204" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">X</text>
+    <!-- Codons on mRNA -->
+    <text x="150" y="204" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">AUG</text>
+    <text x="234" y="204" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">CUU</text>
+    <text x="320" y="204" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">GGA</text>
+    <text x="410" y="204" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">UAC</text>
+    <rect x="466" y="186" width="66" height="24" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="499" y="203" fill="#DC2626" font-size="15" font-weight="800" text-anchor="middle">UAA</text>
+    <text x="598" y="204" fill="#475569" font-size="16" font-weight="700" text-anchor="middle">• • •</text>
+    <!-- Growing polypeptide beads -->
+    <line x1="410" y1="182" x2="410" y2="146" stroke="#0F1F44" stroke-width="2.4"/>
+    
+        <circle cx="410" cy="146" r="16" fill="#DCFCE7" stroke="#059669" stroke-width="2.2"/>
+        <text x="410" y="151" fill="#0F1F44" font-size="11" font-weight="800" text-anchor="middle">Tyr</text>
+        <circle cx="446" cy="130" r="16" fill="#DCFCE7" stroke="#059669" stroke-width="2.2"/>
+        <text x="446" y="135" fill="#0F1F44" font-size="11" font-weight="800" text-anchor="middle">Gly</text>
+        <circle cx="476" cy="102" r="16" fill="#DCFCE7" stroke="#059669" stroke-width="2.2"/>
+        <text x="476" y="107" fill="#0F1F44" font-size="11" font-weight="800" text-anchor="middle">Leu</text>
+        <circle cx="446" cy="78" r="16" fill="#DCFCE7" stroke="#059669" stroke-width="2.2"/>
+        <text x="446" y="83" fill="#0F1F44" font-size="11" font-weight="800" text-anchor="middle">Met</text>
+  <text x="380" y="306" fill="#475569" font-size="12" text-anchor="middle">Ribosome positioned on mRNA segment during translation</text>
+</svg>

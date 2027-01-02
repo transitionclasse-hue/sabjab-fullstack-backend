@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" width="520" height="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="520" height="280" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  
+  
+  
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+  </defs>
+  
+    <path d="M 156 168 C 156 96 290 78 360 118 C 392 136 426 118 432 162 C 436 196 392 204 378 214 C 314 252 156 244 156 168 Z" fill="#F9FAFB" fill-opacity="0.6" stroke="#111827" stroke-width="2.4"/>
+    <text x="404" y="218" fill="#111827" font-size="16" font-weight="800">S</text>
+    <circle cx="222" cy="146" r="5" fill="#111827"/>
+    <text x="222" y="134" fill="#111827" font-size="15" font-weight="800" text-anchor="middle">+2q</text>
+    <circle cx="338" cy="192" r="5" fill="#111827"/>
+    <text x="322" y="198" fill="#111827" font-size="15" font-weight="800" text-anchor="end">−q</text>
+    <circle cx="108" cy="182" r="5" fill="#111827"/>
+    <text x="96" y="188" fill="#111827" font-size="15" font-weight="800" text-anchor="end">+3q</text>
+    <text x="504" y="22" fill="#9CA3AF" font-size="10" font-weight="600" text-anchor="end">SabJab.com</text>
+</svg>

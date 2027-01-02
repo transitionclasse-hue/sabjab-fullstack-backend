@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="600" height="320" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="600" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="600" height="18" fill="#0F1F44"/>
+  <text x="24" y="33" fill="#FFFFFF" font-size="16.5" font-weight="700">Family Pedigree Chart (Individuals A–H)</text>
+  <text x="578" y="32" fill="#F5B700" font-size="12.5" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  
+    
+  <rect x="204" y="78" width="32" height="32" rx="3" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="220" y="99" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">A</text>
+   <line x1="236" y1="94" x2="314" y2="94" stroke="#0F1F44" stroke-width="2.2"/> 
+  <circle cx="330" cy="94" r="16" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="330" y="99" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">B</text>
+  
+    <line x1="275" y1="94" x2="275" y2="134" stroke="#0F1F44" stroke-width="2.2"/> <line x1="110" y1="134" x2="430" y2="134" stroke="#0F1F44" stroke-width="2.2"/>
+    <line x1="110" y1="134" x2="110" y2="158" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="94" y="158" width="32" height="32" rx="3" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="110" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">C</text>
+  
+    <line x1="210" y1="134" x2="210" y2="158" stroke="#0F1F44" stroke-width="2.2"/> 
+  <circle cx="210" cy="174" r="16" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="210" y="179" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">D</text>
+  
+    <line x1="310" y1="134" x2="310" y2="158" stroke="#0F1F44" stroke-width="2.2"/> 
+  <circle cx="310" cy="174" r="16" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="310" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">E</text>
+   <line x1="326" y1="174" x2="374" y2="174" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="374" y="158" width="32" height="32" rx="3" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="390" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">G</text>
+  
+    <line x1="430" y1="134" x2="430" y2="158" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="414" y="158" width="32" height="32" rx="3" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="430" y="179" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">F</text>
+  
+    <line x1="350" y1="174" x2="350" y2="236" stroke="#0F1F44" stroke-width="2.2"/> 
+  <rect x="334" y="236" width="32" height="32" rx="3" fill="#0F1F44" stroke="#0F1F44" stroke-width="2.4"/>
+  <text x="350" y="257" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">H</text>
+  
+  <text x="300" y="306" fill="#475569" font-size="11.5" text-anchor="middle">Reference pedigree chart for Q70–Q73 (filled = affected, open = unaffected)</text>
+</svg>

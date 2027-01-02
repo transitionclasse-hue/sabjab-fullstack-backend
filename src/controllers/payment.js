@@ -1,3 +1,4 @@
+import { isSchoolCart } from '../utils/educationOrders.js';
 import Razorpay from "razorpay";
 import dotenv from "dotenv";
 import PricingConfig from "../models/pricingConfig.js";
@@ -141,6 +142,9 @@ export const createRazorpayOrder = async (req, reply) => {
       return reply.code(400).send({ message: "Invalid payment amount" });
     }
 
+    if (req.body.channel === "education" && !(await isSchoolCart(cartItems))) {
+        return reply.code(400).send({ message: "Only active school store products can be ordered here." });
+    }
     // Run stock validation check if cart items are provided
     if (cartItems) {
       try {

@@ -71,7 +71,7 @@ export const educationRoutes = async (fastify) => {
   fastify.get("/questions/by-slug/:slug", getQuestionBySlug);
   fastify.get("/questions/card/:slug", getQuestionCardSvg);
   fastify.post("/questions/sync-from-hostinger", syncQuestionsFromHostinger);
-  fastify.post("/questions/scan", scanQuestion);
+  fastify.post("/questions/scan", { bodyLimit: 13 * 1024 * 1024 }, scanQuestion);
   fastify.post("/questions/doubt-request", createDoubtRequest);
 
   // Phase 2: CBT Attempts & Mistake Vault (Spaced Repetition)

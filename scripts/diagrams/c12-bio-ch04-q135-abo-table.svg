@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="540" height="290" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="540" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="540" height="18" fill="#0F1F44"/>
+  <text x="24" y="33" fill="#FFFFFF" font-size="16.5" font-weight="700">ABO Blood Group — Genotype &amp; Phenotype</text>
+  <text x="518" y="32" fill="#F5B700" font-size="12.5" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  
+      <rect x="52" y="72" width="436" height="32" rx="6" fill="#0F1F44"/>
+      <text x="128" y="93" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Genotype</text>
+      <text x="270" y="93" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">RBC Surface Antigen</text>
+      <text x="412" y="93" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Phenotype</text>
+      <rect x="52" y="104" width="436" height="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="128" y="123" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">IᴬIᴬ</text>
+        <text x="270" y="123" fill="#2563EB" font-size="12.5" font-weight="700" text-anchor="middle">A</text>
+        <text x="412" y="123" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">A</text><rect x="52" y="132" width="436" height="28" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="128" y="151" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">Iᴬi</text>
+        <text x="270" y="151" fill="#2563EB" font-size="12.5" font-weight="700" text-anchor="middle">A</text>
+        <text x="412" y="151" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">A</text><rect x="52" y="160" width="436" height="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="128" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">IᴮIᴮ</text>
+        <text x="270" y="179" fill="#2563EB" font-size="12.5" font-weight="700" text-anchor="middle">B</text>
+        <text x="412" y="179" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">B</text><rect x="52" y="188" width="436" height="28" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="128" y="207" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">Iᴮi</text>
+        <text x="270" y="207" fill="#2563EB" font-size="12.5" font-weight="700" text-anchor="middle">B</text>
+        <text x="412" y="207" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">B</text><rect x="52" y="216" width="436" height="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="128" y="235" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">IᴬIᴮ</text>
+        <text x="270" y="235" fill="#2563EB" font-size="12.5" font-weight="700" text-anchor="middle">A &amp; B</text>
+        <text x="412" y="235" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">AB</text><rect x="52" y="244" width="436" height="28" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+        <text x="128" y="263" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">ii</text>
+        <text x="270" y="263" fill="#2563EB" font-size="12.5" font-weight="700" text-anchor="middle">None</text>
+        <text x="412" y="263" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">O</text>
+  
+</svg>

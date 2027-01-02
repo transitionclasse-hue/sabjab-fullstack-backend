@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 345" width="580" height="345" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="580" height="345" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="580" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="580" height="18" fill="#0F1F44"/>
+  <text x="22" y="33" fill="#FFFFFF" font-size="15" font-weight="700">Q168 — Ground, Sky &amp; Space Wave Propagation</text>
+  <text x="560" y="32" fill="#F5B700" font-size="12" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  
+  <!-- Ionosphere layer -->
+  <path d="M 40 124 Q 290 66 540 124" fill="none" stroke="#7C3AED" stroke-width="22" opacity="0.16"/>
+  <path d="M 40 124 Q 290 66 540 124" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="7,5"/>
+  <text x="290" y="76" fill="#7C3AED" font-size="12.5" font-weight="800" text-anchor="middle">Ionosphere (reflects 3–30 MHz Sky Waves)</text>
+
+  <!-- Curved Earth surface -->
+  <path d="M 28 292 Q 290 218 552 292" fill="#DCFCE7" stroke="#059669" stroke-width="3"/>
+  <text x="290" y="286" fill="#059669" font-size="12" font-weight="800" text-anchor="middle">Curved Surface of Earth</text>
+
+  <!-- Transmitting Tower (Tx) -->
+  <line x1="112" y1="268" x2="112" y2="205" stroke="#0F1F44" stroke-width="3.5"/>
+  <polygon points="103,205 121,205 112,193" fill="#DC2626"/>
+  <text x="112" y="286" fill="#0F1F44" font-size="12" font-weight="800" text-anchor="middle">Tx</text>
+
+  <!-- Receiver 1 (Ground & Space Wave) -->
+  <line x1="278" y1="252" x2="278" y2="195" stroke="#0F1F44" stroke-width="3.2"/>
+  <polygon points="270,195 286,195 278,184" fill="#2563EB"/>
+  <text x="278" y="268" fill="#0F1F44" font-size="11.5" font-weight="800" text-anchor="middle">Rx₁</text>
+
+  <!-- Receiver 2 (Sky Wave far beyond horizon) -->
+  <line x1="472" y1="270" x2="472" y2="215" stroke="#0F1F44" stroke-width="3.2"/>
+  <polygon points="464,215 480,215 472,204" fill="#0D9488"/>
+  <text x="472" y="288" fill="#0F1F44" font-size="11.5" font-weight="800" text-anchor="middle">Rx₂</text>
+
+  <!-- (i) Ground Wave hugging Earth -->
+  <path d="M 118 262 Q 198 238 272 246" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#arrEmerald)"/>
+  <text x="196" y="236" fill="#059669" font-size="11.2" font-weight="800" text-anchor="middle">(i) Ground wave</text>
+
+  <!-- (ii) Sky Wave bouncing off ionosphere -->
+  <path d="M 116 196 L 292 102 L 467 206" fill="none" stroke="#DC2626" stroke-width="2.6" marker-end="url(#arrRose)"/>
+  <text x="158" y="138" fill="#DC2626" font-size="11.5" font-weight="800" text-anchor="middle">(ii) Sky wave</text>
+  <text x="424" y="140" fill="#DC2626" font-size="11" font-weight="700" text-anchor="middle">Reflected wave</text>
+
+  <!-- (iii) Space Wave straight line-of-sight -->
+  <line x1="120" y1="201" x2="270" y2="191" stroke="#2563EB" stroke-width="2.6" marker-end="url(#arrBlue)"/>
+  <rect x="134" y="198" width="122" height="17" rx="5" fill="#F8FAFC" fill-opacity="0.92"/>
+  <text x="195" y="210" fill="#2563EB" font-size="10.8" font-weight="800" text-anchor="middle">(iii) Space wave (LOS)</text>
+  
+  <text x="290" y="331" fill="#475569" font-size="11.5" text-anchor="middle">Legacy syllabus schematic: ground wave (AM), sky wave (short-wave), space wave (TV/satellite).</text>
+</svg>

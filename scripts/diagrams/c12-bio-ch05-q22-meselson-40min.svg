@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="700" height="330" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="700" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="700" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Meselson &amp; Stahl — CsCl Gradient Bands After 40 Minutes</text>
+  <text x="676" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+  <g>
+    <text x="188" y="78" fill="#0F1F44" font-size="16" font-weight="800" text-anchor="middle">(A)</text>
+    <rect x="168" y="88" width="40" height="10" rx="3" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2"/>
+    <path d="M 150 98 L 226 98 L 226 253 Q 226 288 188 288 Q 150 288 150 253 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <line x1="152" y1="143" x2="224" y2="143" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="152" y1="193" x2="224" y2="193" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="152" y1="243" x2="224" y2="243" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <rect x="152" y="186" width="72" height="14" rx="3" fill="#7C3AED"/><rect x="152" y="236" width="72" height="14" rx="3" fill="#0F1F44"/>
+  </g>
+  <g>
+    <text x="318" y="78" fill="#0F1F44" font-size="16" font-weight="800" text-anchor="middle">(B)</text>
+    <rect x="298" y="88" width="40" height="10" rx="3" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2"/>
+    <path d="M 280 98 L 356 98 L 356 253 Q 356 288 318 288 Q 280 288 280 253 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <line x1="282" y1="143" x2="354" y2="143" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="282" y1="193" x2="354" y2="193" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="282" y1="243" x2="354" y2="243" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <rect x="282" y="136" width="72" height="14" rx="3" fill="#0EA5E9"/><rect x="282" y="186" width="72" height="14" rx="3" fill="#7C3AED"/>
+  </g>
+  <g>
+    <text x="448" y="78" fill="#0F1F44" font-size="16" font-weight="800" text-anchor="middle">(C)</text>
+    <rect x="428" y="88" width="40" height="10" rx="3" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2"/>
+    <path d="M 410 98 L 486 98 L 486 253 Q 486 288 448 288 Q 410 288 410 253 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <line x1="412" y1="143" x2="484" y2="143" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="412" y1="193" x2="484" y2="193" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="412" y1="243" x2="484" y2="243" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <rect x="412" y="136" width="72" height="14" rx="3" fill="#0EA5E9"/><rect x="412" y="236" width="72" height="14" rx="3" fill="#0F1F44"/>
+  </g>
+  <g>
+    <text x="578" y="78" fill="#0F1F44" font-size="16" font-weight="800" text-anchor="middle">(D)</text>
+    <rect x="558" y="88" width="40" height="10" rx="3" fill="#E2E8F0" stroke="#0F1F44" stroke-width="2"/>
+    <path d="M 540 98 L 616 98 L 616 253 Q 616 288 578 288 Q 540 288 540 253 Z" fill="#FFFFFF" stroke="#0F1F44" stroke-width="2.5"/>
+    <line x1="542" y1="143" x2="614" y2="143" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="542" y1="193" x2="614" y2="193" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="542" y1="243" x2="614" y2="243" stroke="#E2E8F0" stroke-dasharray="3,3" stroke-width="1"/>
+    <rect x="542" y="186" width="72" height="14" rx="3" fill="#7C3AED"/>
+  </g>
+      <text x="122" y="148" fill="#0EA5E9" font-size="12" font-weight="700" text-anchor="end">Light (¹⁴N)</text>
+      <text x="122" y="198" fill="#7C3AED" font-size="12" font-weight="700" text-anchor="end">Hybrid (¹⁴N/¹⁵N)</text>
+      <text x="122" y="248" fill="#0F1F44" font-size="12" font-weight="700" text-anchor="end">Heavy (¹⁵N)</text>
+  <text x="350" y="316" fill="#475569" font-size="12" text-anchor="middle">Tubes show density bands top (light) to bottom (heavy) after 2 generations in ¹⁴N medium</text>
+</svg>

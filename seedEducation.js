@@ -27,214 +27,7 @@ import { PYQ_SEED_PAPERS, PYQ_SEED_QUESTIONS } from "./data/pyqSeedPack.js";
  * Does NOT touch any grocery, order, driver, seller, or user collections.
  * Usage: node seedEducation.js
  */
-const COURSES = [
-  {
-    courseId: "jee-lakshya-2026",
-    title: "Lakshya IIT JEE 2026",
-    subtitle: "Complete Class 12 + JEE Main & Advanced Batch",
-    category: "jee",
-    categoryLabel: "IIT JEE",
-    pyqExam: "jee",
-    mode: "Live + Recorded",
-    language: "Hinglish",
-    instructor: "Er. Arvind Mehta (IIT Delhi) & Team",
-    rating: 4.9,
-    studentsLabel: "18,400+ Enrolled",
-    duration: "12 Months",
-    badge: "Bestseller",
-    price: 3999,
-    originalPrice: 9999,
-    discount: "60% OFF",
-    isFree: false,
-    enrollmentOpen: true,
-    features: [
-      "Daily Live Classes + HD Recorded Backups",
-      "Chapter-wise DPPs with Video Solutions",
-      "All India JEE Test Series (25+ Full Tests)",
-      "24x7 Doubt Solving & Mentorship",
-    ],
-    syllabus: [
-      "Physics: Electrostatics, Magnetism, Optics, Modern Physics",
-      "Chemistry: Physical, Organic & Inorganic Complete",
-      "Mathematics: Calculus, Vectors, 3D, Algebra",
-    ],
-    freeNotes: [
-      { id: "fn-jee-1", title: "Physics Electrostatics & Optics Short Notes", meta: "PDF • 42 Pages", chapter: "Electrostatics", url: "" },
-      { id: "fn-jee-2", title: "Organic Chemistry Named Reactions Handbook", meta: "PDF • 36 Pages", chapter: "Organic Chemistry", url: "" },
-      { id: "fn-jee-3", title: "Calculus & Vectors Formula Sheet", meta: "PDF • 28 Pages", chapter: "Calculus", url: "" },
-    ],
-  },
-  {
-    courseId: "neet-yakeen-2026",
-    title: "Yakeen NEET UG 2026",
-    subtitle: "Complete NCERT-Focused Medical Entrance Batch",
-    category: "neet",
-    categoryLabel: "NEET UG",
-    pyqExam: "neet",
-    mode: "Live + Recorded",
-    language: "Hinglish",
-    instructor: "Dr. Priya Nair & Senior Medical Faculty",
-    rating: 4.9,
-    studentsLabel: "24,100+ Enrolled",
-    duration: "12 Months",
-    badge: "Most Popular",
-    price: 3499,
-    originalPrice: 8999,
-    discount: "61% OFF",
-    isFree: false,
-    enrollmentOpen: true,
-    features: [
-      "Line-by-Line NCERT Biology Mastery",
-      "10,000+ NEET Pattern Practice Questions",
-      "Weekly OMR & CBT Mock Tests",
-      "Handwritten Short Notes & Mind Maps",
-    ],
-    syllabus: [
-      "Botany & Zoology: Complete Class 11 & 12 NCERT",
-      "Physics: Mechanics to Modern Physics",
-      "Chemistry: NCERT + High-Yield Numericals",
-    ],
-    freeNotes: [
-      { id: "fn-neet-1", title: "NCERT Biology Highlighted Mind Maps", meta: "PDF • 38 Chapters", chapter: "Cell Biology", url: "" },
-      { id: "fn-neet-2", title: "NEET Physics High-Yield Formula Notes", meta: "PDF • 30 Pages", chapter: "Electrostatics", url: "" },
-      { id: "fn-neet-3", title: "Inorganic Chemistry NCERT Tables Summary", meta: "PDF • 24 Pages", chapter: "Chemical Bonding", url: "" },
-    ],
-  },
-  {
-    courseId: "boards-class-12-pcm",
-    title: "Board Toppers Class 12 (PCM/PCB)",
-    subtitle: "CBSE / State Board 95%+ Score Guarantee Batch",
-    category: "boards",
-    categoryLabel: "Board Classes",
-    pyqExam: "class12",
-    mode: "Live + Recorded",
-    language: "English / Hinglish",
-    instructor: "Sabjab Senior Board Faculty",
-    rating: 4.8,
-    studentsLabel: "15,200+ Enrolled",
-    duration: "Academic Year",
-    badge: "Board Special",
-    price: 2499,
-    originalPrice: 5999,
-    discount: "58% OFF",
-    isFree: false,
-    enrollmentOpen: true,
-    features: [
-      "Complete NCERT + Exemplar Line-by-Line",
-      "10 Years Previous Year Questions (PYQs)",
-      "Subjective Answer Writing Workshops",
-      "Pre-Board Sample Papers with Evaluation",
-    ],
-    syllabus: [
-      "Physics, Chemistry, Mathematics / Biology",
-      "English Core & Practical Viva Prep",
-    ],
-    freeNotes: [
-      { id: "fn-b12-1", title: "Class 12 NCERT Solutions & Short Notes", meta: "PDF • 48 Chapters", chapter: "Current Electricity", url: "" },
-      { id: "fn-b12-2", title: "Physics Derivations Quick Revision Sheet", meta: "PDF • 22 Pages", chapter: "Electrostatics", url: "" },
-      { id: "fn-b12-3", title: "Board Marking Scheme & Topper Answer Tips", meta: "PDF • 18 Pages", chapter: "General", url: "" },
-    ],
-  },
-  {
-    courseId: "boards-class-10-udaan",
-    title: "Udaan Class 10 Board Batch",
-    subtitle: "Maths, Science, SST & English Complete Prep",
-    category: "boards",
-    categoryLabel: "Board Classes",
-    pyqExam: "class10",
-    mode: "Live + Recorded",
-    language: "Hinglish",
-    instructor: "Sabjab Foundation & Board Team",
-    rating: 4.9,
-    studentsLabel: "21,500+ Enrolled",
-    duration: "Academic Year",
-    badge: "Class 10",
-    price: 1999,
-    originalPrice: 4999,
-    discount: "60% OFF",
-    isFree: false,
-    enrollmentOpen: true,
-    features: [
-      "Full Syllabus Coverage Before November",
-      "CBSE Case-Study & Assertion-Reason Practice",
-      "Weekly Chapter Tests & Report Cards",
-      "Downloadable PDF Notes & Mind Maps",
-    ],
-    syllabus: [
-      "Mathematics (Standard & Basic)",
-      "Science (Physics, Chemistry, Biology)",
-      "Social Science & English",
-    ],
-    freeNotes: [
-      { id: "fn-b10-1", title: "Class 10 Science Chapter-wise Notes", meta: "PDF • 16 Chapters", chapter: "Light & Optics", url: "" },
-      { id: "fn-b10-2", title: "Class 10 Maths Theorem & Formula Bank", meta: "PDF • 20 Pages", chapter: "Quadratic Equations", url: "" },
-      { id: "fn-b10-3", title: "Case-Study & Assertion-Reason Practice Set", meta: "PDF • 120 Qs", chapter: "Arithmetic Progressions", url: "" },
-    ],
-  },
-  {
-    courseId: "jee-arjuna-11",
-    title: "Arjuna IIT JEE Class 11",
-    subtitle: "Strong Foundation for JEE Main & Advanced 2027",
-    category: "jee",
-    categoryLabel: "IIT JEE",
-    pyqExam: "jee",
-    mode: "Live + Recorded",
-    language: "Hinglish",
-    instructor: "IITian Core Faculty",
-    rating: 4.8,
-    studentsLabel: "11,800+ Enrolled",
-    duration: "12 Months",
-    badge: "Class 11",
-    price: 3499,
-    originalPrice: 8499,
-    discount: "59% OFF",
-    isFree: false,
-    enrollmentOpen: true,
-    features: [
-      "Zero-to-Advanced Concept Building",
-      "School + JEE Synchronized Schedule",
-      "Daily Practice Problems (DPPs)",
-      "Bi-weekly Cumulative Tests",
-    ],
-    syllabus: ["Class 11 Physics, Chemistry & Mathematics"],
-    freeNotes: [
-      { id: "fn-j11-1", title: "Class 11 Mechanics & Kinematics Notes", meta: "PDF • 34 Pages", chapter: "Kinematics", url: "" },
-      { id: "fn-j11-2", title: "Mole Concept & Thermodynamics Cheat Sheet", meta: "PDF • 20 Pages", chapter: "Thermodynamics", url: "" },
-      { id: "fn-j11-3", title: "Trigonometry & Coordinate Geometry Formulas", meta: "PDF • 22 Pages", chapter: "Coordinate Geometry", url: "" },
-    ],
-  },
-  {
-    courseId: "foundation-class-9",
-    title: "Foundation Class 9 + Olympiad",
-    subtitle: "School Excellence + NTSE/IOQM/NSO Prep",
-    category: "foundation",
-    categoryLabel: "Foundation",
-    pyqExam: "class10",
-    mode: "Live + Recorded",
-    language: "English / Hinglish",
-    instructor: "Sabjab Olympiad Mentors",
-    rating: 4.8,
-    studentsLabel: "8,900+ Enrolled",
-    duration: "12 Months",
-    badge: "Foundation",
-    price: 0,
-    originalPrice: 2999,
-    discount: "FREE PILOT",
-    isFree: true,
-    enrollmentOpen: true,
-    features: [
-      "Interactive Visual Learning",
-      "Olympiad Level Reasoning & Problem Solving",
-      "Complete NCERT + Reference Book Coverage",
-      "Monthly Parent-Teacher Progress Sync",
-    ],
-    syllabus: ["Class 9 Maths, Science, Mental Ability & Olympiad Prep"],
-    freeNotes: [
-      { id: "fn-f9-1", title: "Class 9 Science NCERT Visual Notes", meta: "PDF • 15 Chapters", chapter: "Laws of Motion", url: "" },
-      { id: "fn-f9-2", title: "Olympiad Logical Reasoning Starter Pack", meta: "PDF • 80 Qs", chapter: "Reasoning", url: "" },
-    ],
-  },
-];
+import { officialCourses as COURSES } from './data/officialCourses.js';
 
 const TEST_SERIES = [
   {
@@ -626,7 +419,7 @@ const run = async () => {
   await connectDB(process.env.MONGO_URI);
 
   for (const c of COURSES) {
-    await EduCourse.findOneAndUpdate({ courseId: c.courseId }, { $set: c }, { upsert: true });
+    await EduCourse.findOneAndUpdate({ courseId: c.courseId }, { $setOnInsert: c }, { upsert: true, timestamps: false });
   }
   for (const t of TEST_SERIES) {
     await EduTestSeries.findOneAndUpdate({ seriesId: t.seriesId }, { $set: t }, { upsert: true });
@@ -879,7 +672,8 @@ const run = async () => {
     await EduInstitute.findOneAndUpdate({ instituteId: inst.instituteId }, { $set: inst }, { upsert: true });
   }
   for (const bul of EDU_DEFAULT_BULLETINS) {
-    await EduBulletin.findOneAndUpdate({ bulletinId: bul.bulletinId }, { $set: bul }, { upsert: true });
+    if (bul.expiresAt <= new Date()) continue;
+    await EduBulletin.findOneAndUpdate({ bulletinId: bul.bulletinId }, { $setOnInsert: bul }, { upsert: true, timestamps: false });
   }
   for (const comp of EDU_DEFAULT_HOME_COMPONENTS) {
     await EduHomeComponent.findOneAndUpdate({ componentKey: comp.componentKey }, { $set: comp }, { upsert: true });

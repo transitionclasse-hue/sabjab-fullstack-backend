@@ -1,10 +1,15 @@
 import { courseIdentity, courseViews, enrolled, freeTrack, liveCourses } from '../utils/courseAccess.js';
+import { liveNews } from '../utils/educationNews.js';
+import { readQuestionImage } from '../utils/questionOcr.js';
+import { rankQuestions, searchTerms } from '../utils/questionMatch.js';
+import { normalizeBoards, matchesBoard, entranceOptions } from '../utils/boardSelection.js';
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import Razorpay from "razorpay";
 import {
   EduCourse,
   EduQuestion,
+  pyqExams,
   EduStudyMaterial,
   EduPaper,
   EduTestSeries,
@@ -95,6 +100,7 @@ const formatQuestionForClient = (doc) => {
     question: doc.question,
     options: doc.options || [],
     correctOptionIndex: doc.correctOptionIndex ?? 0,
+    practiceOnly: doc.practiceOnly === true,
     answer: doc.answer,
     keywords: doc.keywords || [],
     tags: doc.tags || [],
@@ -107,8 +113,13 @@ const formatQuestionForClient = (doc) => {
     ncertPara: doc.ncertPara || "",
     ncertLine: doc.ncertLine || "",
     ncertFig: doc.ncertFig || "",
+    topicParts: Array.isArray(doc.topicParts) ? doc.topicParts : [],
+    videoExplanationUrl: doc.videoExplanationUrl || "",
+    liveTeacherUrl: doc.liveTeacherUrl || "",
     imageUrl: doc.imageUrl || "",
     imageAlt: buildQuestionImageAlt({ ...doc, examLabel }),
+    solutionImageUrl: doc.solutionImageUrl || "",
+    solutionImageAlt: doc.solutionImageAlt || "",
     ocrText: doc.ocrText || "",
     seoTitle: buildQuestionSeoTitle({ ...doc, examLabel }),
     seoDescription: buildQuestionSeoDescription(doc),
@@ -119,21 +130,19 @@ const formatQuestionForClient = (doc) => {
     isPyq: Boolean(doc.isPyq),
     paperId: doc.paperId || "",
     similarCodes: doc.similarCodes || [],
+    askedYears: Array.isArray(doc.askedYears) && doc.askedYears.length ? doc.askedYears : (doc.year ? [String(doc.year)] : []),
+    repeatCount: Number(doc.repeatCount) || 1,
+    similarMeta: Array.isArray(doc.similarMeta) ? doc.similarMeta : [],
     updatedAt: doc.updatedAt || doc.createdAt || new Date(),
   };
   return base;
 };
 
 const fetchMatchingCandidates = async (filter, query, maxLimit = 300) => {
-  const cleaned = String(query || "").trim();
-  if (!cleaned) {
-    return EduQuestion.find(filter).sort({ updatedAt: -1 }).limit(maxLimit).lean();
-  }
-  const tokens = cleaned
-    .toLowerCase()
-    .split(/[^\w\d]+/)
-    .filter((t) => t.length > 2)
-    .slice(0, 8);
+  const terms = searchTerms(query);
+  if (!terms.length) return [];
+  const cleaned = terms.join(" ");
+  const tokens = [...terms].sort((a,b) => b.length - a.length).slice(0,8);
 
   let docs = [];
   try {
@@ -148,13 +157,16 @@ const fetchMatchingCandidates = async (filter, query, maxLimit = 300) => {
     // Text index may not be built yet on a fresh collection — fall through to regex
   }
 
-  if (docs.length < 15 && tokens.length > 0) {
+  if ((docs.length < 15 || /\n\s*\(?[a-d1-4][.)]/i.test(query)) && tokens.length > 0) {
     const rxList = tokens.map((t) => new RegExp(escapeRegex(t), "i"));
     const extra = await EduQuestion.find({
       ...filter,
       $or: [
         { question: { $in: rxList } },
         { ocrText: { $in: rxList } },
+        { options: { $in: rxList } },
+        { topic: { $in: rxList } },
+        { subtopic: { $in: rxList } },
         { keywords: { $in: rxList } },
         { chapter: { $in: rxList } },
       ],
@@ -167,47 +179,7 @@ const fetchMatchingCandidates = async (filter, query, maxLimit = 300) => {
     }
   }
 
-  if (docs.length === 0) {
-    docs = await EduQuestion.find(filter).sort({ updatedAt: -1 }).limit(maxLimit).lean();
-  }
   return docs;
-};
-
-const scoreQuestionsByQuery = (questions, query) => {
-  const cleaned = String(query || "").toLowerCase().trim();
-  if (!cleaned) return questions;
-  const tokens = cleaned.split(/\s+/).filter((t) => t.length > 1);
-  return questions
-    .map((q) => {
-      const hay = [
-        q.question,
-        q.ocrText,
-        q.answer,
-        q.subject,
-        q.chapter,
-        q.topic,
-        q.board,
-        q.examLabel,
-        ...(q.keywords || []),
-        ...(q.tags || []),
-      ]
-        .join(" ")
-        .toLowerCase();
-      let score = 0;
-      if (hay.includes(cleaned)) score += 12;
-      for (const token of tokens) {
-        if ((q.keywords || []).some((k) => k.toLowerCase().includes(token))) score += 4;
-        if ((q.tags || []).some((t) => t.toLowerCase().includes(token))) score += 3;
-        if (q.question.toLowerCase().includes(token)) score += 3;
-        if ((q.ocrText || "").toLowerCase().includes(token)) score += 3;
-        if ((q.chapter || "").toLowerCase().includes(token)) score += 2;
-        if (q.answer.toLowerCase().includes(token)) score += 1;
-      }
-      return { q, score };
-    })
-    .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .map((entry) => entry.q);
 };
 
 /* =====================================================
@@ -465,6 +437,21 @@ export const listTestSeries = async (req, reply) => {
    PHASE 1 — QUESTIONS, SEARCH, OCR SCAN & DOUBT FLYWHEEL
 ===================================================== */
 
+// Match the stored board labels before limiting, ranking or grouping questions.
+async function applyBoardFilter(filter, boards) {
+  const ids = normalizeBoards(boards);
+  if (!ids.length) return;
+  const exams = entranceOptions.filter(o => ids.includes(o.id)).flatMap(o => o.exams);
+  const choices = [];
+  if (exams.length) choices.push({ exam: { $in: exams } });
+  if (ids.some(id => !entranceOptions.some(o => o.id === id))) {
+    const labels = await EduQuestion.distinct("board", { status: "published" });
+    const hidden = labels.filter(board => !matchesBoard({ board }, ids));
+    choices.push({ exam: { $nin: entranceOptions.flatMap(o => o.exams) }, board: { $nin: hidden } });
+  }
+  filter.$and = [...(filter.$and || []), { $or: choices }];
+}
+
 export const listQuestions = async (req, reply) => {
   try {
     const {
@@ -481,6 +468,8 @@ export const listQuestions = async (req, reply) => {
       paperId,
       codes,
       limit = 50,
+      skip = 0,
+      page = 0,
     } = req.query || {};
 
     const filter = { status: "published" };
@@ -495,6 +484,9 @@ export const listQuestions = async (req, reply) => {
     if (chapter && chapter !== "all") {
       filter.chapter = new RegExp(escapeRegex(chapter), "i");
     }
+    if (req.query?.exactChapter === "1" && chapter && subject && exam) {
+      Object.assign(filter, { exam: String(exam), subject: String(subject), chapter: String(chapter) });
+    }
     if (topic && topic !== "all") {
       filter.topic = new RegExp(escapeRegex(topic), "i");
     }
@@ -505,7 +497,16 @@ export const listQuestions = async (req, reply) => {
     if (marks && marks !== "all") filter.marks = Number(marks);
     if (difficulty && difficulty !== "all") filter.difficulty = difficulty;
     if (type && type !== "all") filter.type = type;
-    if (pyqOnly === "true" || pyqOnly === "1") filter.isPyq = true;
+    if (pyqOnly === "true" || pyqOnly === "1") {
+      filter.isPyq = true;
+      if (!filter.exam) filter.exam = { $nin: ["class9", "class11"] };
+    } else if (req.query?.practiceOnly === "true" || req.query?.practiceOnly === "1") {
+      filter.$or = [
+        ...(filter.$or || []),
+        { exam: { $in: ["class9", "class11"] } },
+        { isPyq: { $ne: true } },
+      ];
+    }
     if (paperId) filter.paperId = paperId;
     if (codes) {
       const codeList = String(codes)
@@ -515,10 +516,22 @@ export const listQuestions = async (req, reply) => {
       if (codeList.length > 0) filter.questionCode = { $in: codeList };
     }
 
-    const cap = Math.min(Math.max(Number(limit) || 50, 1), 500);
-    const docs = await EduQuestion.find(filter).limit(cap).lean();
+    await applyBoardFilter(filter, req.query?.boards);
+    const cap = Math.min(Math.max(Number(limit) || 50, 1), 5000);
+    const pageNum = Math.max(Number(page) || 0, 0);
+    const offset = pageNum > 0 ? (pageNum - 1) * cap : Math.max(Number(skip) || 0, 0);
+    const [docs, total] = await Promise.all([
+      EduQuestion.find(filter)
+        .sort({ year: -1, marks: 1, questionCode: 1 })
+        .skip(offset)
+        .limit(cap)
+        .lean(),
+      EduQuestion.countDocuments(filter),
+    ]);
     return reply.send({
       success: true,
+      total,
+      hasMore: offset + docs.length < total,
       questions: docs.map(formatQuestionForClient),
     });
   } catch (error) {
@@ -545,7 +558,16 @@ const buildQuestionFilter = (q = {}) => {
   if (q.type && q.type !== "all") filter.type = q.type;
   if (q.difficulty && q.difficulty !== "all") filter.difficulty = q.difficulty;
   if (q.paperId) filter.paperId = q.paperId;
-  if (q.pyqOnly === "true" || q.pyqOnly === "1") filter.isPyq = true;
+  if (q.pyqOnly === "true" || q.pyqOnly === "1") {
+    filter.isPyq = true;
+    if (!filter.exam) filter.exam = { $nin: ["class9", "class11"] };
+  } else if (q.practiceOnly === "true" || q.practiceOnly === "1") {
+    filter.$or = [
+      ...(filter.$or || []),
+      { exam: { $in: ["class9", "class11"] } },
+      { isPyq: { $ne: true } },
+    ];
+  }
   if (q.q && String(q.q).trim()) {
     const rx = new RegExp(escapeRegex(String(q.q).trim()), "i");
     filter.$or = [
@@ -564,6 +586,21 @@ const buildQuestionFilter = (q = {}) => {
 export const getQuestionFacets = async (req, reply) => {
   try {
     const filter = buildQuestionFilter(req.query || {});
+    await applyBoardFilter(filter, req.query?.boards);
+    // Send one revision per published chapter without transferring question bodies.
+    if (req.query?.summary === "chapters") {
+      const byBoard = req.query.byBoard === "1";
+      const chapters = await EduQuestion.aggregate([
+        { $match: filter },
+        { $group: {
+          _id: { exam: "$exam", subject: "$subject", chapter: { $ifNull: ["$chapter", "General"] }, ...(byBoard && { board: "$board" }) },
+          count: { $sum: 1 },
+          updatedAt: { $max: "$updatedAt" },
+        } },
+        { $project: { _id: 0, exam: "$_id.exam", subject: "$_id.subject", chapter: "$_id.chapter", ...(byBoard && { board: "$_id.board" }), count: 1, updatedAt: 1 } },
+      ]);
+      return reply.send({ success: true, chapters, total: chapters.reduce((n, row) => n + row.count, 0) });
+    }
     const docs = await EduQuestion.find(filter)
       .select("exam examLabel subject chapter topic subtopic year marks type difficulty")
       .lean();
@@ -623,7 +660,8 @@ export const exportQuestions = async (req, reply) => {
     const rawMode = String(q.mode || "full").toLowerCase();
     const mode = rawMode === "key" ? "answerkey" : rawMode; // full | questions | answerkey
     const groupBy = String(q.group || "marks").toLowerCase(); // marks | year | topic | subtopic | chapter
-    const filter = buildQuestionFilter(q);
+    const filter = { ...buildQuestionFilter(q), practiceOnly: { $ne: true } };
+    await applyBoardFilter(filter, q.boards);
 
     const sortSpec =
       groupBy === "year"
@@ -636,7 +674,7 @@ export const exportQuestions = async (req, reply) => {
               ? { chapter: 1, topic: 1, marks: 1, year: -1, questionCode: 1 }
               : { marks: 1, year: -1, questionCode: 1 };
 
-    const docs = await EduQuestion.find(filter).sort(sortSpec).limit(500).lean();
+    const docs = await EduQuestion.find(filter).sort(sortSpec).limit(5000).lean();
     const items = docs.map(formatQuestionForClient);
 
     const labelParts = [
@@ -832,79 +870,39 @@ export const exportQuestions = async (req, reply) => {
   }
 };
 
-export const searchQuestions = async (req, reply) => {
-  try {
-    const { q = "", subject = "all", exam = "all" } = req.query || {};
-    const filter = { status: "published" };
-    if (subject && subject !== "all" && subject !== "All") {
-      filter.subject = new RegExp(`^${escapeRegex(subject)}$`, "i");
-    }
-    if (exam && exam !== "all") {
-      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
-      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
-      else filter.exam = exam;
-    }
-
-    const candidates = await fetchMatchingCandidates(filter, q, 300);
-    const ranked = scoreQuestionsByQuery(candidates, q).slice(0, 15);
-    return reply.send({
-      success: true,
-      extractedText: String(q || ""),
-      results: ranked.map(formatQuestionForClient),
-    });
-  } catch (error) {
-    return reply.code(500).send({ success: false, message: error.message });
+async function findSolutions(params, extractedText, reply) {
+  const { subject = 'all', exam = 'all', boards } = params;
+  if (typeof subject !== 'string' || typeof exam !== 'string' || typeof extractedText !== 'string'
+      || subject.length > 100 || exam.length > 40 || !extractedText.trim() || extractedText.length > 12000) {
+    return reply.code(400).send({ message: 'Enter one question of up to 12,000 characters.' });
   }
-};
+  const filter = { status: 'published', practiceOnly: { $ne: true } };
+  if (subject.toLowerCase() !== 'all') {
+    filter.subject = /^(maths|mathematics)$/i.test(subject) ? /^(maths|mathematics)$/i : new RegExp('^' + escapeRegex(subject) + '$', 'i');
+  }
+  if (exam !== 'all') filter.exam = exam === 'jee' ? { $in: ['jee','jee_main','jee_adv'] }
+    : exam === 'jee_main' ? { $in: ['jee','jee_main'] } : exam;
+  await applyBoardFilter(filter, boards);
+  const candidates = await fetchMatchingCandidates(filter, extractedText);
+  const results = rankQuestions(candidates, extractedText).map(q => ({
+    ...formatQuestionForClient(q), matchKind: q.matchKind,
+  }));
+  return reply.send({ success: true, extractedText, results });
+}
+
+export const searchQuestions = (req, reply) => findSolutions(req.query, req.query.q, reply);
 
 export const scanQuestion = async (req, reply) => {
-  try {
-    const { imageBase64 = "", questionText = "", subject = "all", exam = "all" } =
-      req.body || {};
-    let extractedText = String(questionText || "").trim();
-
-    if (imageBase64) {
-      try {
-        const cleanedB64 = String(imageBase64).replace(/^data:image\/\w+;base64,/, "");
-        const buffer = Buffer.from(cleanedB64, "base64");
-        if (buffer.length > 0) {
-          const { default: Tesseract } = await import("tesseract.js");
-          const {
-            data: { text },
-          } = await Tesseract.recognize(buffer, "eng");
-          const ocrText = String(text || "")
-            .replace(/\s+/g, " ")
-            .trim();
-          if (ocrText) {
-            extractedText = extractedText ? `${extractedText} ${ocrText}` : ocrText;
-          }
-        }
-      } catch (ocrErr) {
-        console.warn("Edu OCR fallback to typed query:", ocrErr.message);
-      }
+  const params = req.body || {};
+  let text = params.questionText;
+  if (params.imageBase64) {
+    try {
+      text = await readQuestionImage(params.imageBase64);
+    } catch (err) {
+      return reply.code(err.status || 500).send({ message: err.status ? err.message : 'Scan unavailable.' });
     }
-
-    const filter = { status: "published" };
-    if (subject && subject !== "all" && subject !== "All") {
-      filter.subject = new RegExp(`^${escapeRegex(subject)}$`, "i");
-    }
-    if (exam && exam !== "all") {
-      if (exam === "jee_main") filter.exam = { $in: ["jee_main", "jee"] };
-      else if (exam === "jee") filter.exam = { $in: ["jee", "jee_main", "jee_adv"] };
-      else filter.exam = exam;
-    }
-
-    const candidates = await fetchMatchingCandidates(filter, extractedText, 300);
-    const ranked = scoreQuestionsByQuery(candidates, extractedText).slice(0, 10);
-
-    return reply.send({
-      success: true,
-      extractedText,
-      results: ranked.map(formatQuestionForClient),
-    });
-  } catch (error) {
-    return reply.code(500).send({ success: false, message: error.message });
   }
+  return findSolutions(params, text, reply);
 };
 
 export const createDoubtRequest = async (req, reply) => {
@@ -973,6 +971,9 @@ export const submitTestAttempt = async (req, reply) => {
     const body = req.body || {};
     const owner = resolveOwner(req, body);
     const answers = Array.isArray(body.answers) ? body.answers : [];
+    if (answers.some(a => /^(?:photo-[0-9a-f]{24}|pdf-[0-9a-f]{20})$/.test(a.questionCode))) {
+      return reply.code(400).send({ message: "Ungraded questions cannot be submitted for scoring." });
+    }
     const correctCount = answers.filter((a) => a.isCorrect).length;
     const wrongCount = answers.filter((a) => !a.isCorrect && !a.isSkipped).length;
     const skippedCount = answers.filter((a) => a.isSkipped).length;
@@ -1170,6 +1171,9 @@ export const toggleMistakeBookmark = async (req, reply) => {
       ownerKey: owner.ownerKey,
       questionCode: body.questionCode,
     });
+    if (!existing && body.bookmarked === false) {
+      return reply.send({ success: true, mistake: null });
+    }
     if (!existing) {
       const created = await EduMistake.create({
         ownerKey: owner.ownerKey,
@@ -1185,7 +1189,7 @@ export const toggleMistakeBookmark = async (req, reply) => {
       });
       return reply.send({ success: true, mistake: created });
     }
-    existing.bookmarked = !existing.bookmarked;
+    existing.bookmarked = typeof body.bookmarked === "boolean" ? body.bookmarked : !existing.bookmarked;
     await existing.save();
     return reply.send({ success: true, mistake: existing });
   } catch (error) {
@@ -1204,6 +1208,7 @@ export const getPyqDna = async (req, reply) => {
     const match = { status: "published" };
     if (exam && exam !== "all") match.exam = exam;
 
+    await applyBoardFilter(match, req.query?.boards);
     const docs = await EduQuestion.find(match).lean();
     const map = {};
     for (const q of docs) {
@@ -1221,7 +1226,7 @@ export const getPyqDna = async (req, reply) => {
       }
       map[key].count += 1;
       if (q.isPyq) map[key].pyqCount += 1;
-      map[key].totalMarks += q.marks || 4;
+      map[key].totalMarks += q.marks ?? 4;
       if (q.year) map[key].years.add(String(q.year));
       map[key].questionCodes.push(q.questionCode);
     }
@@ -1258,6 +1263,7 @@ export const getDailySprint = async (req, reply) => {
       else filter.exam = exam;
     }
 
+    await applyBoardFilter(filter, req.query?.boards);
     const all = await EduQuestion.find(filter).lean();
     // Deterministic daily shuffle seeded by dateKey + exam
     const seedNum = Array.from(`${dateKey}:${exam}`).reduce(
@@ -1361,6 +1367,7 @@ export const generatePaper = async (req, reply) => {
     if (subject && subject !== "All" && subject !== "all") {
       filter.subject = new RegExp(`^${escapeRegex(subject)}$`, "i");
     }
+    filter.practiceOnly = { $ne: true };
     if (Array.isArray(chapters) && chapters.length > 0) {
       filter.chapter = { $in: chapters };
     }
@@ -1368,6 +1375,7 @@ export const generatePaper = async (req, reply) => {
       filter.difficulty = difficulty;
     }
 
+    await applyBoardFilter(filter, req.body?.boards);
     let docs = await EduQuestion.find(filter).lean();
     // Shuffle
     for (let i = docs.length - 1; i > 0; i -= 1) {
@@ -1438,6 +1446,7 @@ export const getSharedTest = async (req, reply) => {
       return reply.code(404).send({ success: false, message: "Shared test not found" });
     }
     const questions = await EduQuestion.find({
+      practiceOnly: { $ne: true },
       questionCode: { $in: sharedTest.questionCodes || [] },
     }).lean();
     return reply.send({
@@ -1837,9 +1846,34 @@ export const getQuestionBySlug = async (req, reply) => {
       return reply.code(404).send({ success: false, message: "Question not found" });
     }
 
+    let similarQuestions = [];
+    if (Array.isArray(doc.similarCodes) && doc.similarCodes.length > 0) {
+      const metaMap = new Map(
+        (doc.similarMeta || []).map((m) => [m.code, m])
+      );
+      const simDocs = await EduQuestion.find({
+        status: "published",
+        questionCode: { $in: doc.similarCodes },
+      }).lean();
+      const byCode = new Map(simDocs.map((d) => [d.questionCode, d]));
+      similarQuestions = doc.similarCodes
+        .map((code) => {
+          const sd = byCode.get(code);
+          if (!sd) return null;
+          const m = metaMap.get(code);
+          return {
+            ...formatQuestionForClient(sd),
+            matchKind: m?.kind || "similar",
+            matchScore: m?.score ?? 0,
+          };
+        })
+        .filter(Boolean);
+    }
+
     const relatedDocs = await EduQuestion.find({
       status: "published",
       _id: { $ne: doc._id },
+      ...(doc.similarCodes?.length ? { questionCode: { $nin: doc.similarCodes } } : {}),
       $or: [
         { chapter: doc.chapter, subject: doc.subject },
         { subject: doc.subject, exam: doc.exam },
@@ -1852,6 +1886,7 @@ export const getQuestionBySlug = async (req, reply) => {
     return reply.send({
       success: true,
       question: formatQuestionForClient(doc),
+      similarQuestions,
       relatedQuestions: relatedDocs.map(formatQuestionForClient),
     });
   } catch (error) {
@@ -2010,17 +2045,7 @@ export const syncQuestionsFromHostinger = async (req, reply) => {
       return reply.code(400).send({ success: false, message: "questions array is required" });
     }
 
-    const validExams = new Set([
-      "class9",
-      "class10",
-      "class11",
-      "class12",
-      "neet",
-      "jee_main",
-      "jee_adv",
-      "jee",
-      "foundation",
-    ]);
+    const validExams = new Set(Object.keys(pyqExams));
     const validTypes = new Set(["MCQ", "Subjective", "Numerical"]);
     let upserted = 0;
 
@@ -2044,7 +2069,10 @@ export const syncQuestionsFromHostinger = async (req, reply) => {
             topic: String(raw.topic || "").trim(),
             year: String(raw.year || ""),
             marks: Number(raw.marks) || 4,
-            difficulty: ["Easy", "Medium", "Hard"].includes(raw.difficulty) ? raw.difficulty : "Medium",
+            // Keep manager edits when the incoming question has no difficulty.
+            ...(["Easy", "Simple", "Medium", "Hard"].includes(raw.difficulty)
+              ? { difficulty: raw.difficulty === "Simple" ? "Easy" : raw.difficulty }
+              : {}),
             type: validTypes.has(raw.type) ? raw.type : "Subjective",
             question: String(raw.question).trim(),
             options: Array.isArray(raw.options) ? raw.options : [],
@@ -2346,7 +2374,7 @@ export const getRankingsSitemapXml = async (req, reply) => {
 export const listEduBulletins = async (req, reply) => {
   try {
     const { category, exam, breaking, platform, limit = 20 } = req.query || {};
-    const filter = { status: "published" };
+    const filter = liveNews();
     if (category && category !== "all") filter.category = category;
     if (exam && exam !== "all") filter.examTag = { $in: [exam, "all"] };
     if (breaking === "true" || breaking === "1") filter.isBreaking = true;
@@ -2372,15 +2400,14 @@ export const getEduHomeLayout = async (req, reply) => {
     const platform = req.query?.platform === "web" ? "web" : req.query?.platform === "app" ? "app" : "all";
     const platformFilter = platform === "all" ? {} : { targetPlatform: { $in: [platform, "all"] } };
 
-    const [components, bulletins, storeItems, courses] = await Promise.all([
+    const [components, bulletins, courses] = await Promise.all([
       EduHomeComponent.find({ isActive: true, ...platformFilter })
         .sort({ order: 1, createdAt: 1 })
         .lean(),
-      EduBulletin.find({ status: "published", ...platformFilter })
+      EduBulletin.find({ ...liveNews(), ...platformFilter })
         .sort({ isPinned: -1, priority: 1, createdAt: -1 })
         .limit(40)
         .lean(),
-      EduSchoolItem.find({ isActive: true }).sort({ createdAt: -1 }).limit(12).lean(),
       EduCourse.find({ isActive: true, $or: [{ status: "published" }, { status: { $exists: false } }] })
         .sort({ createdAt: -1 })
         .limit(8)
@@ -2389,6 +2416,8 @@ export const getEduHomeLayout = async (req, reply) => {
 
     const normBulletins = bulletins.map((b) => ({ ...b, id: b.bulletinId || String(b._id) }));
     const breakingBulletins = normBulletins.filter((b) => b.isBreaking);
+    const storeItems = components.some(comp => comp.type === 'SCHOOL_STORE_SCROLLER')
+      ? await EduSchoolItem.find({ isActive: true }).sort({ createdAt: -1 }).limit(12).lean() : [];
     const normStore = storeItems.map((i) => ({
       ...i,
       id: i.productRef ? String(i.productRef) : i.itemId,
@@ -2452,8 +2481,8 @@ export const getManagerEduOverview = async (req, reply) => {
       newLeadsCount,
       pendingCoursesCount,
     ] = await Promise.all([
-      EduBulletin.countDocuments({ status: "published" }),
-      EduBulletin.countDocuments({ status: "published", isBreaking: true }),
+      EduBulletin.countDocuments(liveNews()),
+      EduBulletin.countDocuments({ ...liveNews(), isBreaking: true }),
       EduHomeComponent.countDocuments({}),
       EduHomeComponent.countDocuments({ isActive: true }),
       EduQuestion.countDocuments({ status: "published" }),
@@ -2567,17 +2596,27 @@ export const deleteManagerEduHomeComponent = async (req, reply) => {
 
 export const listManagerEduBulletins = async (req, reply) => {
   try {
-    const bulletins = await EduBulletin.find({}).sort({ isPinned: -1, priority: 1, createdAt: -1 }).lean();
+    const bulletins = await EduBulletin.find({ archived: { $ne: true } }).sort({ isPinned: -1, priority: 1, createdAt: -1 }).lean();
     return reply.send({ success: true, bulletins });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
 };
 
+function validNotice(body) {
+  if (body.expiresAt && !Number.isFinite(Date.parse(body.expiresAt))) return false;
+  if (!body.officialUrl) return true;
+  try {
+    const link = new URL(body.officialUrl);
+    return link.protocol === 'https:' && !link.username && !link.password;
+  } catch { return false; }
+}
+
 export const createManagerEduBulletin = async (req, reply) => {
   try {
     const b = req.body || {};
-    if (!b.title) return reply.code(400).send({ success: false, message: "Bulletin title is required" });
+    if (!b.title?.trim()) return reply.code(400).send({ success: false, message: "Bulletin title is required" });
+    if (!validNotice(b)) return reply.code(400).send({ message: 'Check the expiry date and HTTPS link.' });
     const bulletinId = String(b.bulletinId || "").trim() || `bul-${Date.now()}`;
     const doc = await EduBulletin.create({
       ...b,
@@ -2593,7 +2632,8 @@ export const createManagerEduBulletin = async (req, reply) => {
 export const updateManagerEduBulletin = async (req, reply) => {
   try {
     const { id } = req.params;
-    const doc = await EduBulletin.findByIdAndUpdate(id, { $set: req.body || {} }, { new: true }).lean();
+    if (!validNotice(req.body || {})) return reply.code(400).send({ message: 'Check the expiry date and HTTPS link.' });
+    const doc = await EduBulletin.findByIdAndUpdate(id, { $set: req.body || {} }, { new: true, runValidators: true }).lean();
     if (!doc) return reply.code(404).send({ success: false, message: "Bulletin not found" });
     return reply.send({ success: true, bulletin: doc });
   } catch (error) {
@@ -2603,7 +2643,8 @@ export const updateManagerEduBulletin = async (req, reply) => {
 
 export const deleteManagerEduBulletin = async (req, reply) => {
   try {
-    await EduBulletin.findByIdAndDelete(req.params.id);
+    // Retain a tombstone for imported URLs so the next refresh respects deletion.
+    await EduBulletin.findByIdAndUpdate(req.params.id, { $set: { archived: true, status: 'draft' } });
     return reply.send({ success: true });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
@@ -2742,38 +2783,64 @@ export const listPublicEduTopics = async (req, reply) => {
   }
 };
 
+const enrichTopicsWithCounts = async (topics = []) => {
+  const qDocs = await EduQuestion.find({ status: "published" })
+    .select("exam subject chapter topic subtopic topicParts")
+    .lean();
+
+  const topicTotalMap = {};
+  const subCountsByTopic = {};
+  const bump = (exam, subject, chapter, topic, subtopic) => {
+    const tk = `${String(exam || "").toLowerCase()}::${String(subject || "").toLowerCase()}::${String(chapter || "").toLowerCase()}::${String(topic || "").toLowerCase()}`;
+    topicTotalMap[tk] = (topicTotalMap[tk] || 0) + 1;
+    const subName = String(subtopic || "").trim();
+    if (!subName) return;
+    if (!subCountsByTopic[tk]) subCountsByTopic[tk] = {};
+    subCountsByTopic[tk][subName] = (subCountsByTopic[tk][subName] || 0) + 1;
+  };
+
+  for (const d of qDocs) {
+    if (Array.isArray(d.topicParts) && d.topicParts.length > 0) {
+      for (const pt of d.topicParts) {
+        bump(d.exam, d.subject, d.chapter, pt.topic || d.topic, pt.subtopic || pt.topic || d.subtopic);
+      }
+    } else {
+      bump(d.exam, d.subject, d.chapter, d.topic, d.subtopic);
+    }
+  }
+
+  return topics.map((t) => {
+    const tk = `${String(t.exam).toLowerCase()}::${String(t.subject).toLowerCase()}::${String(t.chapter).toLowerCase()}::${String(t.title).toLowerCase()}`;
+    const rawSubCounts = subCountsByTopic[tk] || {};
+    const trackedLower = new Set((t.subtopics || []).map((s) => String(s || "").trim().toLowerCase()));
+    const subtopicCounts = {};
+    const unlistedSubtopics = [];
+    for (const st of t.subtopics || []) {
+      const exactKey = Object.keys(rawSubCounts).find((k) => k.toLowerCase() === String(st).toLowerCase());
+      subtopicCounts[st] = exactKey ? rawSubCounts[exactKey] : 0;
+    }
+    for (const [k, cnt] of Object.entries(rawSubCounts)) {
+      if (!trackedLower.has(k.toLowerCase()) && k.toLowerCase() !== String(t.title || "").toLowerCase()) {
+        unlistedSubtopics.push({ name: k, count: cnt });
+      }
+    }
+    unlistedSubtopics.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    return {
+      ...t,
+      questionsCount: topicTotalMap[tk] || 0,
+      subtopicCounts,
+      unlistedSubtopics,
+    };
+  });
+};
+
 export const listManagerEduTopics = async (req, reply) => {
   try {
     const filter = buildTopicFilter(req.query || {});
-    const [topics, counts] = await Promise.all([
-      EduTopic.find(filter).sort({ exam: 1, subject: 1, chapter: 1, order: 1, code: 1 }).lean(),
-      EduQuestion.aggregate([
-        { $match: { status: "published" } },
-        {
-          $group: {
-            _id: {
-              exam: "$exam",
-              subject: "$subject",
-              chapter: "$chapter",
-              topic: "$topic",
-            },
-            count: { $sum: 1 },
-          },
-        },
-      ]),
-    ]);
-    const countMap = {};
-    for (const c of counts) {
-      const k = `${String(c._id.exam || "").toLowerCase()}::${String(c._id.subject || "").toLowerCase()}::${String(c._id.chapter || "").toLowerCase()}::${String(c._id.topic || "").toLowerCase()}`;
-      countMap[k] = c.count;
-    }
-    const enriched = topics.map((t) => ({
-      ...t,
-      questionsCount:
-        countMap[
-          `${String(t.exam).toLowerCase()}::${String(t.subject).toLowerCase()}::${String(t.chapter).toLowerCase()}::${String(t.title).toLowerCase()}`
-        ] || 0,
-    }));
+    const topics = await EduTopic.find(filter)
+      .sort({ exam: 1, subject: 1, chapter: 1, order: 1, code: 1, title: 1 })
+      .lean();
+    const enriched = await enrichTopicsWithCounts(topics);
     return reply.send({ success: true, topics: enriched });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
@@ -2830,31 +2897,62 @@ export const updateManagerEduTopic = async (req, reply) => {
     if (!existing) return reply.code(404).send({ success: false, message: "Topic not found." });
 
     const oldTitle = existing.title;
+    const oldChapter = existing.chapter;
+    if (b.chapter !== undefined && String(b.chapter).trim()) existing.chapter = String(b.chapter).trim();
     if (b.title !== undefined) existing.title = String(b.title).trim() || existing.title;
     if (b.code !== undefined) existing.code = String(b.code).trim();
     if (b.order !== undefined && Number.isFinite(Number(b.order))) existing.order = Number(b.order);
     if (b.source === "ncert" || b.source === "manager") existing.source = b.source;
     if (typeof b.isActive === "boolean") existing.isActive = b.isActive;
     if (Array.isArray(b.subtopics)) {
-      existing.subtopics = Array.from(
-        new Set(b.subtopics.map((s) => String(s || "").trim()).filter(Boolean))
-      );
+      const seen = new Set();
+      existing.subtopics = b.subtopics
+        .map((s) => String(s || "").trim())
+        .filter((s) => {
+          if (!s) return false;
+          const k = s.toLowerCase();
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
     }
     await existing.save();
 
-    if (b.renameInQuestions && oldTitle !== existing.title) {
+    if (b.renameInQuestions && (oldTitle !== existing.title || oldChapter !== existing.chapter)) {
       await EduQuestion.updateMany(
         {
           exam: existing.exam,
           subject: new RegExp(`^${escapeRegex(existing.subject)}$`, "i"),
-          chapter: new RegExp(`^${escapeRegex(existing.chapter)}$`, "i"),
+          chapter: new RegExp(`^${escapeRegex(oldChapter)}$`, "i"),
           topic: oldTitle,
         },
-        { $set: { topic: existing.title } }
+        { $set: { topic: existing.title, chapter: existing.chapter } }
       );
     }
 
-    return reply.send({ success: true, topic: existing });
+    const [enriched] = await enrichTopicsWithCounts([existing.toObject()]);
+    return reply.send({ success: true, topic: enriched });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const reorderManagerEduTopics = async (req, reply) => {
+  try {
+    const orderedIds = Array.isArray(req.body?.orderedIds)
+      ? req.body.orderedIds.map((id) => String(id || "").trim()).filter((id) => /^[0-9a-fA-F]{24}$/.test(id))
+      : [];
+    if (!orderedIds.length) {
+      return reply.code(400).send({ success: false, message: "orderedIds array is required." });
+    }
+    const ops = orderedIds.map((id, idx) => ({
+      updateOne: {
+        filter: { _id: id },
+        update: { $set: { order: idx + 1 } },
+      },
+    }));
+    await EduTopic.bulkWrite(ops);
+    return reply.send({ success: true, count: ops.length });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
@@ -2864,14 +2962,114 @@ export const addManagerEduSubtopic = async (req, reply) => {
   try {
     const { id } = req.params;
     const name = String(req.body?.name || req.body?.subtopic || "").trim();
+    const beforeSubtopic = String(req.body?.beforeSubtopic || "").trim();
     if (!name) return reply.code(400).send({ success: false, message: "Subtopic name is required." });
+
+    const doc = await EduTopic.findById(id);
+    if (!doc) return reply.code(404).send({ success: false, message: "Topic not found." });
+
+    const list = (doc.subtopics || []).map((s) => String(s || "").trim()).filter(Boolean);
+    const existingIdx = list.findIndex((s) => s.toLowerCase() === name.toLowerCase());
+    if (existingIdx > -1) {
+      if (beforeSubtopic && beforeSubtopic.toLowerCase() !== name.toLowerCase()) {
+        const [item] = list.splice(existingIdx, 1);
+        const targetIdx = list.findIndex((s) => s.toLowerCase() === beforeSubtopic.toLowerCase());
+        if (targetIdx > -1) list.splice(targetIdx, 0, item);
+        else list.push(item);
+      }
+    } else if (beforeSubtopic) {
+      const targetIdx = list.findIndex((s) => s.toLowerCase() === beforeSubtopic.toLowerCase());
+      if (targetIdx > -1) list.splice(targetIdx, 0, name);
+      else list.push(name);
+    } else {
+      list.push(name);
+    }
+
+    doc.subtopics = list;
+    await doc.save();
+    const [enriched] = await enrichTopicsWithCounts([doc.toObject()]);
+    return reply.send({ success: true, topic: enriched });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const renameManagerEduSubtopic = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const oldName = String(req.body?.oldName || "").trim();
+    const newName = String(req.body?.newName || "").trim();
+    const renameInQuestions = req.body?.renameInQuestions !== false;
+    if (!oldName || !newName) {
+      return reply.code(400).send({ success: false, message: "oldName and newName are required." });
+    }
+    const doc = await EduTopic.findById(id);
+    if (!doc) return reply.code(404).send({ success: false, message: "Topic not found." });
+
+    const seen = new Set();
+    const updatedList = [];
+    let replaced = false;
+    for (const raw of doc.subtopics || []) {
+      const s = String(raw || "").trim();
+      if (!s) continue;
+      const mapped = s.toLowerCase() === oldName.toLowerCase() ? ((replaced = true), newName) : s;
+      const k = mapped.toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        updatedList.push(mapped);
+      }
+    }
+    if (!replaced && !seen.has(newName.toLowerCase())) updatedList.push(newName);
+    doc.subtopics = updatedList;
+    await doc.save();
+
+    let updatedQuestions = 0;
+    if (renameInQuestions && oldName !== newName) {
+      const res = await EduQuestion.updateMany(
+        {
+          exam: doc.exam,
+          subject: new RegExp(`^${escapeRegex(doc.subject)}$`, "i"),
+          chapter: new RegExp(`^${escapeRegex(doc.chapter)}$`, "i"),
+          topic: doc.title,
+          subtopic: new RegExp(`^${escapeRegex(oldName)}$`, "i"),
+        },
+        { $set: { subtopic: newName } }
+      );
+      updatedQuestions = res.modifiedCount || 0;
+    }
+
+    const [enriched] = await enrichTopicsWithCounts([doc.toObject()]);
+    return reply.send({ success: true, topic: enriched, updatedQuestions });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const reorderManagerEduSubtopics = async (req, reply) => {
+  try {
+    const { id } = req.params;
+    const rawList = Array.isArray(req.body?.subtopics) ? req.body.subtopics : null;
+    if (!rawList) {
+      return reply.code(400).send({ success: false, message: "subtopics array is required." });
+    }
+    const seen = new Set();
+    const cleaned = rawList
+      .map((s) => String(s || "").trim())
+      .filter((s) => {
+        if (!s) return false;
+        const k = s.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
     const doc = await EduTopic.findByIdAndUpdate(
       id,
-      { $addToSet: { subtopics: name } },
+      { $set: { subtopics: cleaned } },
       { new: true }
     ).lean();
     if (!doc) return reply.code(404).send({ success: false, message: "Topic not found." });
-    return reply.send({ success: true, topic: doc });
+    const [enriched] = await enrichTopicsWithCounts([doc]);
+    return reply.send({ success: true, topic: enriched });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
@@ -2888,7 +3086,8 @@ export const removeManagerEduSubtopic = async (req, reply) => {
       { new: true }
     ).lean();
     if (!doc) return reply.code(404).send({ success: false, message: "Topic not found." });
-    return reply.send({ success: true, topic: doc });
+    const [enriched] = await enrichTopicsWithCounts([doc]);
+    return reply.send({ success: true, topic: enriched });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });
   }
@@ -2925,6 +3124,12 @@ export const listManagerEduQuestions = async (req, reply) => {
     if (q.chapter && q.chapter !== "all") {
       filter.chapter = new RegExp(`^${escapeRegex(String(q.chapter).trim())}$`, "i");
     }
+    if (q.topic && q.topic !== "all") {
+      filter.topic = new RegExp(`^${escapeRegex(String(q.topic).trim())}$`, "i");
+    }
+    if (q.subtopic && q.subtopic !== "all") {
+      filter.subtopic = new RegExp(`^${escapeRegex(String(q.subtopic).trim())}$`, "i");
+    }
     if (q.status && q.status !== "all") {
       filter.status = String(q.status).trim();
     } else {
@@ -2959,12 +3164,12 @@ export const listManagerEduQuestions = async (req, reply) => {
       if (filter.$and) filter.$and.push({ $or: searchOr });
       else filter.$and = [{ $or: searchOr }];
     }
-    const limit = Math.min(200, Math.max(1, Number(q.limit) || 100));
+    const limit = Math.min(300, Math.max(1, Number(q.limit) || 120));
     const questions = await EduQuestion.find(filter)
       .sort({ imageUrl: -1, updatedAt: -1, questionCode: 1 })
       .limit(limit)
       .select(
-        "questionCode exam examLabel board subject chapter topic subtopic year marks type question imageUrl imageAlt ncertFig status"
+        "questionCode exam examLabel board subject chapter topic subtopic year marks type difficulty practiceOnly question videoExplanationUrl liveTeacherUrl imageUrl imageAlt ncertFig status"
       )
       .lean();
     return reply.send({ success: true, questions });
@@ -2973,12 +3178,89 @@ export const listManagerEduQuestions = async (req, reply) => {
   }
 };
 
+const ensureTaxonomyEntry = async ({ exam, subject, chapter, topic, subtopic, beforeSubtopic }) => {
+  if (!exam || !subject || !chapter || !topic) return;
+  let tpDoc = await EduTopic.findOne({
+    exam: String(exam).trim().toLowerCase(),
+    subject: new RegExp(`^${escapeRegex(String(subject).trim())}$`, "i"),
+    chapter: new RegExp(`^${escapeRegex(String(chapter).trim())}$`, "i"),
+    title: new RegExp(`^${escapeRegex(String(topic).trim())}$`, "i"),
+  });
+  if (!tpDoc) {
+    const count = await EduTopic.countDocuments({
+      exam: String(exam).trim().toLowerCase(),
+      subject: new RegExp(`^${escapeRegex(String(subject).trim())}$`, "i"),
+      chapter: new RegExp(`^${escapeRegex(String(chapter).trim())}$`, "i"),
+    });
+    tpDoc = await EduTopic.create({
+      exam: String(exam).trim().toLowerCase(),
+      subject: String(subject).trim(),
+      chapter: String(chapter).trim(),
+      title: String(topic).trim(),
+      order: count + 1,
+      subtopics: subtopic ? [String(subtopic).trim()] : [],
+      source: "manager",
+      isActive: true,
+    });
+    return;
+  }
+  const cleanSub = String(subtopic || "").trim();
+  if (!cleanSub) return;
+  const list = (tpDoc.subtopics || []).map((s) => String(s || "").trim()).filter(Boolean);
+  if (list.some((s) => s.toLowerCase() === cleanSub.toLowerCase())) return;
+  if (beforeSubtopic) {
+    const idx = list.findIndex((s) => s.toLowerCase() === String(beforeSubtopic).trim().toLowerCase());
+    if (idx > -1) list.splice(idx, 0, cleanSub);
+    else list.push(cleanSub);
+  } else {
+    list.push(cleanSub);
+  }
+  tpDoc.subtopics = list;
+  await tpDoc.save();
+};
+
 export const updateManagerEduQuestionDiagram = async (req, reply) => {
   try {
     const { id } = req.params;
     const b = req.body || {};
-    const imageUrl = sanitizeDiagramUrl(b.imageUrl);
-    const patch = { imageUrl };
+    const patch = {};
+    if (b.chapter !== undefined) {
+      const val = String(b.chapter || "").trim().slice(0, 200);
+      if (!val) return reply.code(400).send({ success: false, message: "Chapter cannot be empty." });
+      patch.chapter = val;
+    }
+    if (b.topic !== undefined) {
+      const val = String(b.topic || "").trim().slice(0, 200);
+      if (!val) return reply.code(400).send({ success: false, message: "Topic cannot be empty." });
+      patch.topic = val;
+    }
+    if (b.subtopic !== undefined) {
+      const val = String(b.subtopic || "").trim().slice(0, 200);
+      patch.subtopic = val;
+    }
+    if (b.difficulty !== undefined) {
+      const difficulty = b.difficulty === "Simple" ? "Easy" : b.difficulty;
+      if (!["Easy", "Medium", "Hard"].includes(difficulty)) {
+        return reply.code(400).send({ success: false, message: "Choose Simple, Medium or Hard." });
+      }
+      patch.difficulty = difficulty;
+    }
+    if (b.imageUrl !== undefined) patch.imageUrl = sanitizeDiagramUrl(b.imageUrl);
+    for (const [field, label] of [["videoExplanationUrl", "Video"], ["liveTeacherUrl", "Live teacher"]]) {
+      if (b[field] === undefined) continue;
+      const value = typeof b[field] === "string" ? b[field].trim() : null;
+      if (value === "") {
+        patch[field] = "";
+        continue;
+      }
+      try {
+        const link = new URL(value);
+        if (link.protocol !== "https:" || link.username || link.password || link.href.length > 2048) throw new Error();
+        patch[field] = link.href;
+      } catch {
+        return reply.code(400).send({ success: false, message: label + " link must be a valid HTTPS URL." });
+      }
+    }
     if (b.imageAlt !== undefined) patch.imageAlt = String(b.imageAlt || "").trim().slice(0, 300);
     if (b.ncertFig !== undefined) patch.ncertFig = String(b.ncertFig || "").trim().slice(0, 100);
 
@@ -2986,14 +3268,74 @@ export const updateManagerEduQuestionDiagram = async (req, reply) => {
       ? { _id: id }
       : { questionCode: String(id).trim() };
 
+    if (patch.imageUrl === "") query.$or = [{ practiceOnly: { $ne: true } }, { questionCode: /^pdf-/ }];
     const doc = await EduQuestion.findOneAndUpdate(query, { $set: patch }, { new: true })
-      .select("questionCode exam subject chapter topic year marks type question imageUrl imageAlt ncertFig")
+      .select("questionCode exam subject chapter topic subtopic year marks type difficulty practiceOnly question videoExplanationUrl liveTeacherUrl imageUrl imageAlt ncertFig")
       .lean();
     if (!doc) return reply.code(404).send({ success: false, message: "Question not found." });
+
+    if (b.addToTaxonomy !== false && (patch.chapter !== undefined || patch.topic !== undefined || patch.subtopic !== undefined)) {
+      await ensureTaxonomyEntry({
+        exam: doc.exam,
+        subject: doc.subject,
+        chapter: doc.chapter,
+        topic: doc.topic,
+        subtopic: doc.subtopic,
+        beforeSubtopic: b.beforeSubtopic,
+      }).catch(() => {});
+    }
+
     return reply.send({
       success: true,
-      message: imageUrl ? "Diagram saved! Now visible in Apps, Web & PDF exports." : "Diagram removed.",
+      message: "Question settings saved.",
       question: doc,
+    });
+  } catch (error) {
+    return reply.code(500).send({ success: false, message: error.message });
+  }
+};
+
+export const bulkMoveManagerEduQuestions = async (req, reply) => {
+  try {
+    const b = req.body || {};
+    const ids = Array.isArray(b.ids) ? b.ids.map((v) => String(v || "").trim()).filter(Boolean) : [];
+    const topic = String(b.topic || "").trim().slice(0, 200);
+    const chapter = b.chapter !== undefined ? String(b.chapter || "").trim().slice(0, 200) : "";
+    const subtopic = b.subtopic !== undefined ? String(b.subtopic || "").trim().slice(0, 200) : "";
+    if (!ids.length || !topic) {
+      return reply.code(400).send({ success: false, message: "Select at least one question and a target topic." });
+    }
+    const objIds = ids.filter((v) => /^[0-9a-fA-F]{24}$/.test(v));
+    const codes = ids.filter((v) => !/^[0-9a-fA-F]{24}$/.test(v));
+    const filter = {
+      $or: [
+        ...(objIds.length ? [{ _id: { $in: objIds } }] : []),
+        ...(codes.length ? [{ questionCode: { $in: codes } }] : []),
+      ],
+    };
+    const setFields = { topic };
+    if (chapter) setFields.chapter = chapter;
+    if (subtopic !== "") setFields.subtopic = subtopic;
+    else setFields.subtopic = topic;
+
+    const sample = await EduQuestion.findOne(filter).select("exam subject chapter").lean();
+    if (!sample) return reply.code(404).send({ success: false, message: "No matching questions found." });
+
+    const res = await EduQuestion.updateMany(filter, { $set: setFields });
+    if (b.addToTaxonomy !== false) {
+      await ensureTaxonomyEntry({
+        exam: sample.exam,
+        subject: sample.subject,
+        chapter: chapter || sample.chapter,
+        topic,
+        subtopic: setFields.subtopic,
+        beforeSubtopic: b.beforeSubtopic,
+      }).catch(() => {});
+    }
+    return reply.send({
+      success: true,
+      modifiedCount: res.modifiedCount || 0,
+      message: `Moved ${res.modifiedCount || 0} question${res.modifiedCount === 1 ? "" : "s"} to ${topic}${setFields.subtopic && setFields.subtopic !== topic ? ` › ${setFields.subtopic}` : ""}.`,
     });
   } catch (error) {
     return reply.code(500).send({ success: false, message: error.message });

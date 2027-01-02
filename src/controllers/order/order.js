@@ -1,3 +1,4 @@
+import { isSchoolCart } from '../../utils/educationOrders.js';
 import { Order, DeliveryPartner, Customer, Branch, Product, Coupon, GreenPoints, GreenPointsConfig, Referral, WalletTransaction, Admin, GlobalConfig, StoreStatus, SlotPromotion } from "../../models/index.js";
 import PricingConfig from "../../models/pricingConfig.js";
 import { sendPushNotification } from "../../utils/notification.js";
@@ -120,6 +121,9 @@ export const createOrder = async (req, reply) => {
         const { userId } = req.user;
         const { items, branchId, totalAmount, deliveryAddress, couponCode, paymentMethod, orderType, razorpay_payment_id, razorpay_order_id, razorpay_signature, deliveryMode, deliverySlot, deliveryInBag, deliveryInstructions, tipAmount, giftPackaging, gstNumber, useWallet, useGreenPoints, useSabjabCoins } = req.body;
 
+        if (req.body.channel === "education" && !(await isSchoolCart(items))) {
+            return reply.code(400).send({ message: "Only active school store products can be ordered here." });
+        }
         const customerData = await Customer.findById(userId);
         let branchData = await Branch.findById(branchId);
 
@@ -594,6 +598,7 @@ export const createOrder = async (req, reply) => {
         }
 
         const newOrder = new Order({
+            channel: req.body.channel === "education" ? "education" : undefined,
             customer: userId,
             slotPromotion: slotPromotionData,
             gstNumber: gstNumber || "",
@@ -1274,6 +1279,7 @@ export const getOrders = async (req, reply) => {
 
         if (branchId) query.branch = branchId;
 
+        if (req.query.channel === "education") query.channel = "education";
         const orders = await Order.find(query).populate(
             "customer branch items.item deliveryPartner"
         );

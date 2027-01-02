@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="760" height="330" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="760" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="760" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Double-Stranded Polynucleotide Chain of DNA (4 Base Pairs)</text>
+  <text x="736" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+      <text x="66" y="114" fill="#0F1F44" font-size="16" font-weight="800">5'</text>
+      <text x="688" y="114" fill="#0F1F44" font-size="16" font-weight="800">3'-OH</text>
+      <text x="66" y="264" fill="#0F1F44" font-size="16" font-weight="800">3'-OH</text>
+      <text x="688" y="264" fill="#0F1F44" font-size="16" font-weight="800">5'</text>
+      <line x1="112" y1="108" x2="660" y2="108" stroke="#0F1F44" stroke-width="2.6"/>
+      <line x1="112" y1="258" x2="660" y2="258" stroke="#0F1F44" stroke-width="2.6"/>
+      
+          <circle cx="124" cy="108" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="124" y="113" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+          <polygon points="158,104 194,104 190,126 162,126" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="176" y="120" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <rect x="160" y="132" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="176" y="154" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">A</text>
+          <line x1="172" y1="168" x2="172" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/><line x1="180" y1="168" x2="180" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <rect x="160" y="202" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="176" y="224" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">T</text>
+          <polygon points="162,240 190,240 194,262 158,262" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="176" y="256" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <circle cx="228" cy="258" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="228" y="263" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+          <circle cx="260" cy="108" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="260" y="113" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+          <polygon points="294,104 330,104 326,126 298,126" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="312" y="120" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <rect x="296" y="132" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="312" y="154" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">T</text>
+          <line x1="308" y1="168" x2="308" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/><line x1="316" y1="168" x2="316" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <rect x="296" y="202" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="312" y="224" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">A</text>
+          <polygon points="298,240 326,240 330,262 294,262" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="312" y="256" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <circle cx="364" cy="258" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="364" y="263" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+          <circle cx="396" cy="108" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="396" y="113" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+          <polygon points="430,104 466,104 462,126 434,126" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="448" y="120" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <rect x="432" y="132" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="448" y="154" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">G</text>
+          <line x1="440" y1="168" x2="440" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/><line x1="448" y1="168" x2="448" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/><line x1="456" y1="168" x2="456" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <rect x="432" y="202" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="448" y="224" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">C</text>
+          <polygon points="434,240 462,240 466,262 430,262" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="448" y="256" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <circle cx="500" cy="258" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="500" y="263" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+          <circle cx="532" cy="108" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="532" y="113" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+          <polygon points="566,104 602,104 598,126 570,126" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="584" y="120" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <rect x="568" y="132" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="584" y="154" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">C</text>
+          <line x1="576" y1="168" x2="576" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/><line x1="584" y1="168" x2="584" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/><line x1="592" y1="168" x2="592" y2="198" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,3"/>
+          <rect x="568" y="202" width="32" height="32" rx="6" fill="#FEF3C7" stroke="#F5B700" stroke-width="2"/>
+          <text x="584" y="224" fill="#0F1F44" font-size="17" font-weight="800" text-anchor="middle">G</text>
+          <polygon points="570,240 598,240 602,262 566,262" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+          <text x="584" y="256" fill="#0F1F44" font-size="11" font-weight="700" text-anchor="middle">S</text>
+          <circle cx="636" cy="258" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+          <text x="636" y="263" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">P</text>
+  <text x="380" y="316" fill="#475569" font-size="12" text-anchor="middle">Each strand has 4 nucleotides (S = deoxyribose sugar, P = phosphate, A/T/G/C = bases)</text>
+</svg>

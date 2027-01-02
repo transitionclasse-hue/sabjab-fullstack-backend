@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="660" height="340" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="660" height="52" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="660" height="18" fill="#0F1F44"/>
+  <text x="24" y="33" fill="#FFFFFF" font-size="16.5" font-weight="700">Honey Bee Sex Determination — Divisions A, B &amp; Process C</text>
+  <text x="638" y="32" fill="#F5B700" font-size="12.5" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+  
+  <rect x="82" y="76" width="186" height="52" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="175" y="99" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">Female (Queen)</text>
+  <text x="175" y="117" fill="#475569" font-size="12" font-weight="700" text-anchor="middle">32 chromosomes (2n)</text>
+
+  <rect x="392" y="76" width="186" height="52" rx="10" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+  <text x="485" y="99" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">Male (Drone)</text>
+  <text x="485" y="117" fill="#475569" font-size="12" font-weight="700" text-anchor="middle">16 chromosomes (n)</text>
+
+  <!-- Arrows A and B to gametes -->
+  <line x1="175" y1="128" x2="175" y2="178" stroke="#0F1F44" stroke-width="2.4" marker-end="url(#arr)"/>
+  <circle cx="132" cy="153" r="15" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+  <text x="132" y="158" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">A</text>
+
+  <line x1="485" y1="128" x2="485" y2="178" stroke="#0F1F44" stroke-width="2.4" marker-end="url(#arr)"/>
+  <circle cx="528" cy="153" r="15" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+  <text x="528" y="158" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">B</text>
+
+  <rect x="108" y="182" width="134" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="175" y="205" fill="#0F1F44" font-size="13" font-weight="700" text-anchor="middle">Eggs (n = 16)</text>
+
+  <rect x="418" y="182" width="134" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="485" y="205" fill="#0F1F44" font-size="13" font-weight="700" text-anchor="middle">Sperms (n = 16)</text>
+
+  <!-- Process C (unfertilised) -->
+  <line x1="150" y1="218" x2="150" y2="264" stroke="#2563EB" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <circle cx="114" cy="242" r="15" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.2"/>
+  <text x="114" y="247" fill="#0F1F44" font-size="14" font-weight="800" text-anchor="middle">C</text>
+
+  <!-- Fertilisation -->
+  <line x1="216" y1="218" x2="365" y2="264" stroke="#0F1F44" stroke-width="2.4" marker-end="url(#arr)"/>
+  <line x1="485" y1="218" x2="405" y2="264" stroke="#0F1F44" stroke-width="2.4" marker-end="url(#arr)"/>
+  <text x="342" y="240" fill="#059669" font-size="12" font-weight="800" text-anchor="middle">Fertilisation</text>
+
+  <rect x="70" y="268" width="166" height="44" rx="10" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+  <text x="153" y="290" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">Male honey bee</text>
+  <text x="153" y="305" fill="#475569" font-size="11.5" font-weight="700" text-anchor="middle">(16 chromosomes)</text>
+
+  <rect x="304" y="268" width="196" height="44" rx="10" fill="#DCFCE7" stroke="#059669" stroke-width="2.2"/>
+  <text x="402" y="290" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="middle">Female honey bee</text>
+  <text x="402" y="305" fill="#475569" font-size="11.5" font-weight="700" text-anchor="middle">(32 chromosomes)</text>
+  
+</svg>

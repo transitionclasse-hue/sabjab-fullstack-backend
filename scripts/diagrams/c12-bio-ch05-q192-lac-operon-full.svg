@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 300" width="710" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="710" height="300" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="710" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="710" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Schematic Representation of the Genes of the lac Operon</text>
+  <text x="686" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+    <line x1="40" y1="156" x2="670" y2="156" stroke="#0F1F44" stroke-width="3"/>
+    <text x="34" y="160" fill="#0F1F44" font-size="13" font-weight="800" text-anchor="end">5'</text>
+    <text x="676" y="160" fill="#0F1F44" font-size="13" font-weight="800">3'</text>
+    <rect x="136" y="130" width="22" height="52" fill="#FFFFFF" stroke="none"/>
+    <text x="147" y="162" fill="#0F1F44" font-size="14" font-weight="700" text-anchor="middle">…</text>
+    
+      <rect x="64" y="126" width="72" height="52" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2.4"/>
+      <text x="100" y="159" fill="#0F1F44" font-size="22" font-weight="800" text-anchor="middle">i</text>
+      <rect x="158" y="126" width="56" height="52" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2.4"/>
+      <text x="186" y="159" fill="#0F1F44" font-size="22" font-weight="800" text-anchor="middle">p</text>
+      <rect x="224" y="126" width="58" height="52" rx="6" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.4"/>
+      <text x="253" y="159" fill="#0F1F44" font-size="22" font-weight="800" text-anchor="middle">o</text>
+      <rect x="292" y="126" width="120" height="52" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4"/>
+      <text x="352" y="159" fill="#0F1F44" font-size="22" font-weight="800" text-anchor="middle">z</text>
+      <rect x="422" y="126" width="105" height="52" rx="6" fill="#DCFCE7" stroke="#059669" stroke-width="2.4"/>
+      <text x="474.5" y="159" fill="#0F1F44" font-size="22" font-weight="800" text-anchor="middle">y</text>
+      <rect x="537" y="126" width="105" height="52" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.4"/>
+      <text x="589.5" y="159" fill="#0F1F44" font-size="22" font-weight="800" text-anchor="middle">a</text>
+    
+      <rect x="292" y="218" width="350" height="50" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+      <text x="467" y="248" fill="#0F1F44" font-size="13.5" font-weight="700" text-anchor="middle">Structural Genes (z, y, a)</text>
+      <line x1="292" y1="200" x2="642" y2="200" stroke="#2563EB" stroke-width="2"/>
+      <line x1="292" y1="194" x2="292" y2="206" stroke="#2563EB" stroke-width="2"/>
+      <line x1="642" y1="194" x2="642" y2="206" stroke="#2563EB" stroke-width="2"/>
+  <text x="355" y="286" fill="#475569" font-size="12" text-anchor="middle">Genes labelled i, p, o, z, y and a along the E. coli DNA segment</text>
+</svg>

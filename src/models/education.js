@@ -66,12 +66,27 @@ const eduCourseSchema = new mongoose.Schema(
 
 eduCourseSchema.index({ category: 1, isActive: 1, status: 1 });
 
+export const pyqExams = {
+  ...Object.fromEntries(Array.from({ length: 12 }, (_, i) => ['class' + (i + 1), 'Class ' + (i + 1)])),
+  neet: 'NEET', jee: 'JEE', jee_main: 'JEE Main', jee_adv: 'JEE Advanced', foundation: 'Foundation',
+};
+
+// A manager can prepare a board, class, subject or chapter before any PYQs exist.
+const pyqPathSchema = new mongoose.Schema({
+  _id: String,
+  board: { type: String, required: true },
+  exam: { type: String, enum: ['', ...Object.keys(pyqExams)], default: '' },
+  subject: { type: String, default: '' },
+  chapter: { type: String, default: '' },
+});
+export const EduPyqPath = mongoose.models.EduPyqPath || mongoose.model('EduPyqPath', pyqPathSchema);
+
 const eduQuestionSchema = new mongoose.Schema(
   {
     questionCode: { type: String, required: true, unique: true, trim: true },
     exam: {
       type: String,
-      enum: ["class9", "class10", "class11", "class12", "neet", "jee_main", "jee_adv", "jee", "foundation"],
+      enum: Object.keys(pyqExams),
       required: true,
     },
     examLabel: { type: String, default: "" },
@@ -95,7 +110,8 @@ const eduQuestionSchema = new mongoose.Schema(
     question: { type: String, required: true },
     options: [{ type: String }],
     correctOptionIndex: { type: Number, default: 0 },
-    answer: { type: String, required: true },
+    practiceOnly: { type: Boolean, default: false },
+    answer: { type: String, required() { return !this.practiceOnly; } },
     keywords: [{ type: String }],
     hints: [{ type: String }],
     steps: [{ type: String }],
@@ -110,10 +126,34 @@ const eduQuestionSchema = new mongoose.Schema(
     ncertPara: { type: String, default: "" },
     ncertLine: { type: String, default: "" },
     ncertFig: { type: String, default: "" },
+    topicParts: [
+      new mongoose.Schema(
+        {
+          partLabel: { type: String, default: "", trim: true },
+          topic: { type: String, required: true, trim: true },
+          subtopic: { type: String, default: "", trim: true },
+          question: { type: String, required: true },
+          answer: { type: String, default: "" },
+          hints: [{ type: String }],
+          steps: [{ type: String }],
+          solutions: {
+            board: { type: String, default: "" },
+            shortcut: { type: String, default: "" },
+            hinglish: { type: String, default: "" },
+          },
+          ncertRef: { type: String, default: "" },
+        },
+        { _id: false }
+      ),
+    ],
     slug: { type: String, trim: true, lowercase: true, unique: true, sparse: true },
     board: { type: String, default: "All Boards", trim: true },
-    imageUrl: { type: String, default: "", trim: true },
+    videoExplanationUrl: { type: String, default: "", trim: true, maxlength: 2048 },
+    liveTeacherUrl: { type: String, default: "", trim: true, maxlength: 2048 },
+    imageUrl: { type: String, default: "", trim: true, required() { return this.practiceOnly && !this.questionCode?.startsWith("pdf-"); } },
     imageAlt: { type: String, default: "", trim: true },
+    solutionImageUrl: { type: String, default: "", trim: true },
+    solutionImageAlt: { type: String, default: "", trim: true },
     ocrText: { type: String, default: "" },
     seoTitle: { type: String, default: "", trim: true },
     seoDescription: { type: String, default: "", trim: true },
@@ -127,6 +167,18 @@ const eduQuestionSchema = new mongoose.Schema(
     isPyq: { type: Boolean, default: false },
     paperId: { type: String, default: "" },
     similarCodes: [{ type: String }],
+    askedYears: [{ type: String }],
+    repeatCount: { type: Number, default: 1 },
+    similarMeta: [
+      {
+        code: { type: String, required: true },
+        year: { type: String, default: "" },
+        marks: { type: Number, default: 1 },
+        score: { type: Number, default: 0 },
+        kind: { type: String, enum: ["repeated", "similar"], default: "similar" },
+        _id: false,
+      },
+    ],
     status: {
       type: String,
       enum: ["published", "draft"],
@@ -566,6 +618,9 @@ eduCounselingLeadSchema.index({ status: 1, createdAt: -1 });
 const eduBulletinSchema = new mongoose.Schema(
   {
     bulletinId: { type: String, required: true, unique: true, trim: true },
+    expiresAt: Date,
+    archived: Boolean,
+    imported: Boolean,
     title: { type: String, required: true, trim: true },
     summary: { type: String, default: "" },
     body: { type: String, default: "" },

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif">
+  <rect width="760" height="310" rx="18" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="760" height="54" rx="18" fill="#0F1F44"/>
+  <rect x="0" y="34" width="760" height="20" fill="#0F1F44"/>
+  <text x="26" y="34" fill="#FFFFFF" font-size="17" font-weight="700">Transcription Initiation in Prokaryotes — Identify X, Y and Z</text>
+  <text x="736" y="33" fill="#F5B700" font-size="13" font-weight="700" text-anchor="end">SabJab.com</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F1F44"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  
+    <text x="48" y="142" fill="#0F1F44" font-size="16" font-weight="800">3'</text>
+    <text x="48" y="182" fill="#0F1F44" font-size="16" font-weight="800">5'</text>
+    <text x="708" y="142" fill="#0F1F44" font-size="16" font-weight="800">5'</text>
+    <text x="708" y="182" fill="#0F1F44" font-size="16" font-weight="800">3'</text>
+    <path d="M 76 138 Q 120 112 164 138 Q 220 110 296 138 Q 370 162 430 138 Q 520 114 600 138 L 700 138" fill="none" stroke="#0F1F44" stroke-width="2.6"/>
+    <path d="M 76 176 Q 120 202 164 176 Q 220 204 296 176 Q 370 152 430 176 Q 520 200 600 176 L 700 176" fill="none" stroke="#0F1F44" stroke-width="2.6"/>
+    <!-- Transcription bubble highlight -->
+    <ellipse cx="228" cy="158" rx="76" ry="38" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2"/>
+    <ellipse cx="232" cy="176" rx="46" ry="24" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.4"/>
+    <circle cx="206" cy="178" r="10" fill="#F5B700" stroke="#0F1F44" stroke-width="2"/>
+    <!-- Labels -->
+    <line x1="226" y1="120" x2="226" y2="88" stroke="#0F1F44" stroke-width="2.2"/>
+    <circle cx="226" cy="76" r="15" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+    <text x="226" y="81" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">X</text>
+    <line x1="206" y1="188" x2="178" y2="250" stroke="#0F1F44" stroke-width="2.2"/>
+    <circle cx="170" cy="264" r="15" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+    <text x="170" y="269" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">Y</text>
+    <line x1="266" y1="194" x2="316" y2="250" stroke="#0F1F44" stroke-width="2.2"/>
+    <circle cx="328" cy="264" r="15" fill="#FEF3C7" stroke="#F5B700" stroke-width="2.2"/>
+    <text x="328" y="269" fill="#0F1F44" font-size="15" font-weight="800" text-anchor="middle">Z</text>
+  <text x="380" y="296" fill="#475569" font-size="12" text-anchor="middle">Identify region X, initiation factor Y and enzyme Z</text>
+</svg>
